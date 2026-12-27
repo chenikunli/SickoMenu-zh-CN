@@ -1,322 +1,192 @@
 <p align="center">
-   <img src="SickoBanner.png">
+  <img src="SickoBanner.png">
 </p>
 
-<h1 align="center">👺 SickoMenu</h1>
+<h1 align="center">👺 SickoMenu 简体中文汉化版</h1>
 
 <p align="center">
-  <a href="https://github.com/g0aty/SickoMenu/releases/latest"><img src="https://img.shields.io/github/v/release/g0aty/SickoMenu?style=flat-square&label=Version&color=brightgreen"></a>
-  <a href="https://github.com/g0aty/SickoMenu/releases/latest"><img src="https://img.shields.io/github/downloads/g0aty/SickoMenu/total?style=flat-square&label=Downloads&color=deeppink"></a>
-  <a href="https://dsc.gg/sickos"><img src="https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=flat-square&logoColor=white&color=mediumslateblue" alt="Discord"></a>
+  <a href="https://github.com/chenikunli/SickoMenu-zh-CN/actions"><img src="https://img.shields.io/github/actions/workflow/status/chenikunli/SickoMenu-zh-CN/build.yml?style=flat-square&label=构建"></a>
+  <a href="https://github.com/chenikunli/SickoMenu-zh-CN"><img src="https://img.shields.io/github/license/chenikunli/SickoMenu-zh-CN?style=flat-square&label=许可证"></a>
+  <a href="https://dsc.gg/sickos"><img src="https://img.shields.io/badge/Discord-加入服务器-5865F2?style=flat-square&logoColor=white" alt="Discord"></a>
 </p>
 
-A powerful utility for Among Us designed to enrich your game experience with custom features!
+这是基于 [SickoMenu](https://github.com/g0aty/SickoMenu) 制作的简体中文界面汉化源码，用于学习游戏机制、研究反作弊系统以及在私人环境中进行实验。
 
-**Intended for educational and experimental use only.**
----
+> **仅限教育和实验用途。请勿在公开房间中使用，也不要用来影响其他玩家的正常游戏。**
 
-## 📋 Table of Contents
-- [⚠️ Disclaimer](https://github.com/g0aty/SickoMenu#%EF%B8%8F-disclaimer)
-- [⁉️ Frequently Asked Questions](https://github.com/g0aty/SickoMenu#%EF%B8%8F-frequently-asked-questions)
-- [🛑 Ethical Use Protocol](https://github.com/g0aty/SickoMenu#-ethical-use-protocol)
-- [⚙️ Features](https://github.com/g0aty/SickoMenu#%EF%B8%8F-features)
-- [📸 Screenshot](https://github.com/g0aty/SickoMenu#-screenshot)
-- [👌 Supported Versions](https://github.com/g0aty/SickoMenu#-supported-versions)
-- [⬇️ Download & Install](https://github.com/g0aty/SickoMenu#%EF%B8%8F-download--install)
-- [⌨️ Default Hotkeys](https://github.com/g0aty/SickoMenu#%EF%B8%8F-default-hotkeys)
-- [⚒️ Building / Compilation](https://github.com/g0aty/SickoMenu#%EF%B8%8F-building--compilation)
-- [💁 Contributing](https://github.com/g0aty/SickoMenu#-contributing)
-- [✨ Inspiration](https://github.com/g0aty/SickoMenu#-inspiration)
-- [🙏 Special Thanks](https://github.com/g0aty/SickoMenu#-special-thanks)
+## 目录
 
-## ⚠️ Disclaimer
-This project is maintained by **g0aty**, with contributions from other developers.  
-It is intended **solely for educational and non-commercial research purposes**, such as exploring game mechanics and studying anti-cheat systems.
+- [免责声明](#免责声明)
+- [合规使用要求](#合规使用要求)
+- [功能概览](#功能概览)
+- [支持的平台](#支持的平台)
+- [下载与安装](#下载与安装)
+- [默认快捷键](#默认快捷键)
+- [编译方式](#编译方式)
+- [GitHub Actions 自动编译](#github-actions-自动编译)
+- [参与贡献](#参与贡献)
+- [致谢](#致谢)
 
-This project is **not affiliated with, endorsed, or supported by Innersloth LLC** in any capacity.
+## 免责声明
 
-By downloading, installing, or using this software, you acknowledge and agree that:
+本项目由本汉化维护者维护，基于上游 SickoMenu 源码制作，不代表 Innersloth LLC，也未得到 Innersloth LLC 的官方认可或支持。
 
-- You are solely responsible for how you use it.
-- You will not use it to violate Innersloth’s [Terms of Service](https://www.innersloth.com/terms-of-use-for-the-games/) or disrupt public gameplay.
-- The developers, including **g0aty** and all contributors, **assume no responsibility or liability** for:
-  - Any direct or indirect consequences of misuse,
-  - Violations of third-party rules or terms,
-  - Game bans, data loss, or damage caused by use of this utility.
+本项目仅用于教育、研究和非商业实验。下载、编译、安装或使用本项目，即表示你同意：
 
----
+- 你将自行承担使用本项目产生的一切责任；
+- 不使用本项目违反 Innersloth 服务条款或干扰公开游戏；
+- 不将本项目用于骚扰、恶意破坏、作弊或影响不知情玩家；
+- 开发者和贡献者不对账号封禁、数据丢失、游戏损坏或任何直接、间接损失负责。
 
-**Legal Notice:**
-Portions of the game referenced or interacted with may be intellectual property of Innersloth LLC. © Innersloth LLC.  
-This project is designed to comply with their [Modding Policy](https://www.innersloth.com/among-us-mod-policy/) for private and non-malicious experimentation.
+游戏相关内容可能属于 Innersloth LLC 的知识产权，版权归其所有。请同时遵守 [Among Us Modding Policy](https://www.innersloth.com/among-us-mod-policy/) 和游戏服务条款。软件按“现状”提供，不附带任何明示或默示保证。
 
-> ⚠️ Use responsibly. This software is provided "as is", **without any warranties** or guarantees of safety, support, or fitness for purpose.
+## 合规使用要求
 
----
+使用 SickoMenu 即表示你同意：
 
-## ⁉️ Frequently Asked Questions
-Click [here](https://github.com/g0aty/SickoMenu/blob/main/FAQ.md) to read the list of FAQs!
+1. 只在所有参与者知情并同意的私人房间中使用；
+2. 不在公开比赛中利用功能，也不借此骚扰其他玩家；
+3. 尊重 Innersloth 的服务条款和游戏完整性；
+4. 如果误入公开房间，立即使用 `PAUSE BREAK` 快捷键禁用菜单。
 
-## 🛑 Ethical Use Protocol
-**By using SickoMenu, you agree to:**
-1. **Use exclusively in private lobbies** with consenting players.
-2. **Never exploit features in public matches** or to harass others.
-3. **Respect Innersloth's Terms of Service** and the integrity of the game.
-4. **Immediately disable the mod** (`PAUSE BREAK` hotkey) if joining public lobbies accidentally.
+滥用可能导致 Among Us 账号受到处罚甚至永久封禁。本项目不鼓励作弊。如发现不当使用，请通过 [Discord](https://discord.gg/sickos) 反馈。
 
-> 🚫 Misuse may result in punitive actions on your Among Us account, including permanent bans. **We do not condone cheating.**  
-> Report unethical usage in our [Discord](https://discord.gg/sickos).
+## 功能概览
 
----
+SickoMenu 包含大量游戏内工具，以下是部分示例：
 
-## ⚙️ Features
-A huge amount of features!
-- NoClip (`CTRL`)  
-- Ghost Visibility  
-- Confuser (May disrupt gameplay)  
+- 穿墙（`CTRL`）；
+- 查看幽灵；
+- 外观混淆功能；
+- 缩小视野；
+- 禁用击杀动画；
+- SickoChat（`/sc [消息]`）；
+- 雷达、回放、ESP、玩家和房主工具；
+- 角色能力、任务、破坏、舱门及自定义设置。
 
-**Miscellaneous Features:**
-- Zoom Out
-- Disable Kill Animation
-- SickoChat (`/sc [message]`)
+完整功能列表请查看 [`FEATURES.md`](FEATURES.md)。部分功能可能受到安全模式、房主权限、游戏版本或平台限制。
 
-**Full Feature List:** [FEATURES.md](https://github.com/g0aty/SickoMenu/blob/main/FEATURES.md)
+## 截图
 
-## 📸 Screenshot
 <p align="center">
-   <img src="screenshot.png">
+  <img src="screenshot.png">
 </p>
 
-## 👌 Supported Versions
-- ✅ Steam (Supported)
-- ✅ itch.io (Supported)
-- ✅ Epic Games (Supported)
-- ✅ Microsoft Store/XBOX App - Windows (Supported)
-- 🟡 Cracked (may work if you know what you're doing; I don't condone it, and support will NOT be provided)
-- ❌ iOS/iPadOS/Android (Not Supported)
-- ❌ Switch/Xbox/Playstation (Not Supported)
+## 支持的平台
 
-## ⬇️ Download & Install
-### For Windows
-You can find the latest release [here](https://github.com/g0aty/SickoMenu/releases/latest).
-Either inject `SickoMenu.dll` with a reliable injector or put `version.dll` in your Among Us directory (the folder containing `Among Us.exe`). Make sure to use the correct DLL for your Among Us platform!
+- ✅ Steam：支持；
+- ✅ itch.io：支持；
+- ✅ Epic Games：支持；
+- ✅ Microsoft Store / Xbox App（Windows）：支持；
+- 🟡 非正版版本：可能可以运行，但不提供支持，也不鼓励使用；
+- ❌ iOS / iPadOS / Android：不支持；
+- ❌ Nintendo Switch / Xbox 主机 / PlayStation：不支持。
 
-**Accessing the Among Us directory for supported platforms:**
-- **🚂 Steam** Right-click **Among Us** in your Library → Click **Manage** → Click **Browse local files**.
-- **🛖 itch.io** Go to wherever you normally execute **Among Us.exe**.
-- **🛍️ Epic Games** Right-click **Among Us** in your Library → Click **Manage** → Click the folder icon in the **Installation** box.
-- **🪟 Microsoft Store** Go to `C:\Program Files\WindowsApps\` and search for **Among Us.exe**, the location of it is the required folder.
-- **❎ XBOX App** Right-click Among Us in your Library → Click **Manage** → Open the **FILES** tab → Click **BROWSE...** → Open the **Among Us** folder → Open the **Content** folder.
-- **❌ Other Platforms** Unsupported!
+请使用与 Among Us 平台和版本匹配的 DLL。上游游戏更新后，菜单可能需要重新适配。
 
-### For Linux (Proton/Wine) (Version Proxy Only)
+## 下载与安装
 
-**Method 1: (Recommended)**
+### Windows
 
-1. Place `version.dll` in your Among Us directory
-2. Add `WINEDLLOVERRIDES="version=n,b" %command%` to your Among Us launch options. 
-SickoMenu should now load!
+构建完成后，在本仓库的 **Actions → Build SickoMenu DLLs → Artifacts** 中下载 `SickoMenu-Release.zip`。也可以使用仓库 Releases 中发布的版本（如有）。
 
-**If you're facing issues - try Method 2:**
+压缩包通常包含：
 
-First, you'll need [protontricks](https://github.com/Matoking/protontricks). You can install it with your packager of choice.
+- `SickoMenu.dll`：需要通过可靠的 DLL 注入器加载；
+- `version.dll`：放入包含 `Among Us.exe` 的游戏目录，由游戏代理加载；
+- `LICENSE`：许可证文件。
 
-1. Make sure you are running Among Us under Proton. 
-   On Steam, you can check by going to **Properties -> Compatibility**
-2. Put `version.dll` into your Among Us directory (the folder containing `Among Us.exe`).
-3. Run `protontricks --gui`
-4. Choose **Among Us**
-5. Click on **Select the default wineprefix** and then **OK**
-6. Click on **Run winecfg** and then **OK**
-7. In the configuration window, click on **Libraries**
-8. Enter `version` into the **New override for library** input field
-9. Click **Add** and then **Apply**
-10. SickoMenu should now work properly!
+常见游戏目录入口：
 
-### For macOS (Version Proxy Only)
+- **Steam**：库中右键 Among Us → 管理 → 浏览本地文件；
+- **itch.io**：打开你平时运行 `Among Us.exe` 的目录；
+- **Epic Games**：库中右键 Among Us → 管理 → 安装位置；
+- **Microsoft Store / Xbox App**：在应用安装目录中找到 Among Us 文件夹。WindowsApps 目录可能需要额外权限。
 
-> [!NOTE]
-> This method uses CrossOver. If you have ANY other ways to use this with other software, refer to the contributing section!
+不要混用不同 Among Us 版本、不同构建配置或不同来源的 DLL。安装前建议备份游戏文件。
 
-> [!TIP]
-> The hotkey to trigger SickoMenu depends on your Mac model. There are 2 possible triggers: Command+Backspace **OR** Function+Backspace.
+### Linux（Proton / Wine）
 
-**Backspace corresponds to the ⌫ on your keyboard.**
+Linux 仅建议尝试 `version.dll` 代理方式：
 
-**Method 1:**
+1. 将 `version.dll` 放入 Among Us 游戏目录；
+2. 在 Steam 启动选项中加入：
 
-1. Install a bottle of CrossOver, install Steam in it and install Among Us.
-2. Open the C drive inside of CrossOver (there should be a button). Quit CrossOver. A Finder window will open.
-3. Go to `Program Files (x86)/Steam/steamapps/common/Among Us/` and put the `version.dll` into it. Then reopen CrossOver.
-4. Go to the **Configure Wine** panel, go to **Libraries**, open the menu below **New Replacement for:** and search for `version`.
-5. Select it and click **Add**, then **Apply** and **OK**.
-6. Start Among Us and press **Fn+Backspace or Command+Backspace, depending on your model** to show SickoMenu.
+   ```text
+   WINEDLLOVERRIDES="version=n,b" %command%
+   ```
 
-**Method 2:**
+如果仍无法加载，可以使用 `protontricks` / `winecfg` 将 `version` DLL 覆盖设置为原生 Windows DLL。不同发行版和 Proton 版本的行为可能不同，本项目不提供 Linux 运行保证。
 
-1. Download from [PlayOnMac](https://www.playonmac.com) and install it.
-2. Open PlayOnMac and click **Install**.
-   - Search for "Among Us" (even if not listed) and select **Install a non-listed program**.
-   - Name the virtual drive (e.g., "Among Us Modded") and ensure it’s set to **32-bit architecture**.
-3. Download the Steam installer from [store.steampowered.com](https://store.steampowered.com/about/).
-   - In PlayOnMac’s installation wizard, select **Install components directly** > **Steam**.
-   - Follow prompts to install Steam in the virtual drive.
-4. Launch Steam from PlayOnMac, log in, and install Among Us.
-5. Add SickoMenu’s `version.dll`
-   - Right-click your virtual drive in PlayOnMac > **Open virtual drive’s directory**.
-   - Navigate to:  
-     `drive_c/Program Files (x86)/Steam/steamapps/common/Among Us`  
-   - Place the `version.dll` file here.
-6.  In PlayOnMac, select your virtual drive > **Configure** > **Wine** > **Libraries**.
-   - Add `version` to the overrides and set it to **Native (Windows)**.
-7.Run Among Us through Steam in PlayOnMac. Use the hotkey **Fn+Backspace or Command+Backspace** to toggle the mod menu, depending on your model.
+### macOS
 
-**Method 3: (recommended)**
+macOS 只能通过 CrossOver、Wine、PlayOnMac 或 Whisky 等兼容层尝试 `version.dll` 代理方式。需要在对应 Wine bottle 的 Among Us 目录中放置 DLL，并将 `version` 设置为 Native Windows DLL。Apple Silicon 设备通常需要兼容的 64 位 Wine 环境。该方式未经本汉化项目实机验证。
 
-1. Open **Terminal** and install Wine via Homebrew.
-   ```bash
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   brew install --cask wine-stable
-   ```  
-2. In Terminal, create a dedicated Wine prefix for Among Us:  
-   ```bash
-   mkdir -p ~/AmongUsWine
-   WINEPREFIX=~/AmongUsWine winecfg
-   ```  
-   - In the Wine Configuration window, set **Windows Version** to **Windows 10** and close.
-3. Download the **Steam Installer** from [store.steampowered.com](https://store.steampowered.com/about/).  
-4. Install Steam into your Wine prefix:  
-   ```bash
-   WINEPREFIX=~/AmongUsWine wine ~/Downloads/SteamSetup.exe
-   ```  
-5. Follow the installer prompts. Launch Steam from Terminal afterward:  
-   ```bash
-   WINEPREFIX=~/AmongUsWine wine ~/AmongUsWine/drive_c/Program\ Files\ \(x86\)/Steam/Steam.exe
-   ```  
-6. Log in to Steam and install **Among Us**.
-7. Locate the Among Us folder:  
-   - Open **Finder** > Go to **Go > Go to Folder** and paste:  
-     `~/AmongUsWine/drive_c/Program Files (x86)/Steam/steamapps/common/Among Us`  
-   - Drag the `version.dll` file into this folder.
-8. In Terminal, run:  
-   ```bash
-   WINEPREFIX=~/AmongUsWine winecfg
-   ```  
-   - Go to the **Libraries** tab.  
-   - Under **New override for library**, type `version`, click **Add**, then set it to **Native (Windows)**.  
-   - Click **Apply** > **OK**.
-9. Launch Steam from Terminal (as in Step 3.3).  
-- Start Among Us from your Steam library.  
-- Use **Command + Backspace or Fn+Backspace** to toggle SickoMenu in-game, depending on your Mac model.
+## 默认快捷键
 
-### Method 4: Whisky + Apple Game Porting Toolkit (Apple Silicon)
+| 操作 | 快捷键 |
+|---|---|
+| 显示菜单 | `DELETE` |
+| 显示雷达 | `INSERT` |
+| 显示控制台 | `HOME` |
+| 显示回放 | `END` |
+| 修复破坏 | `PAGE DOWN` |
+| 穿墙 | `CTRL` |
+| 紧急禁用 SickoMenu | `PAUSE BREAK` |
 
-> [!NOTE]
-> This method uses **Whisky** with **Apple’s Game Porting Toolkit**.
-> It is completely separate from CrossOver, PlayOnMac, and manual Wine prefixes.
+快捷键可以在游戏内 **设置 → 快捷键** 中自定义。
 
-> [!TIP]
-> This method works best on **Apple Silicon (M1 / M2 / M3)** Macs running **macOS Ventura (13+)**.
+## 编译方式
 
-1. Download and install Whisky from:
-https://getwhisky.app
-Drag Whisky into your Applications folder and open it.
-2. Allow Whisky to install Wine and Apple Game Porting Toolkit when prompted.
-Create a new bottle in Whisky:
-Click + New Bottle.
-Name it something like Among Us GPTK.
-Set Windows Version to Windows 10.
-Leave architecture at default (64-bit).
-Create the bottle.
-3. Install Steam inside the bottle:
-Select your bottle and click Run Installer.
-Download the Steam installer from
-https://store.steampowered.com/about/
-Select SteamSetup.exe and complete the installation.
-Launch Steam from Whisky:
-Log in to your Steam account.
-Install Among Us normally through Steam.
-Close Steam once the installation finishes.
-4. Add SickoMenu’s version.dll:
-In Whisky, select your bottle and click Open Bottle in Finder.
-5. Navigate to:
-```drive_c/Program Files (x86)/Steam/steamapps/common/Among Us```
-Place the version.dll file into this folder.
-6. Configure the DLL override:
-With the bottle selected, open Bottle Settings.
-Click Wine Configuration.
-Go to the Libraries tab.
-Under New override for library, type version.
-Click Add, set it to Native (Windows).
-Click Apply and OK.
-7. Launch the game:
-Start Steam from Whisky.
-Launch Among Us from your Steam library.
-Use Fn + Backspace or Command + Backspace (depending on your Mac model) to toggle SickoMenu.
+### Windows 本地编译
 
----
-### **Note:**
-**For Method 2:**
-- macOS Catalina+ Users: macOS versions ≥10.15 lack 32-bit support, which may cause issues. Use **Wine-Staging** (via Homebrew) for better compatibility:
-  ```bash
-  brew install --cask wine-stable
-  ```
-  **For Method 3:**
-- The bash in the first step will install Homebrew, if you don't have it on your os. I recommend this method for users comfortable with basic terminal commands.
----
-## ⌨️ Default Hotkeys
+需要 Visual Studio 2022，并安装“使用 C++ 的桌面开发”、MSVC v143 工具集和 Windows SDK。项目目标平台为 `x64`，工程使用 C++20。
 
-| Action                    | Key              |
-|---------------------------|------------------|
-| Show Menu                 | `DELETE`         |
-| Show Radar                | `INSERT`         |
-| Show Console              | `HOME`           |
-| Show Replay               | `END`            |
-| Repair Sabotage           | `PAGE DOWN`      |
-| NoClip                    | `CTRL`           |
-| Panic / Disable SickoMenu | `PAUSE BREAK`    |
+在 Visual Studio 的 x64 Native Tools Command Prompt 中，从项目根目录执行：
 
-Hotkeys can be customized in-game under **Settings → Keybinds**.
+```bat
+MSBuild.exe SickoMenu.sln /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+MSBuild.exe SickoMenu.sln /m /p:Configuration=Release_Version /p:Platform=x64 /p:PlatformToolset=v143
+```
 
-## ⚒️ Building / Compilation
-You can compile two different versions of the menu. Normal or Version Proxy. Steps to compile can be found [here](https://docs.google.com/document/d/1bdXyasr7suassff_or3ywPyItGkjhlTfbBJtvaJ6udQ/edit?usp=sharing).
+主要输出位置：
 
-### Normal (SickoMenu.dll)
-Inject it with any injector you have.
+- `x64\Release\SickoMenu.dll`；
+- `x64\Release_Version\version.dll`。
 
-- Debug (With Debug Information and can be attached to process)
-- Release (Optimized with all information stripped)
+`Debug` 与 `Debug_Version` 配置也可用于调试。
 
-### Version Proxy (version.dll)
-Will automatically be loaded by the Game itself if the dll is in the game directory.
+### GitHub Actions 自动编译
 
-- Debug_Version (With Debug Information and can be attached to process)
-- Release_Version (Optimized with all information stripped)
+仓库中的 [`.github/workflows/build.yml`](.github/workflows/build.yml) 会在推送代码、创建 Pull Request 或手动运行时启动 Windows 编译。工作流会分别构建 `Release` 和 `Debug`，检查两个 DLL 是否生成，并上传：
 
-## 💁 Contributing
+- `SickoMenu-Release.zip`；
+- `SickoMenu-Debug.zip`。
 
-Contributions are welcome and appreciated!
+在 GitHub 仓库的 **Actions** 页面打开对应运行记录，即可从 **Artifacts** 下载构建包。
 
-1. Fork the repository [here](https://github.com/g0aty/SickoMenu/fork)
-2. Create your feature branch:  
-   `git checkout -b feature/your-feature-name`
-3. Commit your changes:  
-   `git commit -am 'Add some feature'`
-4. Push to the branch:  
-   `git push origin feature/your-feature-name`
-5. Open a Pull Request
+## 参与贡献
 
-> [!TIP]
-> - Keep your changes focused and well-described  
-> - Documentation and README improvements are welcome as long as they have effort put in to them
-> - For larger features or big changes, consider discussing them in the [Discord](https://discord.gg/sickos) first
+欢迎提交翻译修正、兼容性报告和代码改进：
 
-## ✨ Inspiration
-Inspiration from/credit to other mods has been mentioned in the source code. If you think we haven't given you credit for a feature, open an issue for it!
+1. Fork 本仓库；
+2. 创建功能分支：`git checkout -b feature/your-feature-name`；
+3. 提交修改：`git commit -am "说明你的修改"`；
+4. 推送分支：`git push origin feature/your-feature-name`；
+5. 创建 Pull Request。
 
-## 🙏 Special Thanks
-* The [BitCrackers](https://github.com/BitCrackers) team for creating [AmongUsMenu](https://github.com/BitCrackers/AmongUsMenu)
-* [KulaGGin](https://github.com/KulaGGin) (Helped with some ImGui code for replay system)
-* [tomsa000](https://github.com/tomsa000) (Helped with fixing memory leaks and smart pointers)
-* [cddjr](https://github.com/cddjr) (Helped in updating to the Fungle map, saved a lot of my time)
-* Everyone else who contributed to the code and I couldn't list here. Thank you!
+请让每个提交保持目标单一，并在提交说明中清楚描述修改内容。涉及游戏功能、网络行为或安全模式的改动，请先在 Issue 或 Discord 中讨论。
+
+## 上游项目与许可证
+
+- 上游项目：[g0aty/SickoMenu](https://github.com/g0aty/SickoMenu)；
+- 本项目许可证：见 [`LICENSE`](LICENSE)；
+- 汉化说明：见 [`README-zh-CN.md`](README-zh-CN.md)、[`TRANSLATION-NOTES.md`](TRANSLATION-NOTES.md) 和 [`BUILD-zh-CN.md`](BUILD-zh-CN.md)。
+
+## 致谢
+
+- [BitCrackers](https://github.com/BitCrackers) 团队及其 [AmongUsMenu](https://github.com/BitCrackers/AmongUsMenu)；
+- [KulaGGin](https://github.com/KulaGGin)；
+- [tomsa000](https://github.com/tomsa000)；
+- [cddjr](https://github.com/cddjr)；
+- 所有参与上游项目和本汉化项目的贡献者。
