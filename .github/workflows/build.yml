@@ -1,0 +1,96 @@
+name: Build SickoMenu DLLs
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.configuration }}
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration:
+          - Release
+          - Debug
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build SickoMenu.dll
+        shell: pwsh
+        run: >-
+          MSBuild.exe SickoMenu.sln
+          /m
+          /p:Configuration=${{ matrix.configuration }}
+          /p:Platform=x64
+          /p:PlatformToolset=v143
+          /p:PreferredToolArchitecture=x64
+          /p:RestorePackages=false
+          /verbosity:minimal
+
+      - name: Build version.dll
+        shell: pwsh
+        run: >-
+          MSBuild.exe SickoMenu.sln
+          /m
+          /p:Configuration=${{ matrix.configuration }}_Version
+          /p:Platform=x64
+          /p:PlatformToolset=v143
+          /p:PreferredToolArchitecture=x64
+          /p:RestorePackages=false
+          /verbosity:minimal
+
+      - name: Verify build outputs
+        shell: pwsh
+        run: |
+          $mainDll = "x64\${{ matrix.configuration }}\SickoMenu.dll"
+          $versionDll = "x64\${{ matrix.configuration }}_Version\version.dll"
+
+          if (-not (Test-Path -LiteralPath $mainDll)) {
+            throw "主 DLL 不存在：$mainDll"
+          }
+          if (-not (Test-Path -LiteralPath $versionDll)) {
+            throw "版本代理 DLL 不存在：$versionDll"
+          }
+
+          Write-Host "已生成：$mainDll"
+          Write-Host "已生成：$versionDll"
+
+      - name: Package DLLs
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP "SickoMenu-${{ matrix.configuration }}"
+          $archive = "SickoMenu-${{ matrix.configuration }}.zip"
+
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "x64\${{ matrix.configuration }}\SickoMenu.dll" $stage
+          Copy-Item "x64\${{ matrix.configuration }}_Version\version.dll" $stage
+          Copy-Item "LICENSE" $stage
+
+          if (Test-Path -LiteralPath $archive) {
+            Remove-Item -Force -LiteralPath $archive
+          }
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $archive
+
+          Write-Host "构建包：$archive"
+          Get-FileHash -Algorithm SHA256 $archive
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SickoMenu-${{ matrix.configuration }}
+          path: SickoMenu-${{ matrix.configuration }}.zip
+          if-no-files-found: error
+          retention-days: 14
