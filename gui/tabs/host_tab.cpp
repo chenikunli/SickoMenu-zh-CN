@@ -484,7 +484,7 @@ namespace HostTab {
                 if (State.ModifyStartCountdown) {
                     ImGui::SameLine();
                     ImGui::SetNextItemWidth(75.f * State.dpiScale);
-                    if (ImGui::InputInt("sec ", &State.StartCountdown)) {
+                    if (ImGui::InputInt("秒 ", &State.StartCountdown)) {
                         State.StartCountdown = std::clamp(State.StartCountdown, 0, 127);
                     }
 

@@ -183,7 +183,7 @@ namespace TasksTab {
 
 			for (size_t i = 0; i < tasks.size(); ++i) {
 				auto task = tasks[i];
-				if (!NormalPlayerTask_get_IsComplete(task, NULL) && AnimatedButton(("Complete##" + std::to_string(task->fields._._Id_k__BackingField)).c_str())) {
+				if (!NormalPlayerTask_get_IsComplete(task, NULL) && AnimatedButton(("完成##" + std::to_string(task->fields._._Id_k__BackingField)).c_str())) {
 					State.taskRpcQueue.push(new RpcCompleteTask(task->fields._._Id_k__BackingField));
 				}
 				else if (NormalPlayerTask_get_IsComplete(task, NULL)) {
@@ -296,7 +296,7 @@ namespace TasksTab {
 
 			if (IsInMultiplayerGame() && IsInGame()) {
 				float taskPercentage = (*Game::pGameData)->fields.TotalTasks == 0 ? 1.f : (float)(*Game::pGameData)->fields.CompletedTasks / (float)(*Game::pGameData)->fields.TotalTasks;
-				ImGui::TextColored(ImVec4(1.0f - taskPercentage, 1.0f, 1.0f - taskPercentage, 1.0f), "%.2f%% Total Tasks Completed", taskPercentage * 100);
+				ImGui::TextColored(ImVec4(1.0f - taskPercentage, 1.0f, 1.0f - taskPercentage, 1.0f), "已完成任务总数：%.2f%%", taskPercentage * 100);
 			}
 		}
 

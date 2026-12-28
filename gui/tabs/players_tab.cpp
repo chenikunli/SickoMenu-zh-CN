@@ -531,7 +531,7 @@ namespace PlayersTab {
                         if (isUsingMod && ((selectedPlayer.is_LocalPlayer() && State.ModDetection) || !State.modUsers.at(selectedPid)[1].empty()))
                             ImGui::Text("模组版本：%s", selectedPlayer.is_LocalPlayer() ? State.SickoVersion.c_str() : RemoveHtmlTags(State.modUsers.at(selectedPid)[1]).c_str());
 
-                        ImGui::Text("Player ID: %d", selectedPid);
+                        ImGui::Text("玩家 ID：%d", selectedPid);
 
                         /*std::string puid = cachedDetails.puid;
                         std::string puidText = std::format("PUID:\n{}", (!IsStreamerMode()) ? puid : ((puid != "") ? puid.substr(0, 1) + "..." : ""));
@@ -573,7 +573,7 @@ namespace PlayersTab {
                     }
                     else {
                         ImGui::Text("正在使用修改客户端：否");
-                        ImGui::Text("Player ID: %d", selectedPid);
+                        ImGui::Text("玩家 ID：%d", selectedPid);
                         uint32_t playerLevel = selectedPlayer.get_PlayerData()->fields.PlayerLevel + 1;
                         ImGui::Text("等级：%d", playerLevel);
                     }
@@ -1020,7 +1020,7 @@ namespace PlayersTab {
                     }*/
                     if (selectedPlayers.size() == 1 && !selectedPlayer.is_LocalPlayer() && (IsInMultiplayerGame() || IsInLobby()) && State.AprilFoolsMode) {
                         if (State.ChatCooldown >= 3.5f) {
-                            if (AnimatedButton("Mog Player [Sigma]")) {
+                            if (AnimatedButton("碾压玩家 [Sigma]")) {
                                 std::vector<std::string> brainrotList = { "Crazy? I was crazy once. They locked me in a room. A rubber room with Fucksons, and Fucksons give me rats.",
                                     "I like my cheese drippy bruh", "Imagine if Ninja got a low taper fade", "I woke up in Ohio, feeling kinda fly", "What trollface are you?",
                                     "Skibidi dop dop dop yes yes", "From the gyatt to the sus to the rizz to the mew", "Yeah I'm edging in Ohio, fanum taxing as I goon",
@@ -1032,7 +1032,7 @@ namespace PlayersTab {
                                 if (IsInLobby()) State.lobbyRpcQueue.push(new RpcSendChat(*Game::pLocalPlayer, brainrotList[randi(0, (int)brainrotList.size() - 1)], selectedPlayer.get_PlayerControl()));
                                 State.MessageSent = true;
                             }
-                            if (State.DiddyPartyMode && AnimatedButton("Rizz Up Player [Skibidi]")) {
+                            if (State.DiddyPartyMode && AnimatedButton("撩拨玩家 [Skibidi]")) {
                                 std::vector<std::string> rizzLinesList = { "Do you have some Ohio rizz? Because you just turned my brain into pure jelly!",
                                     "If beauty were a Skibidi Toilet, you'd be the one everyone’s trying to get next to!", "Is your name Ohio? Because you’re making my heart do the Skibidi!",
                                     "Is your aura made of coffee? Because you’re brewing up some strong feelings in me!", "I see dat gyatt and I wanna fanum tax some of dat",
@@ -1476,28 +1476,28 @@ namespace PlayersTab {
                             ImGui::SetNextItemWidth(300 * State.dpiScale);
                             if (ImGui::CollapsingHeader("外观重置器")) {
                                 if (!State.SafeMode) {
-                                    if (AnimatedButton("Name ", true, ImVec2(0, 0)) && queue != nullptr)
+                                    if (AnimatedButton("名称 ", true, ImVec2(0, 0)) && queue != nullptr)
                                         queue->push(new RpcSetName(State.originalName));
                                     ImGui::SameLine();
                                 }
-                                if (AnimatedButton("Color ", true, ImVec2(0, 0)) && queue != nullptr) {
+                                if (AnimatedButton("颜色 ", true, ImVec2(0, 0)) && queue != nullptr) {
                                     if (IsHost() || !State.SafeMode) queue->push(new RpcForceColor(*Game::pLocalPlayer, State.originalColor));
                                     else queue->push(new RpcSetColor(State.originalColor));
                                 }
                                 ImGui::SameLine();
-                                if (AnimatedButton("Hat ", true, ImVec2(0, 0)) && queue != nullptr)
+                                if (AnimatedButton("帽子 ", true, ImVec2(0, 0)) && queue != nullptr)
                                     queue->push(new RpcSetHat(State.originalHat));
                                 ImGui::SameLine();
-                                if (AnimatedButton("Skin ", true, ImVec2(0, 0)) && queue != nullptr)
+                                if (AnimatedButton("皮肤 ", true, ImVec2(0, 0)) && queue != nullptr)
                                     queue->push(new RpcSetSkin(State.originalSkin));
 
-                                if (AnimatedButton("Visor ", true, ImVec2(0, 0)) && queue != nullptr)
+                                if (AnimatedButton("面罩 ", true, ImVec2(0, 0)) && queue != nullptr)
                                     queue->push(new RpcSetVisor(State.originalVisor));
                                 ImGui::SameLine();
-                                if (AnimatedButton("Pet ", true, ImVec2(0, 0)) && queue != nullptr)
+                                if (AnimatedButton("宠物 ", true, ImVec2(0, 0)) && queue != nullptr)
                                     queue->push(new RpcSetPet(State.originalNamePlate));
                                 ImGui::SameLine();
-                                if (AnimatedButton("Nameplate ", true, ImVec2(0, 0)) && queue != nullptr)
+                                if (AnimatedButton("名牌 ", true, ImVec2(0, 0)) && queue != nullptr)
                                     queue->push(new RpcSetNamePlate(State.originalNamePlate));
                             }
                         }
@@ -1611,7 +1611,7 @@ namespace PlayersTab {
                             State.suicideLoop = false;
                         }
                         ImGui::SameLine();
-                        ImGui::Text(std::format("Stop Suicide Loop ({})", 800 - State.suicideCount * 4).c_str());
+                        ImGui::Text(std::format("停止自杀循环 ({})", 800 - State.suicideCount * 4).c_str());
                     }
 
                     if (!State.SafeMode && selectedPlayers.size() == 1 && IsInGame()) {
@@ -1812,7 +1812,7 @@ namespace PlayersTab {
                             }
                         }
                         /*ImGui::SameLine();
-                        if (AnimatedButton("Force Overrule")) {
+                        if (AnimatedButton("强制覆盖")) {
                             State.taskRpcQueue.push(new RpcOverrulePlayer(selectedPlayer.get_PlayerControl()));
                             State.taskRpcQueue.push(new RpcEndMeeting());
                         }*/
@@ -1987,7 +1987,7 @@ namespace PlayersTab {
                                 State.ColorCycledPlayers.push_back(pid);
                         }
 
-                        ImGui::Text("Change cycling interval in Self > Randomizers!");
+                        ImGui::Text("在“自身 > 随机选项”中更改循环间隔！");
                     }
 
                     if (IsHost() && (IsInGame() || IsInLobby()) && !selectedPlayer.is_LocalPlayer() && selectedPlayers.size() == 1) {
@@ -1998,7 +1998,7 @@ namespace PlayersTab {
                         if ((IsInGame() || IsInLobby()) && !selectedPlayer.is_Disconnected() && !selectedPlayer.is_LocalPlayer())
                         {
                             if (State.playerToWhisper.equals(State.selectedPlayer) && State.activeWhisper) {
-                                if (AnimatedButton("Stop Whispering To")) {
+                                if (AnimatedButton("停止向其发送悄悄话")) {
                                     State.playerToWhisper = {};
                                     State.activeWhisper = false;
                                 }
@@ -2011,14 +2011,14 @@ namespace PlayersTab {
                             }
                         }
                         //we have to send these rpc messages as ourselves since anticheat only allows you to send rpcs with your own net id
-                        /*if (AnimatedButton(!State.SafeMode ? "Force AUM Detection" : "Fake AUM Detection")) {
+                        /*if (AnimatedButton(!State.SafeMode ? "强制检测 AUM" : "伪造 AUM 检测")) {
                             if (IsInGame()) State.rpcQueue.push(new RpcForceDetectAum(selectedPlayer, !State.SafeMode));
                             if (IsInLobby()) State.lobbyRpcQueue.push(new RpcForceDetectAum(selectedPlayer, !State.SafeMode));
                         }
                         ImGui::SameLine();*/
                         if (!State.SafeMode) {
                             static std::string scMessage = "";
-                            if (AnimatedButton("Force SickoChat")) {
+                            if (AnimatedButton("强制使用 SickoChat")) {
                                 if (IsInGame()) State.rpcQueue.push(new RpcForceSickoChat(selectedPlayer, scMessage));
                                 if (IsInLobby()) State.lobbyRpcQueue.push(new RpcForceSickoChat(selectedPlayer, scMessage));
                             }
@@ -2030,13 +2030,13 @@ namespace PlayersTab {
                         if (!State.SafeMode && (IsInGame() || IsInLobby()) && !selectedPlayer.is_Disconnected() && !selectedPlayer.is_LocalPlayer())
                         {
                             if (State.playerToChatAs.equals(State.selectedPlayer) && State.activeChatSpoof) {
-                                if (AnimatedButton("Stop Chatting As")) {
+                                if (AnimatedButton("停止以此身份聊天")) {
                                     State.playerToChatAs = {};
                                     State.activeChatSpoof = false;
                                 }
                             }
                             else {
-                                if (AnimatedButton("Chat As")) {
+                                if (AnimatedButton("以此身份聊天")) {
                                     State.playerToChatAs = State.selectedPlayer;
                                     State.activeChatSpoof = true;
                                 }
@@ -2090,7 +2090,7 @@ namespace PlayersTab {
                         ImGui::InputInt("秒", &banSeconds); banSeconds = std::clamp(banSeconds, 0, 59);
                         ImGui::PopItemWidth();
 
-                        if (ImGui::Button("Confirm TempBan")) {
+                        if (ImGui::Button("确认临时封禁")) {
                             std::string targetFC = convert_from_string(selectedPlayer.get_PlayerData()->fields.FriendCode);
                             std::string selfFC = convert_from_string((*Game::pLocalPlayer)->fields.FriendCode);
                             if (!targetFC.empty() && targetFC != selfFC) {
@@ -2144,7 +2144,7 @@ namespace PlayersTab {
                             ImGui::SameLine();
                             CustomListBoxInt("  ", &addRoleIndex, roleVector, 130.0f * State.dpiScale, ImVec4(0, 0, 0, 0), ImGuiComboFlags_None);
                             ImGui::SameLine();
-                            if (AnimatedButton("Add##PlayerRole")) {
+                            if (AnimatedButton("添加##PlayerRole")) {
                                 SetFriendCodeInRole(targetFC, addRoleIndex + 1, true);
                             }
 

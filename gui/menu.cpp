@@ -107,7 +107,7 @@ namespace Menu {
 			{"显示玩家数据通知", "工具"}, {"踢出已警告玩家", "工具"},
 			{"封禁已警告玩家", "工具"}, {"Notify Warned Players", "工具"},
 			{"启用临时封禁系统", "工具"}, {"Notify Warned Players", "工具"},
-			{"Player History", "历史记录"}, {"房间历史记录", "历史记录"}
+			{"玩家历史记录", "历史记录"}, {"房间历史记录", "历史记录"}
 		}},
 		{"自身", {
 			{"最大视野", "视觉效果"}, {"透视墙体", "视觉效果"}, {"禁用 HUD", "视觉效果"}, {"自由视角", "视觉效果"},
@@ -148,9 +148,9 @@ namespace Menu {
 			{"在玩家之间循环", "随机功能"}, {"为所有人循环", "随机功能"},
 			{"混淆器（随意随机外观）", "随机功能"},
 			{"外观预设", "随机功能"}, {"不受断线惩罚", "反利用"},
-			{"Resist Targeted Sabotages (Non-Host)", "反利用"}, {"Resist Unauthorized Teleports", "反利用"},
-			{"Resist Unauthorized Ziplines", "反利用"}, {"Resist Attempt to Ban", "反利用"},
-			{"Ignore Unauthorized Despawns", "反利用"}, {"Resist Votekicks Against Self", "反利用"},
+			{"抵御针对性破坏（非房主）", "反利用"}, {"抵御未经授权的传送", "反利用"},
+			{"抵御未经授权的滑索", "反利用"}, {"抵御封禁尝试", "反利用"},
+			{"忽略未经授权的消失操作", "反利用"}, {"抵御针对自己的投票踢出", "反利用"},
 			{"阻止房间崩溃尝试", "反利用"}, {"阻止针对所有人的通风管传送漏洞", "反利用"},
 			{"文本编辑器", "文本编辑器"}
 		}},
@@ -465,8 +465,8 @@ namespace Menu {
 			ImVec4 DiddyCol = ImVec4(0.79f, 0.03f, 1.f, 1.f);
 			/*if (State.AprilFoolsMode) {
 				ImGui::SameLine(0.f, 0.f);
-				if (State.DiddyPartyMode) ImGui::TextColored(DiddyCol, " [Diddy Party Mode]");
-				else ImGui::TextColored(DiddyCol, IsChatCensored() || IsStreamerMode() ? " [F***son Mode]" : " [Fuckson Mode]");
+				if (State.DiddyPartyMode) ImGui::TextColored(DiddyCol, "［Diddy Party 模式］");
+				else ImGui::TextColored(DiddyCol, IsChatCensored() || IsStreamerMode() ? "［F***son 模式］" : "［Fuckson 模式］");
 			}*/
 			ImGui::SameLine(ImGui::GetWindowWidth() - 19 * State.dpiScale);
 			if (ImGui::Button("-")) State.ShowMenu = false; //minimize button
@@ -559,7 +559,7 @@ namespace Menu {
 					ImGui::TextColored(PanicCol, "快捷键！");
 				}
 				else {
-					ImGui::TextColored(PanicCol, ("Press " + (std::string)KeyBinds::ToString(State.KeyBinds.Toggle_Sicko)).c_str());
+					ImGui::TextColored(PanicCol, ("按下 " + (std::string)KeyBinds::ToString(State.KeyBinds.Toggle_Sicko)).c_str());
 					ImGui::TextColored(PanicCol, ("以重新启用！"));
 				}
 				ImGui::TextColored(PanicCol, "是否继续？");

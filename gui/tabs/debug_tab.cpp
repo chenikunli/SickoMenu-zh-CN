@@ -81,14 +81,14 @@ namespace DebugTab {
 
 			if (safeModeWarnState) {
 				BoldText("警告", ImVec4(1.f, 0.f, 0.f, 1.f));
-				ImGui::Text("By turning off Safe Mode, you can unlock functions");
-				ImGui::Text("that are usually detected by the anticheat.");
+				ImGui::Text("关闭安全模式即可解锁一些功能");
+				ImGui::Text("这些功能通常会被反作弊检测到。");
 				ImGui::Text(" ");
-				ImGui::Text("However, you NEED to ensure that the lobby host has a reduced");
-				ImGui::Text("anticheat (host authority), so the other functions work.");
+				ImGui::Text("不过，你必须确保房间房主使用了精简版");
+				ImGui::Text("反作弊（房主权限），这样其他功能才能正常使用。");
 				ImGui::Text(" ");
-				ImGui::Text("Otherwise, you will get banned from the lobby by the anticheat!");
-				ImGui::Text("NOTE: The developers will NOT be held responsible for this.");
+				ImGui::Text("否则，你会被反作弊系统踢出房间！");
+				ImGui::Text("注意：开发者对此概不负责。");
 				ImGui::Text(" ");
 				ImGui::Text("确定要关闭吗？");
 
@@ -108,16 +108,16 @@ namespace DebugTab {
 				if (currentTime - timer < 5.0f) {
 					ImGui::SameLine();
 					if (State.SafeMode)
-						ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "Safe Mode is Enabled!");
+						ImGui::TextColored(ImVec4(0.0f, 1.0f, 0.0f, 1.0f), "安全模式已启用！");
 					else
-						ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Safe Mode is Disabled! (The likelihood of getting banned increases)");
+						ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "安全模式已禁用！（被封禁的风险会增加）");
 				}
 				else {
 					SafeModeNotification = false;
 				}
 			}*/
 
-			// ImGui::Text("Keep safe mode on in official servers (NA, Europe, Asia) to prevent anticheat detection!");
+			// ImGui::Text("在官方服务器（北美、欧洲、亚洲）中请保持安全模式开启，以免被反作弊检测到！");
 		}
 
 		ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
@@ -129,18 +129,18 @@ namespace DebugTab {
 				for (const auto& pair : State.replayWalkPolylineByPlayer) {
 					numWalkPoints += pair.second.pendingPoints.size() + pair.second.simplifiedPoints.size();
 				}
-				ImGui::Text("Num Walk Points: %d", numWalkPoints);
-				ImGui::Text("Num Live Replay Events: %d", State.liveReplayEvents.size());
-				ImGui::Text("Num Live Console Events: %d", State.liveConsoleEvents.size());
+				ImGui::Text("行走点数量：%d", numWalkPoints);
+				ImGui::Text("实时回放事件数：%d", State.liveReplayEvents.size());
+				ImGui::Text("实时控制台事件数：%d", State.liveConsoleEvents.size());
 			}
 
-			ImGui::Text("ReplayMatchStart: %s", std::format("{:%OH:%OM:%OS}", State.MatchStart).c_str());
-			ImGui::Text("ReplayMatchCurrent: %s", std::format("{:%OH:%OM:%OS}", State.MatchCurrent).c_str());
-			ImGui::Text("ReplayMatchLive: %s", std::format("{:%OH:%OM:%OS}", std::chrono::system_clock::now()).c_str());
-			ImGui::Text("ReplayIsLive: %s", (State.Replay_IsLive) ? "True" : "False");
-			ImGui::Text("ReplayIsPlaying: %s", (State.Replay_IsPlaying) ? "True" : "False");
+			ImGui::Text("回放比赛开始：%s", std::format("{:%OH:%OM:%OS}", State.MatchStart).c_str());
+			ImGui::Text("当前回放比赛：%s", std::format("{:%OH:%OM:%OS}", State.MatchCurrent).c_str());
+			ImGui::Text("实时回放比赛：%s", std::format("{:%OH:%OM:%OS}", std::chrono::system_clock::now()).c_str());
+			ImGui::Text("回放是否实时：%s", (State.Replay_IsLive) ? "True" : "False");
+			ImGui::Text("回放是否正在播放：%s", (State.Replay_IsPlaying) ? "True" : "False");
 
-			if (AnimatedButton("Re-simplify polylines (check console)"))
+			if (AnimatedButton("重新简化折线（查看控制台）"))
 			{
 				SYNCHRONIZED(Replay::replayEventMutex);
 				for (auto& playerPolylinePair : State.replayWalkPolylineByPlayer)
@@ -190,9 +190,9 @@ namespace DebugTab {
 			ImGui::TextUnformatted(statStream.str().c_str());
 		}
 
-		ImGui::Text(std::format("Active Scene: {}", State.CurrentScene).c_str());
+		ImGui::Text(std::format("当前场景：{}", State.CurrentScene).c_str());
 
-		ImGui::Text(std::format("Current FPS: {}", GetFps()).c_str());
+		ImGui::Text(std::format("当前 FPS：{}", GetFps()).c_str());
 
 		ImGui::EndChild();
 	}

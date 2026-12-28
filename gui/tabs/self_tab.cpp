@@ -340,7 +340,7 @@ namespace SelfTab {
             if (ToggleButton("读取和发送 SickoChat", &State.ReadAndSendSickoChat)) {
                 State.Save();
             }
-            if (State.ReadAndSendSickoChat) ImGui::Text("Send SickoChat messages in regular chat by typing \"/sc [message]\"!");
+            if (State.ReadAndSendSickoChat) ImGui::Text("在普通聊天中输入 \"/sc [message]\" 即可发送 SickoChat 消息！");
             /*static int framesPassed = 0;
             if (AnimatedButton("刷新聊天按钮")) {
                 State.RefreshChatButton = true;
@@ -420,8 +420,8 @@ namespace SelfTab {
 
                 InputString("名称前缀", &State.NamePrefix);
                 InputString("名称后缀", &State.NameSuffix);
-                if (State.UsePrefixAndSuffix) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("Note: Prefix and/or suffix will be cleared from the ends of the name if it contains them."));
-                if (State.UsePrefixAndSuffix) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("This is done to prevent name overflowing."));
+                if (State.UsePrefixAndSuffix) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("注意：如果名称开头或结尾包含前缀和/或后缀，它们将被清除。"));
+                if (State.UsePrefixAndSuffix) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("这样做是为了防止名称溢出。"));
 
                 if (ToggleButton("字体", &State.Font)) {
                     State.Save();
@@ -432,13 +432,13 @@ namespace SelfTab {
                         State.Save();
                     }
                 }
-                if (State.Font) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("Note: The white nickname will not be visible in the chat"));
+                if (State.Font) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("注意：白色昵称在聊天中不可见"));
 
                 /*if (ToggleButton("材质", &State.Material)) {
                     State.Save();
                 }
                 ImGui::SameLine();
-                if (CustomListBoxInt(" Some materials are not supported", &State.MaterialType, MATERIALS, 160.f * State.dpiScale)) {
+                if (CustomListBoxInt(" 部分材质不受支持", &State.MaterialType, MATERIALS, 160.f * State.dpiScale)) {
                     State.Save();
                 }*/
 
@@ -908,7 +908,7 @@ namespace SelfTab {
             /*if (IsInLobby() || IsInGame()) {
                 ImGui::SameLine();
                 std::string roleText = FAKEROLES[int(State.RealRole)];
-                ImGui::Text(("Real Role: " + roleText).c_str());
+                ImGui::Text(("真实身份： " + roleText).c_str());
             }*/
 
             if (!State.SafeMode) {
@@ -978,7 +978,7 @@ namespace SelfTab {
             ImGui::SameLine();
             if (ToggleButton("以杀手身份完成任务", &State.DoTasksAsImpostor)) State.Save();
 
-            if (ToggleButton("Always Drain Kill Cooldown", &State.Impostor_ForceKillCooldownDrain)) State.Save();
+            if (ToggleButton("始终消耗击杀冷却时间", &State.Impostor_ForceKillCooldownDrain)) State.Save();
             if (IsHost()) {
                 ImGui::SameLine();
                 if (ToggleButton("击杀无冷却", &State.Impostor_NoKillCooldown)) State.Save();
@@ -1048,7 +1048,7 @@ namespace SelfTab {
                 }
 
                 if (IsHost() || !State.SafeMode) {
-                    if (ToggleButton(IsHost() ? "Cycle for Everyone (Color ONLY)" : "为所有人循环", &State.CycleForEveryone)) {
+                    if (ToggleButton(IsHost() ? "为所有人循环更换（仅颜色）" : "为所有人循环", &State.CycleForEveryone)) {
                         State.Save();
                     }
                 }
@@ -1062,7 +1062,7 @@ namespace SelfTab {
                 }
                 if (State.cyclerNameGeneration == 2) {
                     if (State.cyclerUserNames.empty())
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username generation will fall back to word combo as you have no names in the cycler.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "循环列表中没有名称，将改用单词组合生成用户名。");
                     static std::string newName = "";
                     InputString("New Name", &newName, ImGuiInputTextFlags_EnterReturnsTrue);
                     ImGui::SameLine();
@@ -1072,7 +1072,7 @@ namespace SelfTab {
                         newName = "";
                     }
                     if (!(IsHost() || !State.SafeMode) && !IsNameValid(newName)) {
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username will be detected by anticheat. This name will be ignored.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "此用户名会被反作弊检测到，因此将被忽略。");
                     }
                     if (!State.cyclerUserNames.empty()) {
                         static int selectedNameIndex = 0;
@@ -1081,7 +1081,7 @@ namespace SelfTab {
                         for (size_t i = 0; i < State.cyclerUserNames.size(); i++) {
                             nameVector[i] = State.cyclerUserNames[i].c_str();
                         }
-                        CustomListBoxInt("Cycler Name to Delete", &selectedNameIndex, nameVector);
+                        CustomListBoxInt("要删除的循环名称", &selectedNameIndex, nameVector);
                         ImGui::SameLine();
                         if (AnimatedButton("删除"))
                             State.cyclerUserNames.erase(State.cyclerUserNames.begin() + selectedNameIndex);
@@ -1159,23 +1159,23 @@ namespace SelfTab {
                     State.Save();
                 }
             }
-            if (!State.SafeMode && ImGui::CollapsingHeader("Confuser Name Options")) {
-                if (CustomListBoxInt("Confuser Name Generation", &State.confuserNameGeneration, NAMEGENERATION, 75 * State.dpiScale)) {
+            if (!State.SafeMode && ImGui::CollapsingHeader("干扰名称选项")) {
+                if (CustomListBoxInt("干扰名称生成", &State.confuserNameGeneration, NAMEGENERATION, 75 * State.dpiScale)) {
                     State.Save();
                 }
                 if (State.confuserNameGeneration == 2) {
                     if (State.cyclerUserNames.empty())
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username generation will fall back to word combo as you have no names in the cycler.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "循环列表中没有名称，将改用单词组合生成用户名。");
                     static std::string newName = "";
                     InputString("New Name ", &newName, ImGuiInputTextFlags_EnterReturnsTrue);
                     ImGui::SameLine();
-                    if (AnimatedButton("Add Name ")) {
+                    if (AnimatedButton("添加名称 ")) {
                         State.cyclerUserNames.push_back(newName);
                         State.Save();
                         newName = "";
                     }
                     if (!(IsHost() || !State.SafeMode) && !IsNameValid(newName)) {
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Username will be detected by anticheat. This name will be ignored.");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "此用户名会被反作弊检测到，因此将被忽略。");
                     }
                     if (!State.cyclerUserNames.empty()) {
                         static int selectedNameIndex = 0;
@@ -1184,9 +1184,9 @@ namespace SelfTab {
                         for (size_t i = 0; i < State.cyclerUserNames.size(); i++) {
                             nameVector[i] = State.cyclerUserNames[i].c_str();
                         }
-                        CustomListBoxInt("Confuser Name to Delete", &selectedNameIndex, nameVector);
+                        CustomListBoxInt("要删除的干扰名称", &selectedNameIndex, nameVector);
                         ImGui::SameLine();
-                        if (AnimatedButton("Delete "))
+                        if (AnimatedButton("删除 "))
                             State.cyclerUserNames.erase(State.cyclerUserNames.begin() + selectedNameIndex);
                     }
                 }
@@ -1203,11 +1203,11 @@ namespace SelfTab {
                     for (auto& p : State.CosmeticPresets) names.push_back(p.Name.c_str());
                     CustomListBoxInt("预设", &State.SelectedCosmeticPreset, names, 200.0f * State.dpiScale, ImVec4(0, 0, 0, 0), 0);
                     ImGui::SameLine();
-                    if (AnimatedButton("Apply##cosmeticpreset")) {
+                    if (AnimatedButton("应用##cosmeticpreset")) {
                         ApplyCosmeticPreset(State.CosmeticPresets[std::clamp(State.SelectedCosmeticPreset, 0, (int)State.CosmeticPresets.size() - 1)]);
                     }
                     ImGui::SameLine();
-                    if (AnimatedButton("Update##cosmeticpreset")) {
+                    if (AnimatedButton("更新##cosmeticpreset")) {
                         auto outfit = GetPlayerOutfit(GetPlayerData(*Game::pLocalPlayer));
                         if (outfit != nullptr) {
                             int idx = std::clamp(State.SelectedCosmeticPreset, 0, (int)State.CosmeticPresets.size() - 1);
@@ -1222,7 +1222,7 @@ namespace SelfTab {
                         }
                     }
                     ImGui::SameLine();
-                    if (AnimatedButton("Delete##cosmeticpreset")) {
+                    if (AnimatedButton("删除##cosmeticpreset")) {
                         int idx = std::clamp(State.SelectedCosmeticPreset, 0, (int)State.CosmeticPresets.size() - 1);
                         State.CosmeticPresets.erase(State.CosmeticPresets.begin() + idx);
                         if (State.CosmeticPresets.size() != 0)
@@ -1241,7 +1241,7 @@ namespace SelfTab {
                     ImGui::SetNextItemWidth(160 * State.dpiScale);
                     InputString("Preset Name##cosmetic", &newCosmeticName);
                     ImGui::SameLine();
-                    if (AnimatedButton("Save Current##cosmeticpreset")) {
+                    if (AnimatedButton("保存当前##cosmeticpreset")) {
                         auto outfit = GetPlayerOutfit(GetPlayerData(*Game::pLocalPlayer));
                         if (outfit != nullptr) {
                             Settings::CosmeticPreset p;
@@ -1263,17 +1263,17 @@ namespace SelfTab {
 
         if (openAntiExploit) {
             if (ToggleButton("不受断线惩罚", &State.AntiExploit_DisconnectPenalties)) State.Save();
-            if (ToggleButton("Resist Targeted Sabotages (Non-Host)", &State.AntiExploit_UnauthorizedSabotages)) State.Save();
-            if (ToggleButton("Resist Unauthorized Teleports", &State.AntiExploit_UnauthorizedTeleports)) State.Save();
-            if (ToggleButton("Resist Unauthorized Ziplines", &State.AntiExploit_UnauthorizedZiplines)) State.Save();
-            if (ToggleButton("Resist Attempt to Ban", &State.AntiExploit_AttemptToBan)) State.Save();
+            if (ToggleButton("抵御针对性破坏（非房主）", &State.AntiExploit_UnauthorizedSabotages)) State.Save();
+            if (ToggleButton("抵御未经授权的传送", &State.AntiExploit_UnauthorizedTeleports)) State.Save();
+            if (ToggleButton("抵御未经授权的滑索", &State.AntiExploit_UnauthorizedZiplines)) State.Save();
+            if (ToggleButton("抵御封禁尝试", &State.AntiExploit_AttemptToBan)) State.Save();
 
             ImGui::NewLine();
             ImGui::Text("房主反漏洞保护");
-            if (ToggleButton("Resist Votekicks Against Self", &State.AntiExploit_VotekicksAgainstSelfHost)) State.Save();
+            if (ToggleButton("抵御针对自己的投票踢出", &State.AntiExploit_VotekicksAgainstSelfHost)) State.Save();
             if (ToggleButton("阻止房间崩溃尝试", &State.AntiExploit_CrashLobbyHost)) State.Save();
             if (ToggleButton("阻止针对所有人的通风管传送漏洞", &State.AntiExploit_VentTeleportHost)) State.Save();
-            if (ToggleButton("Ignore Unauthorized Despawns", &State.AntiExploit_UnauthorizedDespawnsHost)) State.Save();
+            if (ToggleButton("忽略未经授权的消失操作", &State.AntiExploit_UnauthorizedDespawnsHost)) State.Save();
         }
 
         if (openTextEditor) {
@@ -1305,7 +1305,7 @@ namespace SelfTab {
             ImGui::SameLine();
             CustomListBoxInt(" ", &fontType, FONTS, 160.f * State.dpiScale);
             ImGui::Dummy(ImVec2(-5, -5) * State.dpiScale);
-            if (State.Font) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("Note: The white nickname will not be visible in the chat"));
+            if (State.Font) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("注意：白色昵称在聊天中不可见"));
 
             ImGui::Dummy(ImVec2(2, 2) * State.dpiScale);
 
@@ -1313,7 +1313,7 @@ namespace SelfTab {
                 State.Save();
             }
             ImGui::SameLine();
-            if (CustomListBoxInt(" Some materials are not supported", &State.MaterialType, MATERIALS, 160.f * State.dpiScale)) {
+            if (CustomListBoxInt(" 部分材质不受支持", &State.MaterialType, MATERIALS, 160.f * State.dpiScale)) {
                 State.Save();
             }*/
 

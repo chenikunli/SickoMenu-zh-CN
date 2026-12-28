@@ -770,7 +770,7 @@ namespace GameTab {
                 for (size_t i = 0; i < State.BlacklistFriendCodes.size(); i++) {
                     bCodeVector[i] = State.BlacklistFriendCodes[i].c_str();
                 }
-                CustomListBoxInt("Player to Delete", &selectedBCodeIndex, bCodeVector);
+                CustomListBoxInt("要删除的玩家", &selectedBCodeIndex, bCodeVector);
                 ImGui::SameLine();
                 if (AnimatedButton("删除"))
                     State.BlacklistFriendCodes.erase(State.BlacklistFriendCodes.begin() + selectedBCodeIndex);
@@ -807,7 +807,7 @@ namespace GameTab {
                 for (size_t i = 0; i < State.WhitelistFriendCodes.size(); i++) {
                     wCodeVector[i] = State.WhitelistFriendCodes[i].c_str();
                 }
-                CustomListBoxInt("Player to Delete\n", &selectedWCodeIndex, wCodeVector);
+                CustomListBoxInt("要删除的玩家\n", &selectedWCodeIndex, wCodeVector);
                 ImGui::SameLine();
                 if (AnimatedButton("删除\n"))
                     State.WhitelistFriendCodes.erase(State.WhitelistFriendCodes.begin() + selectedWCodeIndex);
@@ -963,24 +963,24 @@ namespace GameTab {
                 State.Save();
             }
 
-            if (State.CrashSpamReport) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("When the game starts, the lobby is destroyed"));
+            if (State.CrashSpamReport) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("游戏开始时，大厅将被解散"));
 
             /*if (!IsInGame() && !IsInLobby()) {
                 if (ToggleButton("Overflow", &State.Overflow)) {
                     State.Save();
                 }
 
-                if (State.Overflow) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("Players who joined a lobby before you are disconnected after 30 seconds"));
+                if (State.Overflow) ImGui::TextColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), ("比你先加入大厅的玩家将在 30 秒后断开连接"));
             }*/
 
             if (State.AprilFoolsMode) {
-                ImGui::TextColored(ImVec4(0.79f, 0.03f, 1.f, 1.f), State.DiddyPartyMode ? "Diddy Party Mode" : (IsChatCensored() || IsStreamerMode() ? "F***son Mode" : "Fuckson Mode"));
-                if (ToggleButton("Mog Everyone [Sigma]", &State.BrainrotEveryone)) {
+                ImGui::TextColored(ImVec4(0.79f, 0.03f, 1.f, 1.f), State.DiddyPartyMode ? "Diddy Party 模式" : (IsChatCensored() || IsStreamerMode() ? "F***son 模式" : "Fuckson 模式"));
+                if (ToggleButton("碾压所有人 [Sigma]", &State.BrainrotEveryone)) {
                     if (State.ChatSpam) State.ChatSpam = false;
                     if (State.RizzUpEveryone) State.RizzUpEveryone = false;
                     State.Save();
                 }
-                if (/*State.DiddyPartyMode && */ToggleButton("Rizz Up Everyone [Skibidi]", &State.RizzUpEveryone)) {
+                if (/*State.DiddyPartyMode && */ToggleButton("魅惑所有人 [Skibidi]", &State.RizzUpEveryone)) {
                     if (State.ChatSpam) State.ChatSpam = false;
                     if (State.BrainrotEveryone) State.BrainrotEveryone = false;
                     State.Save();
@@ -994,7 +994,7 @@ namespace GameTab {
                 if (ToggleButton("踢出所有人", &State.KickEveryone)) {
                     State.Save();
                 }
-                SteppedSliderFloat("Kick/Ban Delay", &State.AutoPunishDelay, 0.f, 10.f, 0.1f, "%.1f", ImGuiSliderFlags_NoInput);
+                SteppedSliderFloat("踢出/封禁延迟", &State.AutoPunishDelay, 0.f, 10.f, 0.1f, "%.1f", ImGuiSliderFlags_NoInput);
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
                 const char* buttonLabel = IsInGame() ? "Kick AFK Players" : "Kick AFK Players [GAME ONLY]";
                 if (ToggleButton(buttonLabel, &State.KickAFK)) {
@@ -1014,13 +1014,13 @@ namespace GameTab {
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
                 if (State.KickAFK && ImGui::CollapsingHeader(header.c_str()))
                 {
-                    SteppedSliderFloat("Time Before Kick", &State.TimerAFK, 40.f, 350.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                    SteppedSliderFloat("踢出前等待时间", &State.TimerAFK, 40.f, 350.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     if (State.SecondChance) {
-                        SteppedSliderFloat("Extra Time", &State.AddExtraTime, 15.f, 120.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
-                        SteppedSliderFloat("Min Time Before Adding", &State.ExtraTimeThreshold, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                        SteppedSliderFloat("额外时间", &State.AddExtraTime, 15.f, 120.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                        SteppedSliderFloat("添加前最短等待时间", &State.ExtraTimeThreshold, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     }
                     if (State.NotificationsAFK) {
-                        SteppedSliderFloat("Warn-AFK Notifications Time", &State.NotificationTimeWarn, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                        SteppedSliderFloat("AFK 警告通知时间", &State.NotificationTimeWarn, 5.f, 60.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     }
                 }
                 ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
@@ -1077,7 +1077,7 @@ namespace GameTab {
                         for (size_t i = 0; i < State.LockedNames.size(); i++) {
                             bNameVector[i] = State.LockedNames[i].c_str();
                         }
-                        CustomListBoxInt("Nickname to Delete", &selectedName, bNameVector);
+                        CustomListBoxInt("要删除的昵称", &selectedName, bNameVector);
                         ImGui::SameLine();
                         if (AnimatedButton("删除"))
                             State.LockedNames.erase(State.LockedNames.begin() + selectedName);
@@ -1140,7 +1140,7 @@ namespace GameTab {
                         for (const auto& entry : warnedList) warnedCStrs.push_back(entry.c_str());
 
                         ImGui::PushItemWidth(200);
-                        CustomListBoxInt("Warned FriendCodes", &selectedWarned, warnedCStrs);
+                        CustomListBoxInt("已警告的好友代码", &selectedWarned, warnedCStrs);
                         ImGui::PopItemWidth();
 
                         ImGui::SameLine();
@@ -1326,15 +1326,15 @@ namespace GameTab {
                 }
 
                 ImGui::Dummy(ImVec2(10, 10) * State.dpiScale);
-                ImGui::TextColored(ImVec4(1, 0, 0, 1), "Note: Temporary Ban Features\nWorks as Host Only!");
+                ImGui::TextColored(ImVec4(1, 0, 0, 1), "注意：临时封禁功能\n仅房主可用！");
                 ImGui::EndGroup();
             }
         }
 
         if (openHistory) {
             ImGui::Dummy(ImVec2(0, 3)* State.dpiScale);
-            if (ImGui::CollapsingHeader("Player History", ImGuiTreeNodeFlags_DefaultOpen)) {
-                ImGui::Text("Last 100 players:");
+            if (ImGui::CollapsingHeader("玩家历史记录", ImGuiTreeNodeFlags_DefaultOpen)) {
+                ImGui::Text("最近 100 名玩家：");
 
             static std::string historySearchBuf = "";
             ImGui::SetNextItemWidth(200);
@@ -1420,13 +1420,13 @@ namespace GameTab {
                     ImGui::BeginGroup();
 
                     ImGui::Text("正在使用修改客户端：%s", p.IsModded ? "是" : "否");
-                    if (p.IsModded && !p.ModClient.empty()) ImGui::Text("Client Name: %s", p.ModClient.c_str());
+                    if (p.IsModded && !p.ModClient.empty()) ImGui::Text("客户端名称：%s", p.ModClient.c_str());
                     ImGui::NewLine();
-                    ImGui::Text("Friend Code: %s", p.FriendCode.c_str());
-                    ImGui::Text("PUID: %s", p.Puid.c_str());
+                    ImGui::Text("好友代码：%s", p.FriendCode.c_str());
+                    ImGui::Text("PUID：%s", p.Puid.c_str());
                     ImGui::Text("等级：%d", p.Level);
                     ImGui::Text("平台：%s", p.Platform.c_str());
-                    ImGui::Text("Name-Checker: %s", p.NameCheck ? "是" : "无");
+                    ImGui::Text("名称检查器：%s", p.NameCheck ? "是" : "无");
                     ImGui::NewLine();
 
                     if (AnimatedButton("复制信息"))
@@ -1603,7 +1603,7 @@ namespace GameTab {
                 else {
                     SliderIntV2("Lobbies to Show", &State.LobbyHistoryLimit, 1, 50, "%d", ImGuiSliderFlags_NoInput);
                     int displayCount = (int)State.LobbyHistory.size() < State.LobbyHistoryLimit ? (int)State.LobbyHistory.size() : State.LobbyHistoryLimit;
-                    ImGui::Text("Last %d/%d lobbies:", displayCount, State.LobbyHistoryLimit);
+                    ImGui::Text("最近的大厅：%d/%d", displayCount, State.LobbyHistoryLimit);
                     ImGui::Columns(3, "lobbyHistoryCols", false);
                     ImGui::SetColumnWidth(0, 80 * State.dpiScale);
                     ImGui::SetColumnWidth(1, 120 * State.dpiScale);
@@ -1675,16 +1675,16 @@ namespace GameTab {
                     ImGui::Text("确认驱逐：%s", (options.GetBool(app::BoolOptionNames__Enum::ConfirmImpostor) ? "开" : "关"));
                     switch (options.GetInt(app::Int32OptionNames__Enum::KillDistance)) {
                     case 0:
-                        ImGui::Text("Kill Distance: Short");
+                        ImGui::Text("击杀距离：短");
                         break;
                     case 1:
-                        ImGui::Text("Kill Distance: Medium");
+                        ImGui::Text("击杀距离：中");
                         break;
                     case 2:
-                        ImGui::Text("Kill Distance: Long");
+                        ImGui::Text("击杀距离：长");
                         break;
                     default:
-                        ImGui::Text("Kill Distance: Other");
+                        ImGui::Text("击杀距离：其他");
                         break;
                     }
 
@@ -1692,126 +1692,126 @@ namespace GameTab {
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Engineers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Engineer));
-                    ImGui::Text("Engineer Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Engineer));
-                    ImGui::Text("Engineer Vent Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::EngineerCooldown, 1.0F));
-                    ImGui::Text("Engineer Duration in Vent: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::EngineerInVentMaxTime, 1.0F));
+                    ImGui::Text("工程师上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Engineer));
+                    ImGui::Text("工程师概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Engineer));
+                    ImGui::Text("工程师通风管冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::EngineerCooldown, 1.0F));
+                    ImGui::Text("工程师在通风管内的持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::EngineerInVentMaxTime, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Scientists: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Scientist));
-                    ImGui::Text("Scientist Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Scientist));
-                    ImGui::Text("Scientist Vitals Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ScientistCooldown, 1.0F));
-                    ImGui::Text("Scientist Battery Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ScientistBatteryCharge, 1.0F));
+                    ImGui::Text("科学家上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Scientist));
+                    ImGui::Text("科学家概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Scientist));
+                    ImGui::Text("科学家的生命体征监测冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::ScientistCooldown, 1.0F));
+                    ImGui::Text("科学家电池持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::ScientistBatteryCharge, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Noisemakers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Noisemaker));
-                    ImGui::Text("Noisemaker Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Noisemaker));
-                    ImGui::Text("Noisemaker Alert Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::NoisemakerAlertDuration, 1.0F));
+                    ImGui::Text("报信人上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Noisemaker));
+                    ImGui::Text("报信人概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Noisemaker));
+                    ImGui::Text("报信人警报持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::NoisemakerAlertDuration, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Trackers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Tracker));
-                    ImGui::Text("Tracker Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Tracker));
-                    ImGui::Text("Tracking Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::TrackerDuration, 1.0F));
-                    ImGui::Text("Tracking Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::TrackerCooldown, 1.0F));
-                    ImGui::Text("Tracking Delay: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::TrackerDelay, 1.0F));
+                    ImGui::Text("追踪者上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Tracker));
+                    ImGui::Text("追踪者概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Tracker));
+                    ImGui::Text("追踪冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::TrackerDuration, 1.0F));
+                    ImGui::Text("追踪持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::TrackerCooldown, 1.0F));
+                    ImGui::Text("追踪延迟：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::TrackerDelay, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Detectives: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Detective));
-                    ImGui::Text("Detective Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Detective));
-                    ImGui::Text("Detective Suspect Limit: %.2f", options.GetFloat(app::FloatOptionNames__Enum::DetectiveSuspectLimit, 1.0F));
+                    ImGui::Text("侦探上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Detective));
+                    ImGui::Text("侦探概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Detective));
+                    ImGui::Text("侦探嫌疑人上限：%.2f", options.GetFloat(app::FloatOptionNames__Enum::DetectiveSuspectLimit, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Max Guardian Angels: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::GuardianAngel));
-                    ImGui::Text("Guardian Angel Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::GuardianAngel));
-                    ImGui::Text("Guardian Angel Protect Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::GuardianAngelCooldown, 1.0F));
-                    ImGui::Text("Guardian Angel Protection Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ProtectionDurationSeconds, 1.0F));
+                    ImGui::Text("守护天使上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::GuardianAngel));
+                    ImGui::Text("守护天使概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::GuardianAngel));
+                    ImGui::Text("守护天使保护冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::GuardianAngelCooldown, 1.0F));
+                    ImGui::Text("守护天使保护持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::ProtectionDurationSeconds, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Max Influencers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::SpiritGuide));
-                    ImGui::Text("Influencer Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::SpiritGuide));
-                    ImGui::Text("Influencer Message Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::SpiritGuideCooldownSeconds, 1.0F));
+                    ImGui::Text("影响者上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::SpiritGuide));
+                    ImGui::Text("影响者概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::SpiritGuide));
+                    ImGui::Text("影响者消息冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::SpiritGuideCooldownSeconds, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Max Shapeshifters: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Shapeshifter));
-                    ImGui::Text("Shapeshifter Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Shapeshifter));
-                    ImGui::Text("Shapeshifter Shift Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterCooldown, 1.0F));
-                    ImGui::Text("Shapeshifter Shift Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterDuration, 1.0F));
+                    ImGui::Text("变形者上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Shapeshifter));
+                    ImGui::Text("变形者概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Shapeshifter));
+                    ImGui::Text("变形者变形冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterCooldown, 1.0F));
+                    ImGui::Text("变形者变形持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::ShapeshifterDuration, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Phantoms: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Phantom));
-                    ImGui::Text("Phantom Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Phantom));
-                    ImGui::Text("Phantom Vanish Cooldown: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::PhantomCooldown, 1.0F));
-                    ImGui::Text("Phantom Vanish Duration: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::PhantomDuration, 1.0F));
+                    ImGui::Text("幻影上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Phantom));
+                    ImGui::Text("幻影概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Phantom));
+                    ImGui::Text("幻影隐身冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::PhantomCooldown, 1.0F));
+                    ImGui::Text("幻影隐身持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::PhantomDuration, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Vipers: %d", roleRates.GetRoleCount(app::RoleTypes__Enum::Viper));
-                    ImGui::Text("Viper Chance: %d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Viper));
-                    ImGui::Text("Viper Dissolve Time: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::ViperDissolveTime, 1.0F));
+                    ImGui::Text("毒蛇上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Viper));
+                    ImGui::Text("毒蛇概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Viper));
+                    ImGui::Text("毒蛇溶解时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::ViperDissolveTime, 1.0F));
                 }
                 else if (options.GetGameMode() == GameModes__Enum::HideNSeek) {
 
                     int ImpostorId = options.GetInt(app::Int32OptionNames__Enum::ImpostorPlayerID);
                     if (ImpostorId < 0) {
-                        ImGui::Text("Impostor: Round-robin");
+                        ImGui::Text("内鬼：轮流");
                     }
                     else {
                         std::string ImpostorName = std::format("Selected Impostor: {}", convert_from_string(NetworkedPlayerInfo_get_PlayerName(GetPlayerDataById(ImpostorId), nullptr)));
                         ImGui::Text(const_cast<char*>(ImpostorName.c_str()));
                     }
-                    ImGui::Text("Flashlight Mode: %s", (options.GetBool(app::BoolOptionNames__Enum::UseFlashlight) ? "开" : "关"));
-                    ImGui::Text("Show Names: %s", (options.GetBool(app::BoolOptionNames__Enum::ShowCrewmateNames) ? "开" : "关"));
+                    ImGui::Text("手电筒模式：%s", (options.GetBool(app::BoolOptionNames__Enum::UseFlashlight) ? "开" : "关"));
+                    ImGui::Text("显示名称：%s", (options.GetBool(app::BoolOptionNames__Enum::ShowCrewmateNames) ? "开" : "关"));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Max Vent Uses: %d", options.GetInt(app::Int32OptionNames__Enum::CrewmateVentUses));
-                    ImGui::Text("Duration in Vent: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::CrewmateTimeInVent, 1.0F));
+                    ImGui::Text("通风管使用次数上限：%d", options.GetInt(app::Int32OptionNames__Enum::CrewmateVentUses));
+                    ImGui::Text("通风管内停留时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::CrewmateTimeInVent, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("Hiding Time: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::EscapeTime, 1.0F));
-                    ImGui::Text("Final Hiding Time: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::FinalEscapeTime, 1.0F));
-                    ImGui::Text("Final Seeker Speed: %.2f s", options.GetFloat(app::FloatOptionNames__Enum::SeekerFinalSpeed, 1.0F));
+                    ImGui::Text("躲藏时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::EscapeTime, 1.0F));
+                    ImGui::Text("最终躲藏时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::FinalEscapeTime, 1.0F));
+                    ImGui::Text("最终搜寻者速度：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::SeekerFinalSpeed, 1.0F));
 
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3)* State.dpiScale);
 
-                    ImGui::Text("Hider Flashlight Size: % .2fx", options.GetFloat(app::FloatOptionNames__Enum::CrewmateFlashlightSize, 1.0F));
-                    ImGui::Text("Seeker Flashlight Size: % .2fx", options.GetFloat(app::FloatOptionNames__Enum::ImpostorFlashlightSize, 1.0F));
-                    ImGui::Text("Final Hide Seeker Map: %s", (options.GetBool(app::BoolOptionNames__Enum::SeekerFinalMap) ? "开" : "关"));
-                    ImGui::Text("Final Hide Pings: %s", (options.GetBool(app::BoolOptionNames__Enum::SeekerPings) ? "开" : "关"));
-                    ImGui::Text("Ping Interval: % .2f s", options.GetFloat(app::FloatOptionNames__Enum::MaxPingTime, 1.0F));
+                    ImGui::Text("躲藏者手电筒大小：% .2fx", options.GetFloat(app::FloatOptionNames__Enum::CrewmateFlashlightSize, 1.0F));
+                    ImGui::Text("搜寻者手电筒大小：% .2fx", options.GetFloat(app::FloatOptionNames__Enum::ImpostorFlashlightSize, 1.0F));
+                    ImGui::Text("最终躲藏阶段搜寻者地图：%s", (options.GetBool(app::BoolOptionNames__Enum::SeekerFinalMap) ? "开" : "关"));
+                    ImGui::Text("最终躲藏阶段 Ping：%s", (options.GetBool(app::BoolOptionNames__Enum::SeekerPings) ? "开" : "关"));
+                    ImGui::Text("Ping 间隔：% .2f 秒", options.GetFloat(app::FloatOptionNames__Enum::MaxPingTime, 1.0F));
                 }
             }
             else CloseOtherGroups(Groups::General);

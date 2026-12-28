@@ -294,7 +294,7 @@ namespace SettingsTab {
 					ImGui::Text("访客好友代码长度不能超过 10 个字符，且不能包含井号。");
 				}
 				ImGui::TextColored(ImVec4(0.f, 1.f, 0.f, 1.f), "提示：在自定义好友代码后加一个空格，可以绕过免费聊天限制。");
-				ImGui::TextColored(ImVec4(0.f, 1.f, 0.f, 1.f), "code!");
+				ImGui::TextColored(ImVec4(0.f, 1.f, 0.f, 1.f), "代码！");
 			}*/
 			/*if (AnimatedButton("强制以访客身份登录")) {
 				State.ForceLoginAsGuest = true;
@@ -404,9 +404,9 @@ namespace SettingsTab {
 				ImGui::Text("你的房间只能被其他使用模组的玩家，");
 				ImGui::Text("或拥有房间代码的玩家发现。");
 				ImGui::Text(" ");
-				ImGui::Text("Your lobby will now have a reduced anticheat for everyone,");
-				ImGui::Text("meaning anyone can perform most actions that are usually detected");
-				ImGui::Text("by the anticheat!");
+				ImGui::Text("你的大厅现在会对所有人降低反作弊强度，");
+				ImGui::Text("这意味着任何人都可以执行大多数通常会被反作弊检测到的操作");
+				ImGui::Text("！");
 				ImGui::Text(" ");
 				ImGui::Text("确定要启用吗？");
 
@@ -435,19 +435,19 @@ namespace SettingsTab {
 
 			if (cssWarnState) {
 				BoldText("警告", ImVec4(1.f, 0.f, 0.f, 1.f));
-				ImGui::Text("\"Custom Server Settings\" feature forces all newly created lobbies");
-				ImGui::Text("to use specified Innersloth IP address and port of the server.");
+				ImGui::Text("“自定义服务器设置”功能会强制所有新创建的房间");
+				ImGui::Text("以使用指定的 Innersloth 服务器 IP 地址和端口。");
 				ImGui::Text(" ");
-				ImGui::Text("Last 4 letters of the lobby code are automatically generated");
-				ImGui::Text("based on the IP address and port you set.");
+				ImGui::Text("房间代码的最后 4 个字符会自动生成");
+				ImGui::Text("具体取决于你设置的 IP 地址和端口。");
 				ImGui::Text(" ");
-				ImGui::Text("While active, you cannot join other servers or use the");
-				ImGui::Text("\"Reduce Anticheat While Hosting (+25 Mode)\" feature.");
+				ImGui::Text("启用期间，你无法加入其他服务器，也无法使用");
+				ImGui::Text("“房主模式下降低反作弊强度（+25 模式）”功能。");
 				ImGui::Text(" ");
-				ImGui::Text("To find the required IP and port, enable \"Show Lobby Info\"");
-				ImGui::Text("and check lobbies in Matchmaking.");
+				ImGui::Text("要查找所需的 IP 和端口，请启用“显示大厅信息”");
+				ImGui::Text("并在匹配界面查看大厅。");
 				ImGui::Text(" ");
-				ImGui::Text("Are you sure you want to enable this?");
+				ImGui::Text("确定要启用此功能吗？");
 
 				if (ColoredButton(ImVec4(0.f, 1.f, 0.f, 1.f), "是")) {
 					cssWarnState = false;

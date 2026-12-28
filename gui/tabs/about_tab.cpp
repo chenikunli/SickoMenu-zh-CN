@@ -84,15 +84,15 @@ namespace AboutTab {
 
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" is free and open-source software.");
+            ImGui::Text(" 是免费且开源的软件。");
 
             if (State.SickoVersion.find("pr") != std::string::npos || State.SickoVersion.find("rc") != std::string::npos) {
-                if (State.SickoVersion.find("pr") != std::string::npos) ImGui::TextColored(State.RgbColor, "You have access to pre-releases, enjoy!");
-                else ImGui::TextColored(State.RgbColor, "You have access to the release candidate, enjoy!");
+                if (State.SickoVersion.find("pr") != std::string::npos) ImGui::TextColored(State.RgbColor, "你现在可以使用预发布版本，尽情体验！");
+                else ImGui::TextColored(State.RgbColor, "你现在可以使用候选发布版本，尽情体验！");
                 BoldText("If you don't have access to the pre-release builds channel on our Discord and haven't self-compiled, please report it to our support staff by making a ticket on our Discord server!", ImVec4(0.f, 1.f, 0.f, 1.f));
             }
             else {
-                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "If you've paid for this menu, demand a refund immediately.");
+                ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "如果你为这个菜单付过钱，请立即要求退款。");
                 BoldText("Make sure you have downloaded the latest version of SickoMenu from GitHub or our official Discord!", ImVec4(0.f, 1.f, 0.f, 1.f));
             }
             //hopefully stop people from reselling a foss menu for actual money
@@ -100,36 +100,36 @@ namespace AboutTab {
             if (State.AprilFoolsMode) {
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
                 auto DiddyCol = ImVec4(0.79f, 0.03f, 1.f, 1.f);
-                /*ImGui::TextColored(DiddyCol, std::format("You now have access to a brand new mode: {} Mode!", State.DiddyPartyMode ? "Diddy Party" :
+                /*ImGui::TextColored(DiddyCol, std::format("你现在可以体验全新模式：{} 模式！", State.DiddyPartyMode ? "Diddy Party" :
                 (IsChatCensored() || IsStreamerMode() ? "F***son" : "Fuckson")).c_str());
-                ImGui::TextColored(DiddyCol, "Find all the new features and enjoy!");
-                if (ToggleButton("Diddy Party Mode", &State.DiddyPartyMode)) {
+                ImGui::TextColored(DiddyCol, "快来发现所有新功能，尽情体验吧！");
+                if (ToggleButton("Diddy Party 模式", &State.DiddyPartyMode)) {
                     if (State.RizzUpEveryone) State.RizzUpEveryone = false;
                     State.Save();
                 }*/
-                ImGui::TextColored(DiddyCol, "Happy April Fools'!");
-                ImGui::TextColored(DiddyCol, "This is NOT a real update as the official release is not yet ready.");
-                ImGui::TextColored(DiddyCol, "Please wait for the official release to support the latest versions of Among Us!");
+                ImGui::TextColored(DiddyCol, "愚人节快乐！");
+                ImGui::TextColored(DiddyCol, "这并非正式更新，因为正式版本尚未准备就绪。");
+                ImGui::TextColored(DiddyCol, "请等待正式版本，以支持最新版本的 Among Us！");
             }
 
             if (State.WinterMode) {
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
-                ImGui::TextColored(ImVec4(1.f, 0.5f, 0.5f, 1.f), "Happy Holidays!");
-                ImGui::TextWrapped("For December, SickoMenu now has optional snow animations throughout the month!");
-                if (ToggleButton("Snow Animations in Menu", &State.MenuSnowAnimations)) State.Save();
+                ImGui::TextColored(ImVec4(1.f, 0.5f, 0.5f, 1.f), "节日快乐！");
+                ImGui::TextWrapped("整个十二月，SickoMenu 都提供可选的菜单飘雪动画！");
+                if (ToggleButton("菜单飘雪动画", &State.MenuSnowAnimations)) State.Save();
             }
         }
 
         if (openCredits) {
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" is a fork of");
+            ImGui::Text(" 是一个分支项目，源自");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(AumCol, " AmongUsMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::TextColored(RedCol, " (archived)");
+            ImGui::TextColored(RedCol, "（已归档）");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(", go check it out!");
+            ImGui::Text("，欢迎前往查看！");
 
             if (ColoredButton(AumCol, "AmongUsMenu")) {
                 OpenLink("https://github.com/BitCrackers/AmongUsMenu");
@@ -190,25 +190,25 @@ namespace AboutTab {
                 OpenLink("https://github.com/KulaGGin");
             }
             ImGui::SameLine();
-            ImGui::Text("(Helped with some ImGui code for replay system)");
+            ImGui::Text("（协助编写了回放系统的部分 ImGui 代码）");
 
             if (ColoredButton(AumCol, "tomsa000")) {
                 OpenLink("https://github.com/tomsa000");
             }
             ImGui::SameLine();
-            ImGui::Text("(Helped with fixing memory leaks and smart pointers)");
+            ImGui::Text("（协助修复内存泄漏并处理智能指针）");
 
             if (ColoredButton(AumCol, "cddjr")) {
                 OpenLink("https://github.com/cddjr");
             }
             ImGui::SameLine();
-            ImGui::Text("(Helped in updating to the Fungle release)");
+            ImGui::Text("（协助更新以适配 Fungle 版本）");
 
-            ImGui::Text("Thanks to");
+            ImGui::Text("感谢");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(AumCol, " v0idp");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" for originally creating");
+            ImGui::Text("，最初创建了");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(AumCol, " AmongUsMenu");
             ImGui::SameLine(0.0f, 0.0f);
@@ -217,17 +217,17 @@ namespace AboutTab {
                 OpenLink("https://github.com/v0idp");
             }
 
-            ImGui::Text("Everyone else who contributed to");
+            ImGui::Text("感谢所有为");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(AumCol, " AUM");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" and I couldn't list here.");
+            ImGui::Text("做出贡献但未能一一列出的其他人。");
 
-            ImGui::Text("Thank you for making ");
+            ImGui::Text("感谢你们让");
             ImGui::SameLine(0.0f, 0.0f);
             ImGui::TextColored(SickoCol, "SickoMenu");
             ImGui::SameLine(0.0f, 0.0f);
-            ImGui::Text(" possible!");
+            ImGui::Text("成为可能！");
         }
         ImGui::EndChild();
         ImGui::EndChild();
