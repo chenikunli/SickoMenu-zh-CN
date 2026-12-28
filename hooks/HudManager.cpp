@@ -859,7 +859,7 @@ void dPlayerIdentifierButton_Populate(PlayerIdentifierButton* __this, NetworkedP
     }
     if (!State.PanicMode && State.RevealRoles)
     {
-        std::string roleName = GetRoleName(player->fields.Role, State.AbbreviatedRoleNames);
+        std::string roleName = GetRoleName(player->fields.Role, State.AbbreviatedRoleNames, State.LocalizeRoleNames);
         if (!player->fields.Disconnected) {
             int completedTasks = 0;
             int totalTasks = 0;

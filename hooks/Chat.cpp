@@ -730,7 +730,7 @@ void dChatBubble_SetName(ChatBubble* __this, String* playerName, bool isDead, bo
 					playerName = convert_to_string(GetCustomName(convert_from_string(playerName)));
 				}
 				if (State.RevealRoles && IsInGame()) {
-					playerName = convert_to_string("<size=50%>" + GetRoleName(playerData->fields.Role, State.AbbreviatedRoleNames) + "</size> " + convert_from_string(playerName));
+					playerName = convert_to_string("<size=50%>" + GetRoleName(playerData->fields.Role, State.AbbreviatedRoleNames, State.LocalizeRoleNames) + "</size> " + convert_from_string(playerName));
 				}
 
 				if (State.PlayerColoredDots) {

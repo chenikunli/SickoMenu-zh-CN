@@ -231,7 +231,7 @@ bool CustomListBoxPlayerSelectionMultiple(const char* label, std::array<std::pai
 			ImVec4 nameColor = AmongUsColorToImVec4(Palette__TypeInfo->static_fields->White);
 			if (State.RevealRoles)
 			{
-				std::string roleName = GetRoleName(playerData->fields.Role, State.AbbreviatedRoleNames);
+				std::string roleName = GetRoleName(playerData->fields.Role, State.AbbreviatedRoleNames, State.LocalizeRoleNames);
 				playerName = playerName + " (" + roleName + ")";
 				nameColor = AmongUsColorToImVec4(GetRoleColor(playerData->fields.Role));
 			}

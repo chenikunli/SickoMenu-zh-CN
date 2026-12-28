@@ -379,7 +379,7 @@ void dMeetingHud_Update(MeetingHud* __this, MethodInfo* method) {
                 }
                 if (!State.PanicMode && State.RevealRoles)
                 {
-                    std::string roleName = GetRoleName(playerData->fields.Role, State.AbbreviatedRoleNames);
+                    std::string roleName = GetRoleName(playerData->fields.Role, State.AbbreviatedRoleNames, State.LocalizeRoleNames);
                     if (playerControl != nullptr && !playerData->fields.Disconnected) {
                         int completedTasks = 0;
                         int totalTasks = 0;

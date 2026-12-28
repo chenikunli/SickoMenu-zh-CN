@@ -1506,7 +1506,7 @@ Color GetRoleColor(RoleBehaviour* roleBehaviour, bool gui) {
 
 std::string GetRoleName(RoleBehaviour* roleBehaviour, bool abbreviated /* = false */, bool localized /* = false */)
 {
-    if (roleBehaviour == nullptr) return (abbreviated ? "Unk" : "Unknown");
+    if (roleBehaviour == nullptr) return (abbreviated ? "Unk" : (localized ? "未知" : "Unknown"));
 
     const uint16_t trackerRoleId = 55050;
 
@@ -1515,46 +1515,45 @@ std::string GetRoleName(RoleBehaviour* roleBehaviour, bool abbreviated /* = fals
         roleBehaviour->fields.StringName = (StringNames__Enum)1681;
     }
 
-    std::string fullRoleName = convert_from_string(app::RoleBehaviour_get_NiceName(roleBehaviour, NULL));
-
-    // crewmate and impostor ghosts don't have default role names in the game
+    // Crewmate and Impostor ghosts don't have default role names in the game.
+    // Use explicit Chinese names instead of the game's locale-dependent NiceName.
 
     switch (roleBehaviour->fields.Role)
     {
     case RoleTypes__Enum::Engineer:
-        return (abbreviated ? "Eng" : (localized ? fullRoleName : "Engineer"));
+        return (abbreviated ? "Eng" : (localized ? "工程师" : "Engineer"));
     case RoleTypes__Enum::GuardianAngel:
-        return (abbreviated ? "GA" : (localized ? fullRoleName : "Guardian Angel"));
+        return (abbreviated ? "GA" : (localized ? "守护天使" : "Guardian Angel"));
     case RoleTypes__Enum::Impostor:
-        return (abbreviated ? "Imp" : (localized ? fullRoleName : "Impostor"));
+        return (abbreviated ? "Imp" : (localized ? "内鬼" : "Impostor"));
     case RoleTypes__Enum::Scientist:
-        return (abbreviated ? "Sci" : (localized ? fullRoleName : "Scientist"));
+        return (abbreviated ? "Sci" : (localized ? "科学家" : "Scientist"));
     case RoleTypes__Enum::Shapeshifter:
-        return (abbreviated ? "SS" : (localized ? fullRoleName : "Shapeshifter"));
+        return (abbreviated ? "SS" : (localized ? "变形者" : "Shapeshifter"));
     case RoleTypes__Enum::Crewmate:
-        return (abbreviated ? "Crew" : (localized ? fullRoleName : "Crewmate"));
+        return (abbreviated ? "Crew" : (localized ? "船员" : "Crewmate"));
     case RoleTypes__Enum::CrewmateGhost:
-        return (abbreviated ? "CG" : "Crewmate Ghost");
+        return (abbreviated ? "CG" : (localized ? "船员幽灵" : "Crewmate Ghost"));
     case RoleTypes__Enum::ImpostorGhost:
-        return (abbreviated ? "IG" : "Impostor Ghost");
+        return (abbreviated ? "IG" : (localized ? "内鬼幽灵" : "Impostor Ghost"));
     case RoleTypes__Enum::Noisemaker:
-        return (abbreviated ? "NM" : (localized ? fullRoleName : "Noisemaker"));
+        return (abbreviated ? "NM" : (localized ? "报信者" : "Noisemaker"));
     case RoleTypes__Enum::Tracker:
     case (RoleTypes__Enum)trackerRoleId:
-        return (abbreviated ? "Tra" : (localized ? fullRoleName : "Tracker"));
+        return (abbreviated ? "Tra" : (localized ? "追踪者" : "Tracker"));
     case RoleTypes__Enum::Phantom:
-        return (abbreviated ? "Ph" : (localized ? fullRoleName : "Phantom"));
+        return (abbreviated ? "Ph" : (localized ? "幻影" : "Phantom"));
     case RoleTypes__Enum::Detective:
-        return (abbreviated ? "Det" : (localized ? fullRoleName : "Detective"));
+        return (abbreviated ? "Det" : (localized ? "侦探" : "Detective"));
     case RoleTypes__Enum::Viper:
-        return (abbreviated ? "Vip" : (localized ? fullRoleName : "Viper"));
+        return (abbreviated ? "Vip" : (localized ? "毒蛇" : "Viper"));
     case RoleTypes__Enum::Judge:
-        return (abbreviated ? "Jdg" : (localized ? fullRoleName : "Judge"));
+        return (abbreviated ? "Jdg" : (localized ? "法官" : "Judge"));
     case RoleTypes__Enum::SpiritGuide:
-        return (abbreviated ? "Inf" : (localized ? fullRoleName : "Influencer"));
+        return (abbreviated ? "Inf" : (localized ? "网红" : "Influencer"));
     default:
         // LOG_DEBUG(std::format("{}", (int)roleBehaviour->fields.Role));
-        return (abbreviated ? "Unk" : "Unknown");
+        return (abbreviated ? "Unk" : (localized ? "未知" : "Unknown"));
     }
 }
 
