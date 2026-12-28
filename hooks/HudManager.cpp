@@ -395,15 +395,15 @@ void dPingTracker_Update(PingTracker* __this, MethodInfo* method) {
             else fpsDelay--;
             std::string fpsText = State.ShowFps ? sep : "";
             if (State.ShowFps) {
-                if (fps <= 20) fpsText += std::format("<#f00>FPS: {}</color>", fps);
-                else if (fps <= 40) fpsText += std::format("<#ff0>FPS: {}</color>", fps);
-                else fpsText += std::format("<#0f0>FPS: {}</color>", fps);
+                if (fps <= 20) fpsText += std::format("<#f00>帧率: {}</color>", fps);
+                else if (fps <= 40) fpsText += std::format("<#ff0>帧率: {}</color>", fps);
+                else fpsText += std::format("<#0f0>帧率: {}</color>", fps);
             }
-            std::string timeText = State.ShowTime ? sep + "<#b0f>Time: " +
+            std::string timeText = State.ShowTime ? sep + "<#b0f>时间: " +
                 GetTimeString(State.UseLeadingZeroForHours, State.ShowSeconds) + "</color>" : "";
-            std::string autoKill = State.AutoKill ? (sep + "<#f00>Autokill</color>") : "";
-            std::string noClip = State.NoClip ? (sep + "NoClip") : "";
-            std::string freeCam = State.FreeCam ? (sep + "Freecam") : "";
+            std::string autoKill = State.AutoKill ? (sep + "<#f00>自动击杀</color>") : "";
+            std::string noClip = State.NoClip ? (sep + "穿墙") : "";
+            std::string freeCam = State.FreeCam ? (sep + "自由视角") : "";
             std::string spectating = "";
             if (auto playerToFollow = State.playerToFollow.validate(); playerToFollow.has_value()) {
                 app::NetworkedPlayerInfo_PlayerOutfit* outfit = GetPlayerOutfit(playerToFollow.get_PlayerData());
@@ -411,8 +411,8 @@ void dPingTracker_Update(PingTracker* __this, MethodInfo* method) {
                 std::string colorCode = std::format("<#{:02x}{:02x}{:02x}{:02x}>",
                     playerColor.r, playerColor.g, playerColor.b, playerColor.a);
                 auto name = RemoveHtmlTags(convert_from_string(outfit->fields.PlayerName));
-                if (name == "") spectating = sep + "Now Spectating";
-                else spectating = sep + "Now Spectating: " + colorCode + name + "</color>";
+                if (name == "") spectating = sep + "正在观战";
+                else spectating = sep + "正在观战: " + colorCode + name + "</color>";
             }
             uint8_t pingSize = 100;
             if (!State.OldStylePingText) {
@@ -420,8 +420,8 @@ void dPingTracker_Update(PingTracker* __this, MethodInfo* method) {
                 if (!State.HideWatermark && spectating != "") pingSize = 50;
             }
             std::string hostText = State.ShowHost && IsInGame() ?
-                (IsHost() ? (sep + "You are Host") : std::format("{}Host: {}", sep, GetHostUsername(true))) : "";
-            std::string voteKicksText = (State.ShowVoteKicks && State.VoteKicks > 0) ? std::format("{}Vote Kicks: {}", sep, State.VoteKicks) : "";
+                (IsHost() ? (sep + "你是房主") : std::format("{}房主: {}", sep, GetHostUsername(true))) : "";
+            std::string voteKicksText = (State.ShowVoteKicks && State.VoteKicks > 0) ? std::format("{}投票踢出: {}", sep, State.VoteKicks) : "";
             std::string sickoText = "";
             std::string versionText = "";
             std::string goatText = "";
