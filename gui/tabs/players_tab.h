@@ -2,7 +2,7 @@
 #include "utility.h"
 
 namespace PlayersTab {
-	const std::vector<const char*> FAKEROLES = { "船员", "内鬼", "科学家", "工程师", "守护天使", "变形者", "船员幽灵", "内鬼幽灵", "网红", "幻影", "追踪者", "侦探", "毒蛇", "法官", "网红" };
+	const std::vector<const char*> FAKEROLES = { "船员", "内鬼", "科学家", "工程师", "守护天使", "变形者", "船员幽灵", "内鬼幽灵", "网红", "幻影", "侦察员", "侦探", "毒蛇", "法官", "网红" };
 	const std::vector<const char*> GHOSTROLES = { "守护天使", "船员幽灵", "内鬼幽灵", "网红" };
 	const std::vector<const char*> SHIPVENTS = { "管理员", "走廊", "餐厅", "电气室", "上引擎室", "监控室", "医疗室", "武器库", "下反应堆", "下引擎室", "护盾室", "上反应堆", "Upper Navigation", "Lower Navigation" };
 	const std::vector<const char*> HQVENTS = { "Balcony", "餐厅", "反应堆", "Laboratory", "Office", "管理员", "Greenhouse", "医疗室", "Decontamination", "Locker Room", "Launchpad" };

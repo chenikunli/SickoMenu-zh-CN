@@ -146,8 +146,8 @@ namespace HostTab {
                 {"船员",		State.CrewmateColor},
                 {"科学家",		State.ScientistColor},
                 {"工程师",		State.EngineerColor},
-                {"报信者",		State.NoisemakerColor},
-                {"追踪者",			State.TrackerColor},
+                {"网红",		State.NoisemakerColor},
+                {"侦察员",			State.TrackerColor},
                 {"侦探",		State.DetectiveColor},
                 {"法官",           State.JudgeColor},
                 {"内鬼",		State.ImpostorColor},
@@ -965,7 +965,7 @@ namespace HostTab {
                         MakeBool("Leave Shapeshifting Evidence", shapeshiftEvidence, BoolOptionNames__Enum::ShapeshifterLeaveSkin);
 #pragma endregion
 #pragma region Noisemaker
-                        ImGui::Text("报信者");
+                        ImGui::Text("网红");
                         static float alertDuration = 1.f;
                         static bool alertImps = false;
 
@@ -973,7 +973,7 @@ namespace HostTab {
                         MakeBool("Noisemakers Alert Impostors", alertImps, BoolOptionNames__Enum::NoisemakerImpostorAlert);
 #pragma endregion
 #pragma region Tracker
-                        ImGui::Text("追踪者");
+                        ImGui::Text("侦察员");
                         static float trackerDuration = 1.f, trackerCooldown = 1.f, trackerDelay = 1.f;
 
                         MakeFloat("Tracker Duration", trackerDuration, FloatOptionNames__Enum::TrackerDuration);

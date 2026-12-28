@@ -1540,7 +1540,7 @@ std::string GetRoleName(RoleBehaviour* roleBehaviour, bool abbreviated /* = fals
         return (abbreviated ? "NM" : (localized ? "网红" : "Noisemaker"));
     case RoleTypes__Enum::Tracker:
     case (RoleTypes__Enum)trackerRoleId:
-        return (abbreviated ? "Tra" : (localized ? "追踪者" : "Tracker"));
+        return (abbreviated ? "Tra" : (localized ? "侦察员" : "Tracker"));
     case RoleTypes__Enum::Phantom:
         return (abbreviated ? "Ph" : (localized ? "幻影" : "Phantom"));
     case RoleTypes__Enum::Detective:

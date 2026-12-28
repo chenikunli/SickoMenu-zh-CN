@@ -134,7 +134,7 @@ namespace PlayersTab {
                 {"内鬼幽灵",	State.ImpostorGhostColor},
                 {"网红",		State.NoisemakerColor},
                 {"幻影",			State.PhantomColor},
-                {"追踪者",			State.TrackerColor},
+                {"侦察员",			State.TrackerColor},
                 {"侦探",		State.DetectiveColor},
                 {"毒蛇",			State.ViperColor},
                 {"法官",           State.JudgeColor},

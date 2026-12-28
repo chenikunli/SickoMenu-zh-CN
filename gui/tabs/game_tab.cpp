@@ -1718,8 +1718,8 @@ namespace GameTab {
                     ImGui::Separator();
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-                    ImGui::Text("追踪者上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Tracker));
-                    ImGui::Text("追踪者概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Tracker));
+                    ImGui::Text("侦察员上限：%d", roleRates.GetRoleCount(app::RoleTypes__Enum::Tracker));
+                    ImGui::Text("侦察员概率：%d%", options.GetRoleOptions().GetChancePerGame(RoleTypes__Enum::Tracker));
                     ImGui::Text("追踪冷却时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::TrackerDuration, 1.0F));
                     ImGui::Text("追踪持续时间：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::TrackerCooldown, 1.0F));
                     ImGui::Text("追踪延迟：%.2f 秒", options.GetFloat(app::FloatOptionNames__Enum::TrackerDelay, 1.0F));

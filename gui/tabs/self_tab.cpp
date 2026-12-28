@@ -789,7 +789,7 @@ namespace SelfTab {
                 {"内鬼幽灵",	State.ImpostorGhostColor},
                 {"网红",		State.NoisemakerColor},
                 {"幻影",			State.PhantomColor},
-                {"追踪者",			State.TrackerColor},
+                {"侦察员",			State.TrackerColor},
                 {"侦探",		State.DetectiveColor},
                 {"毒蛇",			State.ViperColor},
                 {"法官",           State.JudgeColor},
@@ -943,7 +943,7 @@ namespace SelfTab {
             if (ToggleButton("无限电池", &State.Scientist_InfiniteBattery)) State.Save();
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
-            ImGui::TextColored(State.TrackerColor, "追踪者");
+            ImGui::TextColored(State.TrackerColor, "侦察员");
             if (ToggleButton("追踪无冷却", &State.Tracker_NoTrackingCooldown)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("无限追踪", &State.Tracker_InfiniteTracking)) State.Save();
