@@ -526,10 +526,10 @@ namespace PlayersTab {
 
                     if (!selectedPlayer.get_PlayerControl()->fields.notRealPlayer && selectedPlayer.get_PlayerData() != NULL) {
                         bool isUsingMod = (selectedPlayer.is_LocalPlayer() && State.ModDetection) || State.modUsers.count(selectedPid);
-                        ImGui::Text("Is using Modified Client: %s", isUsingMod ? "是" : "否");
-                        if (isUsingMod) ImGui::Text("Mod Name: %s", selectedPlayer.is_LocalPlayer() ? "SickoMenu" : RemoveHtmlTags(State.modUsers.at(selectedPid)[0]).c_str());
+                        ImGui::Text("正在使用修改客户端：%s", isUsingMod ? "是" : "否");
+                        if (isUsingMod) ImGui::Text("模组名称：%s", selectedPlayer.is_LocalPlayer() ? "SickoMenu" : RemoveHtmlTags(State.modUsers.at(selectedPid)[0]).c_str());
                         if (isUsingMod && ((selectedPlayer.is_LocalPlayer() && State.ModDetection) || !State.modUsers.at(selectedPid)[1].empty()))
-                            ImGui::Text("Mod Version: %s", selectedPlayer.is_LocalPlayer() ? State.SickoVersion.c_str() : RemoveHtmlTags(State.modUsers.at(selectedPid)[1]).c_str());
+                            ImGui::Text("模组版本：%s", selectedPlayer.is_LocalPlayer() ? State.SickoVersion.c_str() : RemoveHtmlTags(State.modUsers.at(selectedPid)[1]).c_str());
 
                         ImGui::Text("Player ID: %d", selectedPid);
 
@@ -540,9 +540,9 @@ namespace PlayersTab {
                         }*/
 
                         uint32_t playerLevel = selectedPlayer.get_PlayerData()->fields.PlayerLevel + 1;
-                        ImGui::Text("Level: %d", playerLevel);
+                        ImGui::Text("等级：%d", playerLevel);
 
-                        ImGui::TextWrapped("Platform: %s", cachedDetails.platform.c_str());
+                        ImGui::TextWrapped("平台：%s", cachedDetails.platform.c_str());
 
                         std::string friendCode = cachedDetails.friendCode;
                         std::string puid = cachedDetails.puid;
@@ -564,18 +564,18 @@ namespace PlayersTab {
                             }
 
                             if (!cachedDetails.platformName.empty() && cachedDetails.platformName != "TESTNAME")
-                                ImGui::TextWrapped("Platform Name: %s", cachedDetails.platformName.c_str());
+                                ImGui::TextWrapped("平台名称：%s", cachedDetails.platformName.c_str());
                             if (cachedDetails.psnId != 0)
-                                ImGui::TextWrapped("PSN Platform ID: %llu", cachedDetails.psnId);
+                                ImGui::TextWrapped("PSN 平台 ID：%llu", cachedDetails.psnId);
                             if (cachedDetails.xboxId != 0)
-                                ImGui::TextWrapped("Xbox Platform ID: %llu", cachedDetails.xboxId);
+                                ImGui::TextWrapped("Xbox 平台 ID：%llu", cachedDetails.xboxId);
                         }
                     }
                     else {
-                        ImGui::Text("Is using Modified Client: No");
+                        ImGui::Text("正在使用修改客户端：否");
                         ImGui::Text("Player ID: %d", selectedPid);
                         uint32_t playerLevel = selectedPlayer.get_PlayerData()->fields.PlayerLevel + 1;
-                        ImGui::Text("Level: %d", playerLevel);
+                        ImGui::Text("等级：%d", playerLevel);
                     }
                 }
             }
@@ -1146,7 +1146,7 @@ namespace PlayersTab {
                                     if (!isZiplineSpammed && (!State.IgnoreZiplineSelf || !p.validate().is_LocalPlayer()) && AnimatedButton("反复乘坐滑索")) {
                                         State.spamZiplinePlayers.push_back(p.get_PlayerId());
                                     }
-                                    else if (isZiplineSpammed && AnimatedButton("Stop Spam Climbing Zipline")) {
+                                    else if (isZiplineSpammed && AnimatedButton("停止反复乘坐滑索")) {
                                         State.spamZiplinePlayers.erase(it);
                                     }
                                     break;
@@ -1156,7 +1156,7 @@ namespace PlayersTab {
                     }
 
                     if (!State.KillImmunityForEveryone) {
-                        if (AnimatedButton("Give Kill Immunity")) {
+                        if (AnimatedButton("给予击杀免疫")) {
                             int killImmuneCount = 0;
                             std::string killImmunePlayerName = "";
 
@@ -1182,7 +1182,7 @@ namespace PlayersTab {
                             }
                         }
                         ImGui::SameLine();
-                        if (AnimatedButton("Remove Kill Immunity")) {
+                        if (AnimatedButton("移除击杀免疫")) {
                             int killImmuneCount = 0;
                             std::string killImmunePlayerName = "";
 
@@ -1217,7 +1217,7 @@ namespace PlayersTab {
 
                     if (IsInGame() && !selectedPlayer.is_Disconnected() && (IsInMultiplayerGame() || selectedPlayer.is_LocalPlayer()))
                     {
-                        if ((!State.SafeMode || (selectedPlayer.is_LocalPlayer() && selectedPlayers.size() == 1)) && AnimatedButton("Complete all Tasks")) {
+                        if ((!State.SafeMode || (selectedPlayer.is_LocalPlayer() && selectedPlayers.size() == 1)) && AnimatedButton("完成所有任务")) {
                             if (State.SafeMode) {
                                 CompleteAllTasks();
                             }
@@ -1233,18 +1233,18 @@ namespace PlayersTab {
 
                             if (State.RevealRoles && PlayerIsImpostor(selectedPlayer.get_PlayerData()))
                             {
-                                ImGui::TextColored(ImVec4(0.8F, 0.2F, 0.0F, 1.0F), "Fake Tasks:");
+                                ImGui::TextColored(ImVec4(0.8F, 0.2F, 0.0F, 1.0F), "伪造任务：");
                             }
                             else
                             {
-                                ImGui::Text("Tasks:");
+                                ImGui::Text("任务：");
                             }
 
                             bool shouldEndListBox = ImGui::ListBoxHeader("###tasks#list"/*, ImVec2(181, 94) * State.dpiScale*/);
 
                             if (selectedPlayer.get_PlayerControl()->fields.myTasks == nullptr)
                             {
-                                ImGui::Text("ERROR: Could not load tasks.");
+                                ImGui::Text("错误：无法加载任务。");
                             }
                             else
                             {
@@ -1279,12 +1279,12 @@ namespace PlayersTab {
                         bool cooldownActive = (State.NotifyWarned && (currentTime - State.LastWarnTime < 3.0));
 
                         ImVec2 buttonSize = ImVec2(0, 0);
-                        buttonSize = ImGui::CalcTextSize("Add Warn");
+                        buttonSize = ImGui::CalcTextSize("添加警告");
                         buttonSize.x += ImGui::GetStyle().FramePadding.x * 2;
                         buttonSize.y += ImGui::GetStyle().FramePadding.y * 2;
 
                         if (!cooldownActive) {
-                            if (ImGui::Button("Add Warn")) {
+                            if (ImGui::Button("添加警告")) {
                                 if (strlen(warnReasonBuf) > 0) {
                                     std::string reasonStr = warnReasonBuf;
                                     State.WarnedFriendCodes[WarnedfriendCode] = warnCount + 1;
@@ -1315,16 +1315,16 @@ namespace PlayersTab {
                         }
 
                         ImGui::SameLine();
-                        ImGui::Text("Total Warns: %d", warnCount);
+                        ImGui::Text("警告总数：%d", warnCount);
 
-                        ImGui::InputText("Warn Reason", warnReasonBuf, IM_ARRAYSIZE(warnReasonBuf));
-                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "Requirement: Enter Warn Reason.");
+                        ImGui::InputText("警告原因", warnReasonBuf, IM_ARRAYSIZE(warnReasonBuf));
+                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "必须填写警告原因。");
 
                         ImGui::NewLine();
 
                         auto& warnReasons = State.WarnReasons[WarnedfriendCode];
                         if (!warnReasons.empty()) {
-                            ImGui::Text("Warn Reasons:");
+                            ImGui::Text("警告原因：");
 
                             static int selectedReason = 0;
                             selectedReason = std::clamp(selectedReason, 0, (int)warnReasons.size() - 1);
@@ -1362,14 +1362,14 @@ namespace PlayersTab {
 
                 if (openTrolling && selectedPlayer.has_value()) {
                     if ((IsHost() && IsInGame()) || !State.SafeMode) {
-                        if (AnimatedButton("Send Blank Chat As")) {
+                        if (AnimatedButton("以指定玩家发送空白聊天")) {
                             for (auto p : selectedPlayers) {
                                 if (IsInGame()) State.rpcQueue.push(new RpcSendChatNote(p.validate().get_PlayerControl(), 1));
                                 if (IsInLobby()) State.lobbyRpcQueue.push(new RpcSendChatNote(p.validate().get_PlayerControl(), 1));
                             }
                         }
                         /*ImGui::SameLine();
-                        if (AnimatedButton("Spam Blank Chat As")) {
+                        if (AnimatedButton("以指定玩家刷屏空白聊天")) {
                             for (auto p : selectedPlayers) {
                                 if (IsInGame()) State.rpcQueue.push(new RpcSpamChatNote(p.validate().get_PlayerControl()));
                                 if (IsInLobby()) State.lobbyRpcQueue.push(new RpcSpamChatNote(p.validate().get_PlayerControl()));
@@ -1379,7 +1379,7 @@ namespace PlayersTab {
 
                     if ((IsHost() || !State.SafeMode) && IsInGame() && selectedPlayers.size() == 1) {
                         if (!State.InMeeting) {
-                            if (AnimatedButton("Force Meeting By") && !GetPlayerData(selectedPlayer.get_PlayerControl())->fields.IsDead) {
+                            if (AnimatedButton("强制由指定玩家召开会议") && !GetPlayerData(selectedPlayer.get_PlayerControl())->fields.IsDead) {
                                 if (IsHost() || !State.SafeMode) State.rpcQueue.push(new RpcForceReportBody(selectedPlayer.get_PlayerControl(), {}));
                                 else {
                                     State.rpcQueue.push(new RpcReportBody(selectedPlayer));
@@ -1388,7 +1388,7 @@ namespace PlayersTab {
                             }
                         }
                         else {
-                            if (AnimatedButton("Force Meeting By")) {
+                            if (AnimatedButton("强制由指定玩家召开会议")) {
                                 State.rpcQueue.push(new RpcForceMeeting(selectedPlayer.get_PlayerControl(), {}));
                             }
                         }
@@ -1397,7 +1397,7 @@ namespace PlayersTab {
                     if ((IsHost() || !State.SafeMode) && selectedPlayer.has_value() && IsInGame() && selectedPlayers.size() == 1) {
                         ImGui::SameLine();
                         if (!State.InMeeting) {
-                            if (!selectedPlayer.get_PlayerData()->fields.IsDead && AnimatedButton("Self-Report")) {
+                            if (!selectedPlayer.get_PlayerData()->fields.IsDead && AnimatedButton("自我报告")) {
                                 if (IsHost() || !State.SafeMode) State.rpcQueue.push(new RpcForceReportBody(selectedPlayer.get_PlayerControl(), selectedPlayer));
                                 else {
                                     State.rpcQueue.push(new RpcReportBody(selectedPlayer));
@@ -1406,7 +1406,7 @@ namespace PlayersTab {
                             }
                         }
                         else {
-                            if (AnimatedButton("Self-Report")) {
+                            if (AnimatedButton("自我报告")) {
                                 State.rpcQueue.push(new RpcForceMeeting(selectedPlayer.get_PlayerControl(), State.selectedPlayer));
                             }
                         }
@@ -1428,7 +1428,7 @@ namespace PlayersTab {
                                 queue = &State.lobbyRpcQueue;
 
                             if (!selectedPlayer.is_LocalPlayer()) {
-                                if (!State.activeImpersonation && AnimatedButton(!State.SafeMode ? "Impersonate" : "Copy Outfit")) {
+                                if (!State.activeImpersonation && AnimatedButton(!State.SafeMode ? "Impersonate" : "复制外观")) {
                                     if (queue != nullptr) {
                                         if (IsHost() || !State.SafeMode)
                                             queue->push(new RpcForceColor(*Game::pLocalPlayer, colorId));
@@ -1445,7 +1445,7 @@ namespace PlayersTab {
                                     }
                                 }
                                 ImGui::SetNextItemWidth(300 * State.dpiScale);
-                                if (ImGui::CollapsingHeader("Cosmetics Stealer")) {
+                                if (ImGui::CollapsingHeader("外观窃取器")) {
                                     if (!State.SafeMode) {
                                         if (AnimatedButton("名称"))
                                             ImpersonateName(selectedPlayer.get_PlayerData());
@@ -1474,7 +1474,7 @@ namespace PlayersTab {
                             }
 
                             ImGui::SetNextItemWidth(300 * State.dpiScale);
-                            if (ImGui::CollapsingHeader("Cosmetics Resetter")) {
+                            if (ImGui::CollapsingHeader("外观重置器")) {
                                 if (!State.SafeMode) {
                                     if (AnimatedButton("Name ", true, ImVec2(0, 0)) && queue != nullptr)
                                         queue->push(new RpcSetName(State.originalName));
@@ -1503,7 +1503,7 @@ namespace PlayersTab {
                         }
                     }
 
-                    if (!State.SafeMode && AnimatedButton("Impersonate Everyone To") && selectedPlayers.size() == 1) {
+                    if (!State.SafeMode && AnimatedButton("将所有人伪装成") && selectedPlayers.size() == 1) {
                         app::NetworkedPlayerInfo_PlayerOutfit* outfit = GetPlayerOutfit(selectedPlayer.get_PlayerData());
                         auto petId = outfit->fields.PetId;
                         auto skinId = outfit->fields.SkinId;
@@ -1536,13 +1536,13 @@ namespace PlayersTab {
 
                     if (State.activeImpersonation)
                     {
-                        if (AnimatedButton(!State.SafeMode ? "Reset Impersonation" : "Reset Original Outfit"))
+                        if (AnimatedButton(!State.SafeMode ? "重置伪装" : "重置原始外观"))
                         {
                             ControlAppearance(false);
                         }
                     }
 
-                    if (!State.SafeMode && IsInLobby() && AnimatedButton(selectedPlayers.size() == 1 ? "允许玩家穿墙" : "Allow Players to NoClip")) {
+                    if (!State.SafeMode && IsInLobby() && AnimatedButton(selectedPlayers.size() == 1 ? "允许玩家穿墙" : "允许玩家穿墙")) {
                         for (auto p : selectedPlayers) {
                             if (!p.has_value()) continue;
                             if (p.validate().is_LocalPlayer()) State.NoClip = true;
@@ -1587,11 +1587,11 @@ namespace PlayersTab {
 
                     if ((IsHost() || !State.SafeMode) && selectedPlayers.size() == 1) {
                         if (IsInGame()) {
-                            if (!State.murderLoop && AnimatedButton("Murder Loop")) {
+                            if (!State.murderLoop && AnimatedButton("循环击杀")) {
                                 State.murderCount = 200; //controls how many times the player is to be murdered
                                 State.murderLoop = true;
                             }
-                            if (State.murderLoop && AnimatedButton("Stop Murder Loop")) {
+                            if (State.murderLoop && AnimatedButton("停止循环击杀")) {
                                 State.murderLoop = false;
                                 State.murderCount = 0;
                             }
@@ -1602,11 +1602,11 @@ namespace PlayersTab {
 
                     if (!State.SafeMode && IsInGame() && selectedPlayers.size() == 1) {
                         ImGui::SameLine();
-                        if (!State.suicideLoop && AnimatedButton("Suicide Loop")) {
+                        if (!State.suicideLoop && AnimatedButton("循环自杀")) {
                             State.suicideCount = 200; //controls how many times the player is to be murdered
                             State.suicideLoop = true;
                         }
-                        if (State.suicideLoop && AnimatedButton("Stop Suicide Loop")) {
+                        if (State.suicideLoop && AnimatedButton("停止循环自杀")) {
                             State.suicideCount = 0;
                             State.suicideLoop = false;
                         }
@@ -1615,7 +1615,7 @@ namespace PlayersTab {
                     }
 
                     if (!State.SafeMode && selectedPlayers.size() == 1 && IsInGame()) {
-                        if (AnimatedButton("Kill Crewmates By")) {
+                        if (AnimatedButton("击杀船员，方式：")) {
                             for (auto player : GetAllPlayerControl()) {
                                 if (!PlayerIsImpostor(GetPlayerData(player))) {
                                     if (!State.SafeMode) {
@@ -1641,7 +1641,7 @@ namespace PlayersTab {
                                 }
                             }
                         }
-                        if (AnimatedButton("Kill Impostors By") && IsInGame()) {
+                        if (AnimatedButton("击杀内鬼，方式：") && IsInGame()) {
                             for (auto player : GetAllPlayerControl()) {
                                 if (!State.SafeMode) {
                                     if (IsInGame()) {
@@ -1675,7 +1675,7 @@ namespace PlayersTab {
 
                     if ((IsHost() && IsInGame()) || !State.SafeMode)
                     {
-                        if (AnimatedButton(selectedPlayers.size() == 1 ? "Shapeshift Player To..." : "Shapeshift Players To...")) {
+                        if (AnimatedButton(selectedPlayers.size() == 1 ? "将玩家变形为……" : "将玩家们变形为……")) {
                             selectingShiftingToPlayer = true;
                             for (PlayerSelection ps : selectedPlayers) {
                                 playersToShift.push_back(ps.get_PlayerId());
@@ -1686,7 +1686,7 @@ namespace PlayersTab {
                             }
                         }
                         ImGui::SameLine();
-                        if (AnimatedButton(selectedPlayers.size() == 1 ? "Unshift Player" : "Unshift Players")) {
+                        if (AnimatedButton(selectedPlayers.size() == 1 ? "取消玩家变形" : "取消玩家们的变形")) {
                             for (PlayerSelection ps : selectedPlayers) {
                                 auto validPlayer = ps.validate();
                                 if (IsHost()) {
@@ -1698,7 +1698,7 @@ namespace PlayersTab {
                             }
                         }
 
-                        if (AnimatedButton(selectedPlayers.size() == 1 ? "Turn Player Into..." : "Turn Players Into...")) {
+                        if (AnimatedButton(selectedPlayers.size() == 1 ? "将玩家变为……" : "将玩家们变为……")) {
                             selectingTurningToPlayer = true;
                             for (PlayerSelection ps : selectedPlayers) {
                                 if (!ps.has_value()) continue;
@@ -1710,7 +1710,7 @@ namespace PlayersTab {
                             }
                         }
                         ImGui::SameLine();
-                        if (AnimatedButton(selectedPlayers.size() == 1 ? "Reset Player" : "Reset Players")) {
+                        if (AnimatedButton(selectedPlayers.size() == 1 ? "重置玩家" : "重置玩家们")) {
                             for (PlayerSelection ps : selectedPlayers) {
                                 auto validPlayer = ps.validate();
                                 if (IsHost()) {
@@ -1724,7 +1724,7 @@ namespace PlayersTab {
 
                         ImGui::NewLine();
 
-                        if (selectedPlayers.size() == 1 && AnimatedButton("Shift Everyone To"))
+                        if (selectedPlayers.size() == 1 && AnimatedButton("将所有人变形为"))
                         {
                             for (auto player : GetAllPlayerControl()) {
                                 if (IsHost()) {
@@ -1736,7 +1736,7 @@ namespace PlayersTab {
                             }
                         }
                         if (selectedPlayers.size() == 1) ImGui::SameLine();
-                        if (AnimatedButton("Unshift Everyone"))
+                        if (AnimatedButton("取消所有人变形"))
                         {
                             for (auto player : GetAllPlayerControl()) {
                                 if (IsHost()) {
@@ -1748,7 +1748,7 @@ namespace PlayersTab {
                             }
                         }
 
-                        if (selectedPlayers.size() == 1 && AnimatedButton("Turn Everyone Into"))
+                        if (selectedPlayers.size() == 1 && AnimatedButton("将所有人变为"))
                         {
                             for (auto player : GetAllPlayerControl()) {
                                 if (IsHost()) {
@@ -1760,7 +1760,7 @@ namespace PlayersTab {
                             }
                         }
                         if (selectedPlayers.size() == 1) ImGui::SameLine();
-                        if (AnimatedButton("Reset Everyone"))
+                        if (AnimatedButton("重置所有人"))
                         {
                             for (auto player : GetAllPlayerControl()) {
                                 if (IsHost()) {
@@ -1778,7 +1778,7 @@ namespace PlayersTab {
                             if (!p.has_value()) continue;
                             auto roleType = p.validate().get_PlayerData()->fields.RoleType;
                             if (roleType == RoleTypes__Enum::Phantom) {
-                                if (AnimatedButton("Force Vanish"))
+                                if (AnimatedButton("强制隐身"))
                                 {
                                     auto validPlayer = p.validate();
                                     if (IsInGame()) {
@@ -1789,7 +1789,7 @@ namespace PlayersTab {
                                     }
                                 }
                                 ImGui::SameLine();
-                                if (AnimatedButton("Force Appear"))
+                                if (AnimatedButton("强制显形"))
                                 {
                                     auto validPlayer = p.validate();
                                     if (IsInGame()) {
@@ -1805,7 +1805,7 @@ namespace PlayersTab {
                     }
 
                     if ((IsHost() || !State.SafeMode) && State.InMeeting && selectedPlayers.size() == 1) {
-                        if (AnimatedButton("Vote Off")) {
+                        if (AnimatedButton("投票淘汰")) {
                             State.VoteOffPlayerId = selectedPlayer.get_PlayerControl()->fields.PlayerId;
                             for (auto player : GetAllPlayerControl()) {
                                 State.rpcQueue.push(new RpcVotePlayer(player, selectedPlayer.get_PlayerControl()));
@@ -1819,7 +1819,7 @@ namespace PlayersTab {
                     }
 
                     if (!selectedPlayer.is_LocalPlayer() && selectedPlayers.size() == 1) {
-                        if (AnimatedButton("Teleport To")) {
+                        if (AnimatedButton("传送至")) {
                             if (IsInGame())
                                 State.rpcQueue.push(new RpcSnapTo(GetTrueAdjustedPosition(selectedPlayer.get_PlayerControl())));
                             else if (IsInLobby())
@@ -1828,7 +1828,7 @@ namespace PlayersTab {
                     }
                     if (!selectedPlayer.is_LocalPlayer() && !State.SafeMode) {
                         ImGui::SameLine();
-                        if (AnimatedButton("Teleport To You")) {
+                        if (AnimatedButton("传送到你身边")) {
                             for (auto p : selectedPlayers) {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcForceSnapTo(p.validate().get_PlayerControl(), GetTrueAdjustedPosition(*Game::pLocalPlayer)));
@@ -1841,13 +1841,13 @@ namespace PlayersTab {
                     if ((IsInGame() || IsInLobby()) && selectedPlayer.has_value() && selectedPlayers.size() == 1)
                     {
                         if (State.ActiveAttach && selectedPlayer.has_value() && (State.playerToAttach.equals(State.selectedPlayer) || selectedPlayer.is_LocalPlayer())) {
-                            if (AnimatedButton(State.AprilFoolsMode ? "Stop Backshotting" : "Stop Attaching")) {
+                            if (AnimatedButton(State.AprilFoolsMode ? "停止背后传送" : "停止附着")) {
                                 State.playerToAttach = {};
                                 State.ActiveAttach = false;
                             }
                         }
                         else {
-                            if (!selectedPlayer.is_LocalPlayer() && AnimatedButton(State.AprilFoolsMode ? "Backshot To" : "Attach To")) {
+                            if (!selectedPlayer.is_LocalPlayer() && AnimatedButton(State.AprilFoolsMode ? "背后传送至" : "附着至")) {
                                 State.playerToAttach = State.selectedPlayer;
                                 State.ActiveAttach = true;
                             }
@@ -1855,7 +1855,7 @@ namespace PlayersTab {
                     }
 
                     if ((IsHost() || !State.SafeMode) && selectedPlayers.size() == 1 && !selectedPlayer.get_PlayerData()->fields.IsDead) {
-                        if (AnimatedButton("Turn into Ghost"))
+                        if (AnimatedButton("变为幽灵"))
                         {
                             if (PlayerIsImpostor(selectedPlayer.get_PlayerData())) {
                                 if (IsInGame())
@@ -1873,14 +1873,14 @@ namespace PlayersTab {
                     }
 
                     if ((IsHost() || !State.SafeMode) && IsInGame() && selectedPlayers.size() > 0) {
-                        if (AnimatedButton("Clear Task List")) {
+                        if (AnimatedButton("清除任务列表")) {
                             for (auto p : selectedPlayers) {
                                 if (!p.has_value()) continue;
                                 State.rpcQueue.push(new RpcClearTasks(p.validate().get_PlayerControl()));
                             }
                         }
                         ImGui::SameLine();
-                        if (AnimatedButton("Spam Task List")) {
+                        if (AnimatedButton("刷屏任务列表")) {
                             for (auto p : selectedPlayers) {
                                 if (!p.has_value()) continue;
                                 State.rpcQueue.push(new RpcSpamTasks(p.validate().get_PlayerControl()));
@@ -1891,7 +1891,7 @@ namespace PlayersTab {
                     if ((IsHost() || !State.SafeMode) && (IsInGame() || IsInLobby()) && selectedPlayers.size() == 1) {
                         if (!IsInMultiplayerGame() || !selectedPlayer.get_PlayerControl()->fields.roleAssigned)
                         {
-                        if (CustomListBoxIntColored("Select Role", &State.FakeRole, FAKEROLES, 100.0f * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", FAKEROLE_NAMES_COLOR, IM_ARRAYSIZE(FAKEROLE_NAMES_COLOR))) {
+                        if (CustomListBoxIntColored("选择身份", &State.FakeRole, FAKEROLES, 100.0f * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", FAKEROLE_NAMES_COLOR, IM_ARRAYSIZE(FAKEROLE_NAMES_COLOR))) {
                                 // for some reason, detective is 12 (0x0c) instead of 11, viper is 18 (0x12) instead of 12, and influencer (SpiritGuide) is 21 (0x15) instead of 20
                                 if (State.FakeRole >= 14) State.FakeRoleId = State.FakeRole + 7;
                                 else if (State.FakeRole >= 12) State.FakeRoleId = State.FakeRole + 6;
@@ -1900,7 +1900,7 @@ namespace PlayersTab {
                                 State.Save();
                             }
                             ImGui::SameLine();
-                            if (AnimatedButton("Set Role"))
+                            if (AnimatedButton("设置身份"))
                             {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcSetRole(selectedPlayer.get_PlayerControl(), RoleTypes__Enum(State.FakeRoleId)));
@@ -1910,10 +1910,10 @@ namespace PlayersTab {
                         }
                         else {
                             static int ghostRole = 0;
-                            if (CustomListBoxIntColored("Select Role", &ghostRole, GHOSTROLES, 100.0f * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", GHOSTROLE_NAMES_COLOR, IM_ARRAYSIZE(GHOSTROLE_NAMES_COLOR)))
+                            if (CustomListBoxIntColored("选择身份", &ghostRole, GHOSTROLES, 100.0f * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", GHOSTROLE_NAMES_COLOR, IM_ARRAYSIZE(GHOSTROLE_NAMES_COLOR)))
                                 State.Save();
                             ImGui::SameLine();
-                            if (AnimatedButton("Set Role"))
+                            if (AnimatedButton("设置身份"))
                             {
                                 auto roleType = RoleTypes__Enum::CrewmateGhost;
                                 switch (ghostRole) {
@@ -1939,7 +1939,7 @@ namespace PlayersTab {
                     }
 
                     if (GameOptions().GetBool(BoolOptionNames__Enum::VisualTasks)) {
-                        if (!State.SafeMode && AnimatedButton("Set Scanner")) {
+                        if (!State.SafeMode && AnimatedButton("设置扫描仪")) {
                             for (auto p : selectedPlayers) {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcForceScanner(p.validate().get_PlayerControl(), true));
@@ -1948,7 +1948,7 @@ namespace PlayersTab {
                             }
                         }
                         ImGui::SameLine();
-                        if (!State.SafeMode && AnimatedButton("Stop Scanner")) {
+                        if (!State.SafeMode && AnimatedButton("停止扫描仪")) {
                             for (auto p : selectedPlayers) {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcForceScanner(p.validate().get_PlayerControl(), false));
@@ -1961,7 +1961,7 @@ namespace PlayersTab {
                     if (IsHost() && (IsInGame() || IsInLobby())) {
                         CustomListBoxIntColored(" ", &forcedColor, COLORS, 85.0f * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", COLOR_NAMES_COLOR, IM_ARRAYSIZE(COLOR_NAMES_COLOR));
                         ImGui::SameLine();
-                        if (AnimatedButton("Force Color"))
+                        if (AnimatedButton("强制设置颜色"))
                         {
                             if (IsInGame())
                                 State.rpcQueue.push(new RpcForceColor(selectedPlayer.get_PlayerControl(), forcedColor));
@@ -1969,7 +1969,7 @@ namespace PlayersTab {
                                 State.lobbyRpcQueue.push(new RpcForceColor(selectedPlayer.get_PlayerControl(), forcedColor));
                         }
 
-                        if (AnimatedButton("Randomize Color"))
+                        if (AnimatedButton("随机颜色"))
                         {
                             if (IsInGame())
                                 State.rpcQueue.push(new RpcForceColor(selectedPlayer.get_PlayerControl(), GetRandomColorId()));
@@ -1979,7 +1979,7 @@ namespace PlayersTab {
 
                         auto pid = selectedPlayer.get_PlayerData()->fields.PlayerId;
                         bool isColorCycling = std::find(State.ColorCycledPlayers.begin(), State.ColorCycledPlayers.end(), pid) != State.ColorCycledPlayers.end();
-                        if (AnimatedButton(isColorCycling ? "Stop Cycling Colors" : "Cycle Colors")) {
+                        if (AnimatedButton(isColorCycling ? "停止循环颜色" : "循环颜色")) {
                             if (isColorCycling) {
                                 State.ColorCycledPlayers.erase(std::remove(State.ColorCycledPlayers.begin(), State.ColorCycledPlayers.end(), pid), State.ColorCycledPlayers.end());
                             }
@@ -2004,7 +2004,7 @@ namespace PlayersTab {
                                 }
                             }
                             else {
-                                if (AnimatedButton("Whisper To")) {
+                                if (AnimatedButton("悄悄话给")) {
                                     State.playerToWhisper = State.selectedPlayer;
                                     State.activeWhisper = true;
                                 }
@@ -2046,7 +2046,7 @@ namespace PlayersTab {
                 }
                 if (openInfo && selectedPlayer.has_value() && selectedPlayers.size() == 1 && !selectedPlayer.get_PlayerControl()->fields.notRealPlayer) {
                     ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
-                    if (AnimatedButton("Steal Data")) {
+                    if (AnimatedButton("窃取数据")) {
                         State.StealedPUID = convert_from_string(selectedPlayer.get_PlayerData()->fields.Puid);
                         State.StealedFC = convert_from_string(selectedPlayer.get_PlayerData()->fields.FriendCode);
                         State.Save();
@@ -2057,17 +2057,17 @@ namespace PlayersTab {
                     InputString("Friend Code", &State.StealedFC);
                     ImGui::Dummy(ImVec2(10, 10) * State.dpiScale);
                     {
-                        if (convert_from_string(selectedPlayer.get_PlayerData()->fields.Puid) != "" && AnimatedButton("Copy PUID"))
+                        if (convert_from_string(selectedPlayer.get_PlayerData()->fields.Puid) != "" && AnimatedButton("复制 PUID"))
                             ClipboardHelper_PutClipboardString(selectedPlayer.get_PlayerData()->fields.Puid, NULL);
                     }
                     ImGui::SameLine();
                     {
-                        if (convert_from_string(selectedPlayer.get_PlayerData()->fields.FriendCode) != "" && AnimatedButton("Copy Friend Code"))
+                        if (convert_from_string(selectedPlayer.get_PlayerData()->fields.FriendCode) != "" && AnimatedButton("复制好友代码"))
                             ClipboardHelper_PutClipboardString(selectedPlayer.get_PlayerData()->fields.FriendCode, NULL);
                     }
 
                     static int reportReason = 0;
-                    if (AnimatedButton("Report Player")) {
+                    if (AnimatedButton("举报玩家")) {
                         if (IsInGame()) State.rpcQueue.push(new ReportPlayer(selectedPlayer.get_PlayerControl(), (ReportReasons__Enum)reportReason));
                         if (IsInLobby()) State.lobbyRpcQueue.push(new ReportPlayer(selectedPlayer.get_PlayerControl(), (ReportReasons__Enum)reportReason));
                     }
@@ -2128,10 +2128,10 @@ namespace PlayersTab {
                         ImGui::Dummy(ImVec2(0, 8) * State.dpiScale);
                         std::string targetFC = convert_from_string(selectedPlayer.get_PlayerData()->fields.FriendCode);
                         if (targetFC.empty()) {
-                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No friend code available for this player.");
+                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "该玩家没有可用的好友代码。");
                         }
                         else if (State.Mod_RoleNames.size() <= 1) { 
-                            ImGui::TextDisabled("No roles created yet - add some in the Host tab.");
+                            ImGui::TextDisabled("尚未创建身份——请在房主页添加。");
                         }
                         else {
                             static int addRoleIndex = 0; // index into the assignable roles only (excludes "Everyone")
@@ -2140,7 +2140,7 @@ namespace PlayersTab {
                             std::vector<const char*> roleVector(assignableCount, nullptr);
                             for (int i = 0; i < assignableCount; i++) roleVector[i] = State.Mod_RoleNames[i + 1].c_str();
 
-                            ImGui::Text("Add Role:");
+                            ImGui::Text("添加身份：");
                             ImGui::SameLine();
                             CustomListBoxInt("  ", &addRoleIndex, roleVector, 130.0f * State.dpiScale, ImVec4(0, 0, 0, 0), ImGuiComboFlags_None);
                             ImGui::SameLine();
@@ -2150,7 +2150,7 @@ namespace PlayersTab {
 
                             auto currentRoles = GetFriendCodeRoleIndices(targetFC);
                             if (!currentRoles.empty()) {
-                                ImGui::Text("Current Roles:");
+                                ImGui::Text("当前身份：");
                                 ImVec4 themeCol = State.RgbMenuTheme ? State.RgbColor : (State.GradientMenuTheme ? State.MenuGradientColor : State.MenuThemeColor);
                                 for (int roleIdx : currentRoles) {
                                     if (roleIdx < 0 || roleIdx >= (int)State.Mod_RoleNames.size()) continue;
@@ -2173,7 +2173,7 @@ namespace PlayersTab {
                             if (InputString("用户名", &forcedName)) {
                                 State.Save();
                             }
-                            if (AnimatedButton("Force Name"))
+                            if (AnimatedButton("强制设置名称"))
                             {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcForceName(selectedPlayer.get_PlayerControl(), forcedName));
@@ -2185,7 +2185,7 @@ namespace PlayersTab {
                         if (!State.SafeMode && (IsInGame() || IsInLobby())) {
                             static int level = 0;
                             ImGui::InputInt("等级", &level);
-                            if (AnimatedButton("Force Level")) {
+                            if (AnimatedButton("强制设置等级")) {
                                 if (IsInGame())
                                     State.rpcQueue.push(new RpcSetLevel(selectedPlayer.get_PlayerControl(), level));
                                 else if (IsInLobby())

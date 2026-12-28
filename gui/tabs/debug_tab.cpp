@@ -70,7 +70,7 @@ namespace DebugTab {
 			static bool SafeModeNotification = false;*/
 			static bool safeModeWarnState = false;
 
-			if (!safeModeWarnState && ToggleButton("Safe Mode", &State.SafeMode)) {
+			if (!safeModeWarnState && ToggleButton("安全模式", &State.SafeMode)) {
 				if (!State.SafeMode) {
 					safeModeWarnState = true;
 					State.SafeMode = true;
@@ -90,7 +90,7 @@ namespace DebugTab {
 				ImGui::Text("Otherwise, you will get banned from the lobby by the anticheat!");
 				ImGui::Text("NOTE: The developers will NOT be held responsible for this.");
 				ImGui::Text(" ");
-				ImGui::Text("Are you sure that you want to turn it off?");
+				ImGui::Text("确定要关闭吗？");
 
 				if (ColoredButton(ImVec4(0.f, 1.f, 0.f, 1.f), "是")) {
 					safeModeWarnState = false;
@@ -171,7 +171,7 @@ namespace DebugTab {
 
 		if (ImGui::CollapsingHeader("Profiler##debug"))
 		{
-			if (AnimatedButton("Clear Stats"))
+			if (AnimatedButton("清除统计"))
 			{
 				Profiler::ClearStats();
 			}

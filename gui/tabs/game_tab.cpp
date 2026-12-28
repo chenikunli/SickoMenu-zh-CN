@@ -535,16 +535,16 @@ namespace GameTab {
                     }
 
                     ImGui::SameLine();
-                    if (AnimatedButton("Apply##chatpreset")) {
+                    if (AnimatedButton("应用##chatpreset")) {
                         State.chatMessage = selected.Messages.empty() ? "" : selected.Messages[0];
                     }
                     ImGui::SameLine();
-                    if (AnimatedButton("Update##chatpreset")) {
+                    if (AnimatedButton("更新##chatpreset")) {
                         selected.Messages = { State.chatMessage };
                         State.Save();
                     }
                     ImGui::SameLine();
-                    if (AnimatedButton("Delete##chatpreset")) {
+                    if (AnimatedButton("删除##chatpreset")) {
                         State.ChatPresets.erase(State.ChatPresets.begin() + State.SelectedChatPreset);
                         if (!State.ChatPresets.empty())
                             State.SelectedChatPreset = std::clamp(State.SelectedChatPreset, 0, (int)State.ChatPresets.size() - 1);
@@ -588,7 +588,7 @@ namespace GameTab {
                 }
                 if (!State.ChatPresets.empty()) {
                     ImGui::SameLine();
-                    if (AnimatedButton("Rename##chatpreset")) {
+                    if (AnimatedButton("重命名##chatpreset")) {
                         std::string sanitizedName = newChatPresetName;
                         sanitizedName.erase(std::remove(sanitizedName.begin(), sanitizedName.end(), ' '), sanitizedName.end());
                         if (!sanitizedName.empty()) {
@@ -703,7 +703,7 @@ namespace GameTab {
                     "设置任务", "异常击杀", "异常变形", "异常隐身",
                     "异常会议/报告尸体", "异常使用通风管", "异常聊天",
                     "异常完成任务", "异常破坏", "异常玩家等级",
-                    "Abnormal Friend Code", "Abnormal Platform", "Blocked Words", "Blocked Start Words","Blacklisted Players",
+                    "异常好友代码", "Abnormal Platform", "屏蔽词", "屏蔽开头词","Blacklisted Players",
                 };
                 static int selectedCategory = 0;
 
@@ -725,26 +725,26 @@ namespace GameTab {
 
                 changed = changed || CustomListBoxInt(" ", &hostOverrides[catKey], SMAC_HOST_PUNISHMENTS, 85.0f * State.dpiScale);
                 ImGui::SameLine();
-                ImGui::Text("Host Override");
+                ImGui::Text("房主操作");
                 ImGui::SameLine();
                 changed = changed || CustomListBoxInt("   ", &overrides[catKey], SMAC_PUNISHMENTS, 85.0f * State.dpiScale);
                 ImGui::SameLine();
-                ImGui::Text("Regular Override");
+                ImGui::Text("普通玩家操作");
                 if (changed) State.Save();
             }
             ImGui::Dummy(ImVec2(0, 2)* State.dpiScale);
-            if (ToggleButton("Add Cheaters to Blacklist", &State.SMAC_AddToBlacklist)) State.Save();
+            if (ToggleButton("将作弊者加入黑名单", &State.SMAC_AddToBlacklist)) State.Save();
             ImGui::SameLine();
-            if (ToggleButton("Punish Blacklist", &State.SMAC_PunishBlacklist)) State.Save();
+            if (ToggleButton("惩罚黑名单", &State.SMAC_PunishBlacklist)) State.Save();
             ImGui::SameLine();
-            if (ToggleButton("Ignore Whitelist", &State.SMAC_IgnoreWhitelist)) State.Save();
+            if (ToggleButton("忽略白名单", &State.SMAC_IgnoreWhitelist)) State.Save();
 
             ImGui::Text("黑名单");
             if (State.BlacklistFriendCodes.empty())
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No users in blacklist!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "黑名单中没有玩家！");
             else {
                 ImGui::SameLine(0.f, 0.f);
-                ImGui::Text(" (%d Users Blacklisted)", State.BlacklistFriendCodes.size());
+                ImGui::Text("（已列入黑名单：%d 人）", State.BlacklistFriendCodes.size());
             }
             static std::string newBFriendCode = "";
             bool isInBlacklistAlready = std::find(State.BlacklistFriendCodes.begin(), State.BlacklistFriendCodes.end(), newBFriendCode) != State.BlacklistFriendCodes.end();
@@ -753,9 +753,9 @@ namespace GameTab {
 
             InputString("New Friend Code", &newBFriendCode, ImGuiInputTextFlags_EnterReturnsTrue);
             if (isInBlacklistAlready)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is already blacklisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "该玩家已经在黑名单中！");
             else if (isWhitelisted)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is whitelisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "该玩家在白名单中！");
             if (canBeBlacklisted) ImGui::SameLine();
             if (canBeBlacklisted && AnimatedButton("Add")) {
                 State.BlacklistFriendCodes.push_back(newBFriendCode);
@@ -778,10 +778,10 @@ namespace GameTab {
 
             ImGui::Text("白名单");
             if (State.WhitelistFriendCodes.empty())
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No users in whitelist!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "白名单中没有玩家！");
             else {
                 ImGui::SameLine(0.f, 0.f);
-                ImGui::Text(" (%d Users Whitelisted)", State.WhitelistFriendCodes.size());
+                ImGui::Text("（已列入白名单：%d 人）", State.WhitelistFriendCodes.size());
             }
             static std::string newWFriendCode = "";
             bool isInWhitelistAlready = std::find(State.WhitelistFriendCodes.begin(), State.WhitelistFriendCodes.end(), newWFriendCode) != State.WhitelistFriendCodes.end();
@@ -790,11 +790,11 @@ namespace GameTab {
 
             InputString("New Friend Code\n", &newWFriendCode, ImGuiInputTextFlags_EnterReturnsTrue);
             if (isInWhitelistAlready)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is already whitelisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "该玩家已经在白名单中！");
             else if (isBlacklisted)
-                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "This user is blacklisted!");
+                ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "该玩家在黑名单中！");
             if (canBeWhitelisted) ImGui::SameLine();
-            if (canBeWhitelisted && AnimatedButton("Add\n")) {
+            if (canBeWhitelisted && AnimatedButton("添加\n")) {
                 State.WhitelistFriendCodes.push_back(newWFriendCode);
                 State.Save();
                 newWFriendCode = "";
@@ -809,11 +809,11 @@ namespace GameTab {
                 }
                 CustomListBoxInt("Player to Delete\n", &selectedWCodeIndex, wCodeVector);
                 ImGui::SameLine();
-                if (AnimatedButton("Delete\n"))
+                if (AnimatedButton("删除\n"))
                     State.WhitelistFriendCodes.erase(State.WhitelistFriendCodes.begin() + selectedWCodeIndex);
             }
 
-            ImGui::Text("Detect Actions:");
+            ImGui::Text("检测项目：");
             if (ToggleButton("已知作弊工具使用情况", &State.SMAC_CheckOtherCheats)) State.Save();
             ImGui::SameLine();
             if (ToggleButton("SickoMenu 使用情况", &State.SMAC_CheckSicko)) State.Save();
@@ -850,25 +850,25 @@ namespace GameTab {
             ImGui::SameLine();
             if (ToggleButton("异常破坏", &State.SMAC_CheckSabotage)) State.Save();
             
-            if (ToggleButton("Abnormal Friend Code", &State.SMAC_CheckFriendcode)) State.Save();
+            if (ToggleButton("异常好友代码", &State.SMAC_CheckFriendcode)) State.Save();
             ImGui::SameLine();
-            if (ToggleButton("Platform Spoofing", &State.SMAC_CheckPlatformSpoof)) State.Save();
+            if (ToggleButton("平台伪装", &State.SMAC_CheckPlatformSpoof)) State.Save();
 
-            if (ToggleButton("Abnormal Player Levels (0 to ignore)", &State.SMAC_CheckLevel)) State.Save();
+            if (ToggleButton("异常玩家等级（输入 0 忽略）", &State.SMAC_CheckLevel)) State.Save();
 
             if (State.SMAC_CheckLevel) {
-                ImGui::InputInt("Level >=", &State.SMAC_HighLevel);
-                ImGui::InputInt("Level <=", &State.SMAC_LowLevel);
+                ImGui::InputInt("等级 >=", &State.SMAC_HighLevel);
+                ImGui::InputInt("等级 <=", &State.SMAC_LowLevel);
             }
-            if (ToggleButton("Blocked Words", &State.SMAC_CheckBadWords)) State.Save();
+            if (ToggleButton("屏蔽词", &State.SMAC_CheckBadWords)) State.Save();
             if (State.SMAC_CheckBadWords) {
                 static const std::vector<const char*> SMAC_DETECTION_MODES = { "Default Detection", "Strict Detection" };
                 if (State.SMAC_BadWords.empty())
-                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No bad words added!");
+                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "尚未添加屏蔽词！");
                 static std::string newWord = "";
                 InputString("New Word", &newWord, ImGuiInputTextFlags_EnterReturnsTrue);
                 ImGui::SameLine();
-                if (AnimatedButton("Add Word")) {
+                if (AnimatedButton("添加词语")) {
                     std::string newWordLower = strToLower(newWord);
                     bool alreadyExists = std::any_of(State.SMAC_BadWords.begin(), State.SMAC_BadWords.end(),
                         [&](auto& w) { return strToLower(w.first) == newWordLower; });
@@ -887,10 +887,10 @@ namespace GameTab {
                     std::vector<const char*> wordVector(wordDisplayStrings.size(), nullptr);
                     for (size_t i = 0; i < wordDisplayStrings.size(); i++)
                         wordVector[i] = wordDisplayStrings[i].c_str();
-                    CustomListBoxInt("Word to Remove", &selectedWordIndex, wordVector);
+                    CustomListBoxInt("要移除的词语", &selectedWordIndex, wordVector);
                     
                     int badWordMode = State.SMAC_BadWords[selectedWordIndex].second ? 1 : 0;
-                    if (CustomListBoxInt("Detection Mode##badwords", &badWordMode, SMAC_DETECTION_MODES, 130.0f * State.dpiScale)) {
+                    if (CustomListBoxInt("检测模式##badwords", &badWordMode, SMAC_DETECTION_MODES, 130.0f * State.dpiScale)) {
                         State.SMAC_BadWords[selectedWordIndex].second = (badWordMode == 1);
                         State.Save();
                     }
@@ -900,19 +900,19 @@ namespace GameTab {
                 }
             }
 
-            if (ToggleButton("Blocked Start Words", &State.SMAC_CheckStartWords)) State.Save();
+            if (ToggleButton("屏蔽开头词", &State.SMAC_CheckStartWords)) State.Save();
             if (State.SMAC_CheckStartWords) {
                 static const std::vector<const char*> SMAC_DETECTION_MODES = { "Default Detection", "Strict Detection" };
                 ImGui::SetNextItemWidth(70.0f * State.dpiScale);
-                if (ImGui::InputInt("Violations Before Action", &State.SMAC_StartWordsThreshold)) {
+                if (ImGui::InputInt("执行操作前所需违规次数", &State.SMAC_StartWordsThreshold)) {
                     State.SMAC_StartWordsThreshold = std::clamp(State.SMAC_StartWordsThreshold, 1, 10);
                 }
                 if (State.SMAC_StartWords.empty())
-                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No start words added!");
+                    ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "尚未添加开头词！");
                 static std::string newStartWord = "";
                 InputString("New W\u043Erd", &newStartWord, ImGuiInputTextFlags_EnterReturnsTrue);
                 ImGui::SameLine();
-                if (AnimatedButton("Add Word##StartWord")) {
+                if (AnimatedButton("添加词语##StartWord")) {
                     std::string newStartWordLower = strToLower(newStartWord);
                     bool alreadyExists = std::any_of(State.SMAC_StartWords.begin(), State.SMAC_StartWords.end(),
                         [&](auto& w) { return strToLower(w.first) == newStartWordLower; });
@@ -931,15 +931,15 @@ namespace GameTab {
                     std::vector<const char*> startWordVector(startWordDisplayStrings.size(), nullptr);
                     for (size_t i = 0; i < startWordDisplayStrings.size(); i++)
                         startWordVector[i] = startWordDisplayStrings[i].c_str();
-                    CustomListBoxInt("Start Word to Remove", &selectedStartWordIndex, startWordVector);
+                    CustomListBoxInt("要移除的开头词", &selectedStartWordIndex, startWordVector);
                     
                     int startWordMode = State.SMAC_StartWords[selectedStartWordIndex].second ? 1 : 0;
-                    if (CustomListBoxInt("Detection Mode##startwords", &startWordMode, SMAC_DETECTION_MODES, 130.0f * State.dpiScale)) {
+                    if (CustomListBoxInt("检测模式##startwords", &startWordMode, SMAC_DETECTION_MODES, 130.0f * State.dpiScale)) {
                         State.SMAC_StartWords[selectedStartWordIndex].second = (startWordMode == 1);
                         State.Save();
                     }
                     ImGui::SameLine();
-                    if (AnimatedButton("Remove##StartWord")) {
+                    if (AnimatedButton("移除##StartWord")) {
                         State.SMAC_StartWords.erase(State.SMAC_StartWords.begin() + selectedStartWordIndex);
                         State.Save();
                     }
@@ -948,18 +948,18 @@ namespace GameTab {
         }
 
         if (openUtils) {
-            /*if (ToggleButton("Ignore Whitelisted Players [Exploits]", &State.Destruct_IgnoreWhitelist)) {
+            /*if (ToggleButton("忽略白名单玩家［漏洞防护］", &State.Destruct_IgnoreWhitelist)) {
                 State.Save();
             }*/
-            if (ToggleButton("Ignore Whitelisted Players [Ban/Kick]", &State.Ban_IgnoreWhitelist)) {
+            if (ToggleButton("忽略白名单玩家［封禁/踢出］", &State.Ban_IgnoreWhitelist)) {
                 State.Save();
             }
 
-            if (IsInLobby() && ToggleButton("Attempt to Crash Lobby", &State.CrashSpamReport)) {
+            if (IsInLobby() && ToggleButton("尝试使房间崩溃", &State.CrashSpamReport)) {
                 State.Save();
             }
 
-            if (ToggleButton("Make Players Spawn at Random Vents", &State.RandomSpawns)) {
+            if (ToggleButton("让玩家出生在随机通风管", &State.RandomSpawns)) {
                 State.Save();
             }
 
@@ -988,10 +988,10 @@ namespace GameTab {
             }
             if (IsHost()) {
                 ImGui::Dummy(ImVec2(7, 7) * State.dpiScale);
-                if (ToggleButton("Ban Everyone", &State.BanEveryone)) {
+                if (ToggleButton("封禁所有人", &State.BanEveryone)) {
                     State.Save();
                 }
-                if (ToggleButton("Kick Everyone", &State.KickEveryone)) {
+                if (ToggleButton("踢出所有人", &State.KickEveryone)) {
                     State.Save();
                 }
                 SteppedSliderFloat("Kick/Ban Delay", &State.AutoPunishDelay, 0.f, 10.f, 0.1f, "%.1f", ImGuiSliderFlags_NoInput);
@@ -1001,10 +1001,10 @@ namespace GameTab {
                     State.Save();
                 }
                 if (State.KickAFK) ImGui::SameLine();
-                if (State.KickAFK && ToggleButton("Enable AFK Notifications", &State.NotificationsAFK)) {
+                if (State.KickAFK && ToggleButton("启用挂机通知", &State.NotificationsAFK)) {
                     State.Save();
                 }
-                if (State.KickAFK && ToggleButton("AFK - Second Chance", &State.SecondChance)) {
+                if (State.KickAFK && ToggleButton("挂机——给予第二次机会", &State.SecondChance)) {
                     State.Save();
                 }
                 std::string header = "Anti AFK ~ Advanced Options";
@@ -1026,40 +1026,40 @@ namespace GameTab {
                 ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                 ImGui::Separator();
                 ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
-                if (ToggleButton("Whitelisted Players Only", &State.KickByWhitelist)) {
+                if (ToggleButton("仅限白名单玩家", &State.KickByWhitelist)) {
                     State.Save();
                 }
                 if (State.KickByWhitelist) ImGui::SameLine();
-                if (State.KickByWhitelist && ToggleButton("Enable WL Notifications", &State.WhitelistNotifications)) {
+                if (State.KickByWhitelist && ToggleButton("启用白名单通知", &State.WhitelistNotifications)) {
                     State.Save();
                 }
                 ImGui::Dummy(ImVec2(15, 15) * State.dpiScale);
-                if (ToggleButton("Ban Repeatedly Rejoining Players", &State.BanLeavers)) {
+                if (ToggleButton("封禁反复重新加入的玩家", &State.BanLeavers)) {
                     State.Save();
                 }
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
-                if (ImGui::CollapsingHeader("BRRP ~ Advanced Options"))
+                if (ImGui::CollapsingHeader("反复重新加入玩家：高级选项"))
                 {
-                    SteppedSliderFloat("Maximum Rejoins", &State.LeaveCount, 1.f, 15.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
+                    SteppedSliderFloat("最大重新加入次数", &State.LeaveCount, 1.f, 15.f, 1.f, "%.0f", ImGuiSliderFlags_NoInput);
                     ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
-                    if (ToggleButton("Blacklist Repeatedly Rejoining Players", &State.BL_AutoLeavers)) {
+                    if (ToggleButton("将反复重新加入的玩家列入黑名单", &State.BL_AutoLeavers)) {
                         State.Save();
                     }
                 }
                 ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
                 ImGui::Separator();
                 ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
-                if (ToggleButton("Warn/Kick By Name-Checker", &State.KickByLockedName)) {
+                if (ToggleButton("通过名称检查器警告/踢出", &State.KickByLockedName)) {
                     State.Save();
                 }
                 if (State.KickByLockedName) ImGui::SameLine();
-                if (State.KickByLockedName && ToggleButton("Show Player Data Notifications", &State.ShowPDataByNC)) {
+                if (State.KickByLockedName && ToggleButton("显示玩家数据通知", &State.ShowPDataByNC)) {
                     State.Save();
                 }
                 if (State.KickByLockedName) {
-                    ImGui::Text("Blocked Names");
+                    ImGui::Text("屏蔽名称");
                     if (State.LockedNames.empty())
-                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No users in Name-Checker!");
+                        ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "名称检查器中没有玩家！");
                     static std::string newName = "";
                     InputString("New Nickname", &newName, ImGuiInputTextFlags_EnterReturnsTrue);
                     if (newName != "") ImGui::SameLine();
@@ -1085,20 +1085,20 @@ namespace GameTab {
                 }
                 ImGui::Dummy(ImVec2(15, 15) * State.dpiScale);
                 ImGui::BeginGroup();
-                if (ToggleButton("Kick Warned Players", &State.KickWarned)) {
+                if (ToggleButton("踢出已警告玩家", &State.KickWarned)) {
                     State.Save();
                 }
-                if (ToggleButton("Ban Warned Players", &State.BanWarned)) {
+                if (ToggleButton("封禁已警告玩家", &State.BanWarned)) {
                     State.Save();
                 }
-                if (ToggleButton("Notify Warned Player", &State.NotifyWarned)) {
+                if (ToggleButton("通知已警告玩家", &State.NotifyWarned)) {
                     State.Save();
                 }
 
                 ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
 
                 ImGui::PushItemWidth(80);
-                ImGui::InputInt("Max Warns", &State.MaxWarns);
+                ImGui::InputInt("最大警告次数", &State.MaxWarns);
                 if (State.MaxWarns < 1)
                     State.MaxWarns = 1;
                 ImGui::PopItemWidth();
@@ -1114,7 +1114,7 @@ namespace GameTab {
 
             if (selectedWarnView == WarnView_List) {
                 if (!State.WarnedFriendCodes.empty()) {
-                    ImGui::Text("Warned Players");
+                    ImGui::Text("已警告玩家");
 
                     std::string localFC = "";
                     if (Game::pLocalPlayer && *Game::pLocalPlayer) {
@@ -1158,7 +1158,7 @@ namespace GameTab {
                         auto& warnReasons = State.WarnReasons[selectedFc];
 
                         if (!warnReasons.empty()) {
-                            ImGui::Text("Warn Reasons:");
+                            ImGui::Text("警告原因：");
 
                             static int selectedReason = 0;
                             selectedReason = std::clamp(selectedReason, 0, (int)warnReasons.size() - 1);
@@ -1194,7 +1194,7 @@ namespace GameTab {
                         }
                     }
                     else {
-                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "No warned players.");
+                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "没有已警告玩家。");
                     }
                 }
             }
@@ -1207,7 +1207,7 @@ namespace GameTab {
                 InputString("原因", &warnReason);
                 ImGui::PopItemWidth();
 
-                if (ImGui::Button("Submit Warn") && !friendCodeToWarn.empty() && !warnReason.empty()) {
+                if (ImGui::Button("提交警告") && !friendCodeToWarn.empty() && !warnReason.empty()) {
                     State.WarnedFriendCodes[friendCodeToWarn]++;
                     State.WarnReasons[friendCodeToWarn].push_back(warnReason);
                     State.Save();
@@ -1223,10 +1223,10 @@ namespace GameTab {
             ImGui::Separator();
             ImGui::Dummy(ImVec2(3, 3) * State.dpiScale);
 
-            if (ToggleButton("Enable Temp-Ban System", &State.TempBanEnabled)) {
+            if (ToggleButton("启用临时封禁系统", &State.TempBanEnabled)) {
                 State.Save();
             }
-            if (State.TempBanEnabled && ImGui::CollapsingHeader("Temp-Ban System")) {
+            if (State.TempBanEnabled && ImGui::CollapsingHeader("临时封禁系统")) {
                 static std::string friendCodeToTempBan;
                 static int banDays = 0, banHours = 0, banMinutes = 0, banSeconds = 0;
 
@@ -1240,7 +1240,7 @@ namespace GameTab {
                 ImGui::InputInt("秒", &banSeconds); banSeconds = std::clamp(banSeconds, 0, 59);
                 ImGui::PopItemWidth();
 
-                if (!friendCodeToTempBan.empty() && ImGui::Button("Submit Temp-Ban")) {
+                if (!friendCodeToTempBan.empty() && ImGui::Button("提交临时封禁")) {
                     std::string selfFC;
                     if (Game::pLocalPlayer && *Game::pLocalPlayer) {
                         selfFC = convert_from_string((*Game::pLocalPlayer)->fields.FriendCode);
@@ -1284,11 +1284,11 @@ namespace GameTab {
                 ImGui::SameLine();
 
                 ImGui::BeginGroup();
-                ImGui::Text("Temp-Banned Players:");
+                ImGui::Text("临时封禁玩家：");
 
                 auto now = std::chrono::system_clock::now();
                 if (State.TempBannedFCs.empty()) {
-                    ImGui::TextColored(ImVec4(1, 0, 0, 1), "No players are temporarily banned.");
+                    ImGui::TextColored(ImVec4(1, 0, 0, 1), "没有临时封禁的玩家。");
                 }
                 else {
                     static int selectedTempBanIndex = 0;
@@ -1314,7 +1314,7 @@ namespace GameTab {
                     for (auto& s : displayList) displayCStrs.push_back(s.c_str());
 
                     selectedTempBanIndex = std::clamp(selectedTempBanIndex, 0, (int)displayCStrs.size() - 1);
-                    CustomListBoxInt("Select TempBan", &selectedTempBanIndex, displayCStrs);
+                    CustomListBoxInt("选择临时封禁", &selectedTempBanIndex, displayCStrs);
 
                     if (ImGui::Button("Unban")) {
                         if (selectedTempBanIndex >= 0 && selectedTempBanIndex < (int)friendCodeList.size()) {
@@ -1419,17 +1419,17 @@ namespace GameTab {
                     ImGui::SameLine();
                     ImGui::BeginGroup();
 
-                    ImGui::Text("Is using Modified Client: %s", p.IsModded ? "是" : "否");
+                    ImGui::Text("正在使用修改客户端：%s", p.IsModded ? "是" : "否");
                     if (p.IsModded && !p.ModClient.empty()) ImGui::Text("Client Name: %s", p.ModClient.c_str());
                     ImGui::NewLine();
                     ImGui::Text("Friend Code: %s", p.FriendCode.c_str());
                     ImGui::Text("PUID: %s", p.Puid.c_str());
-                    ImGui::Text("Level: %d", p.Level);
-                    ImGui::Text("Platform: %s", p.Platform.c_str());
+                    ImGui::Text("等级：%d", p.Level);
+                    ImGui::Text("平台：%s", p.Platform.c_str());
                     ImGui::Text("Name-Checker: %s", p.NameCheck ? "是" : "无");
                     ImGui::NewLine();
 
-                    if (AnimatedButton("Copy Info"))
+                    if (AnimatedButton("复制信息"))
                     {
                         std::string infoText = "Info of " + p.Nick + ":\n" +
                             "Platform: " + p.Platform + "\n" +
@@ -1442,7 +1442,7 @@ namespace GameTab {
                         ClipboardHelper_PutClipboardString(convert_to_string(infoText), NULL);
                     }
 
-                    if (AnimatedButton("Clear Player"))
+                    if (AnimatedButton("清除玩家"))
                     {
                         State.RemovedPlayers.insert(p.FriendCode);
                         State.PlayerHistory.erase(State.PlayerHistory.begin() + realIndex);
@@ -1518,7 +1518,7 @@ namespace GameTab {
             ImGui::Separator();
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
 
-            if (ImGui::Button("Clear History"))
+            if (ImGui::Button("清除历史记录"))
             {
                 for (auto& pp : State.PlayerHistory) State.RemovedPlayers.insert(pp.FriendCode);
                 State.PlayerHistory.clear();
@@ -1526,7 +1526,7 @@ namespace GameTab {
                 State.Save();
             }
             ImGui::SameLine(0, 20);
-            if (ImGui::Button("Update Player History"))
+            if (ImGui::Button("更新玩家历史记录"))
             {
                 bool changed = false;
                 for (auto pctrl : GetAllPlayerControl())
@@ -1578,7 +1578,7 @@ namespace GameTab {
 
             ImGui::Dummy(ImVec2(5, 5) * State.dpiScale);
 
-            if (ImGui::CollapsingHeader("Platform Filters"))
+            if (ImGui::CollapsingHeader("平台筛选"))
             {
                 ImGui::Columns(2, NULL, false);
 
@@ -1596,9 +1596,9 @@ namespace GameTab {
             ImGui::Dummy(ImVec2(5, 5)* State.dpiScale);
             }
 
-            if (ImGui::CollapsingHeader("Lobby History", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (ImGui::CollapsingHeader("房间历史记录", ImGuiTreeNodeFlags_DefaultOpen)) {
                 if (State.LobbyHistory.empty()) {
-                    ImGui::TextDisabled("No lobbies visited yet.");
+                    ImGui::TextDisabled("尚未访问过房间。");
                 }
                 else {
                     SliderIntV2("Lobbies to Show", &State.LobbyHistoryLimit, 1, 50, "%d", ImGuiSliderFlags_NoInput);
@@ -1622,15 +1622,15 @@ namespace GameTab {
                         ImGui::NextColumn();
                         ImGui::Text("%s", lobby.HostName.empty() ? "Unknown" : lobby.HostName.c_str());
                         ImGui::NextColumn();
-                        if (AnimatedButton(("Copy##" + lobby.Code).c_str()))
+                        if (AnimatedButton(("复制##" + lobby.Code).c_str()))
                             ImGui::SetClipboardText(lobby.Code.c_str());
                         ImGui::SameLine();
-                        if (AnimatedButton(("Join##" + lobby.Code).c_str())) {
+                        if (AnimatedButton(("加入##" + lobby.Code).c_str())) {
                             State.JoinLobbyCode = lobby.Code;
                             State.JoinLobby = true;
                         }
                         ImGui::SameLine();
-                        if (AnimatedButton(("Clear##" + lobby.Code).c_str())) {
+                        if (AnimatedButton(("清除##" + lobby.Code).c_str())) {
                             State.LobbyHistory.erase(std::remove_if(State.LobbyHistory.begin(), State.LobbyHistory.end(),
                                 [&lobby](const auto& l) { return l.Code == lobby.Code; }), State.LobbyHistory.end());
                             break;
@@ -1640,7 +1640,7 @@ namespace GameTab {
                     ImGui::Columns(1);
 
                     ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
-                    if (AnimatedButton("Clear History##lobby"))
+                    if (AnimatedButton("清除历史记录##lobby"))
                         State.LobbyHistory.clear();
                 }
             }
@@ -1657,22 +1657,22 @@ namespace GameTab {
                     auto allPlayers = GetAllPlayerControl();
                     RoleRates roleRates = RoleRates(options, (int)allPlayers.size());
                     // this should be all the major ones. if people want more they're simple enough to add.
-                    ImGui::Text("Visual Tasks: %s", (options.GetBool(app::BoolOptionNames__Enum::VisualTasks) ? "开" : "关"));
+                    ImGui::Text("视觉任务：%s", (options.GetBool(app::BoolOptionNames__Enum::VisualTasks) ? "开" : "关"));
                     switch (options.GetInt(app::Int32OptionNames__Enum::TaskBarMode)) {
                     case 0:
-                        ImGui::Text("Task Bar Updates: Always");
+                        ImGui::Text("任务栏更新：始终");
                         break;
                     case 1:
-                        ImGui::Text("Task Bar Updates: Meetings");
+                        ImGui::Text("任务栏更新：会议期间");
                         break;
                     case 2:
-                        ImGui::Text("Task Bar Updates: Never");
+                        ImGui::Text("任务栏更新：从不");
                         break;
                     default:
-                        ImGui::Text("Task Bar Updates: Other");
+                        ImGui::Text("任务栏更新：其他");
                         break;
                     }
-                    ImGui::Text("Confirm Ejects: %s", (options.GetBool(app::BoolOptionNames__Enum::ConfirmImpostor) ? "开" : "关"));
+                    ImGui::Text("确认驱逐：%s", (options.GetBool(app::BoolOptionNames__Enum::ConfirmImpostor) ? "开" : "关"));
                     switch (options.GetInt(app::Int32OptionNames__Enum::KillDistance)) {
                     case 0:
                         ImGui::Text("Kill Distance: Short");

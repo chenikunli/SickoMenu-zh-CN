@@ -145,19 +145,19 @@ namespace TasksTab {
 				(tasks.size() != 0 || (IsHost() && gameFlowHns->fields.currentHideTime > 0.f))) {
 				GameOptions options;
 
-				if (options.GetGameMode() == GameModes__Enum::HideNSeek && AnimatedButton("Drain Hide Timer")) {
+				if (options.GetGameMode() == GameModes__Enum::HideNSeek && AnimatedButton("耗尽躲藏计时器")) {
 					DrainHideTimer();
 				}
 				ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 			}
 			if (IsInGame() && (IsHost() || !State.SafeMode)) {
-				if (AnimatedButton("Clear Everyone's Task List")) {
+				if (AnimatedButton("清除所有人的任务列表")) {
 					for (auto pc : GetAllPlayerControl()) {
 						State.rpcQueue.push(new RpcClearTasks(pc));
 					}
 				}
 				ImGui::SameLine();
-				if (AnimatedButton("Spam Everyone's Task List")) {
+				if (AnimatedButton("刷屏所有人的任务列表")) {
 					for (auto pc : GetAllPlayerControl()) {
 						State.rpcQueue.push(new RpcSpamTasks(pc));
 					}
@@ -166,13 +166,13 @@ namespace TasksTab {
 			}
 
 			if (tasks.size() != tasksCompleted) {
-				if (AnimatedButton("Complete All Tasks")) {
+				if (AnimatedButton("完成所有任务")) {
 					CompleteAllTasks();
 				}
 				ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 			}
 			if (!State.SafeMode) ImGui::SameLine();
-			if (!State.SafeMode && AnimatedButton("Complete Everyone's Tasks")) {
+			if (!State.SafeMode && AnimatedButton("完成所有人的任务")) {
 				for (auto player : GetAllPlayerControl()) {
 					CompleteAllTasks(player);
 				}
@@ -207,25 +207,25 @@ namespace TasksTab {
 			}
 
 			GameOptions options;
-			if (!options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false) && ToggleButton("Bypass Visual Tasks Being Off", &State.BypassVisualTasks))
+			if (!options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false) && ToggleButton("忽略视觉任务关闭限制", &State.BypassVisualTasks))
 				State.Save();
 
 			if (!State.BypassVisualTasks && options.GetGameMode() == GameModes__Enum::Normal && !options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false)) {
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Visual tasks are turned OFF in this lobby.");
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Any animations (other than cameras) are client-sided only!");
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "此房间已关闭视觉任务。");
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "除摄像头外的动画仅在客户端显示！");
 			}
 			else if (!State.BypassVisualTasks && options.GetGameMode() == GameModes__Enum::HideNSeek)
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Animations other than cameras are client-sided only in Hide n Seek!");
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "在躲猫猫模式中，除摄像头外的动画仅在客户端显示！");
 
 			if (State.mapType == Settings::MapType::Ship) {
 				if (!State.BypassVisualTasks && !options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false)) {
-					if (AnimatedButton("Play Shields Animation (Client-sided)"))
+					if (AnimatedButton("播放护盾动画（仅客户端）"))
 					{
 						State.rpcQueue.push(new RpcPlayAnimation(1));
 					}
 				}
 				else {
-					if (AnimatedButton("Play Shields Animation"))
+					if (AnimatedButton("播放护盾动画"))
 					{
 						State.rpcQueue.push(new RpcPlayAnimation(1));
 					}
@@ -234,13 +234,13 @@ namespace TasksTab {
 
 			if (State.mapType == Settings::MapType::Ship) {
 				if (!State.BypassVisualTasks && !options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false)) {
-					if (AnimatedButton("Play Trash Animation (Client-sided)"))
+					if (AnimatedButton("播放垃圾动画（仅客户端）"))
 					{
 						State.rpcQueue.push(new RpcPlayAnimation(10));
 					}
 				}
 				else {
-					if (AnimatedButton("Play Trash Animation"))
+					if (AnimatedButton("播放垃圾动画"))
 					{
 						State.rpcQueue.push(new RpcPlayAnimation(10));
 					}
@@ -250,13 +250,13 @@ namespace TasksTab {
 			if (State.mapType == Settings::MapType::Ship || State.mapType == Settings::MapType::Pb) {
 
 				if (!State.BypassVisualTasks && !options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false)) {
-					if (ToggleButton("Play Weapons Animation (Client-sided)", &State.PlayWeaponsAnimation))
+					if (ToggleButton("播放武器动画（仅客户端）", &State.PlayWeaponsAnimation))
 					{
 						State.Save();
 					}
 				}
 				else {
-					if (ToggleButton("Play Weapons Animation", &State.PlayWeaponsAnimation))
+					if (ToggleButton("播放武器动画", &State.PlayWeaponsAnimation))
 					{
 						State.Save();
 					}
@@ -264,7 +264,7 @@ namespace TasksTab {
 			}
 
 			if (!State.BypassVisualTasks && !options.GetBool(app::BoolOptionNames__Enum::VisualTasks, false)) {
-				if (ToggleButton("Play Medbay Scan Animation (Client-sided)", &State.PlayMedbayScan))
+				if (ToggleButton("播放医疗室扫描动画（仅客户端）", &State.PlayMedbayScan))
 				{
 					if (State.PlayMedbayScan)
 					{
@@ -277,7 +277,7 @@ namespace TasksTab {
 				}
 			}
 			else {
-				if (ToggleButton("Play Medbay Scan Animation", &State.PlayMedbayScan))
+				if (ToggleButton("播放医疗室扫描动画", &State.PlayMedbayScan))
 				{
 					if (State.PlayMedbayScan)
 					{
@@ -290,7 +290,7 @@ namespace TasksTab {
 				}
 			}
 
-			if (!(State.mapType == Settings::MapType::Hq || State.mapType == Settings::MapType::Fungle) && ToggleButton("Fake Cameras In Use", &State.FakeCameraUsage)) {
+			if (!(State.mapType == Settings::MapType::Hq || State.mapType == Settings::MapType::Fungle) && ToggleButton("伪造摄像头使用状态", &State.FakeCameraUsage)) {
 				State.rpcQueue.push(new RpcUpdateSystem(SystemTypes__Enum::Security, (State.FakeCameraUsage ? 1 : 0)));
 			}
 

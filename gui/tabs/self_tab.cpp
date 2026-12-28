@@ -713,35 +713,35 @@ namespace SelfTab {
                 State.Save();
             }
             ImGui::SameLine();
-            if (((IsHost() && IsInGame()) || !State.SafeMode) && ToggleButton(IsHost() ? "无敌模式" : "Visual Protection", &State.GodMode))
+            if (((IsHost() && IsInGame()) || !State.SafeMode) && ToggleButton(IsHost() ? "无敌模式" : "视觉保护", &State.GodMode))
                 State.Save();
 
-            if (ToggleButton("(Shift/Ctrl + Right Click) to Teleport", &State.ShiftRightClickTP)) {
+            if (ToggleButton("按住 Shift/Ctrl 并右键点击以传送", &State.ShiftRightClickTP)) {
                 State.Save();
             }
             if (!State.SafeMode) ImGui::SameLine();
-            if (!State.SafeMode && ToggleButton("Hold ALT to Teleport Everyone", &State.TeleportEveryone)) {
+            if (!State.SafeMode && ToggleButton("按住 ALT 传送所有人", &State.TeleportEveryone)) {
                 State.Save();
             }
             if (ToggleButton((State.SafeMode ? "旋转所有人（仅客户端）" : "旋转所有人"), &State.RotateEveryone)) {
                 State.Save();
             }
             if (!State.SafeMode) ImGui::SameLine();
-            if (!State.SafeMode && State.RotateEveryone && ToggleButton("Server-sided Rotation", &State.RotateServerSide)) {
+            if (!State.SafeMode && State.RotateEveryone && ToggleButton("服务器端旋转", &State.RotateServerSide)) {
                 State.Save();
             }
-            ImGui::InputFloat("Rotation Radius", &State.RotateRadius, 0.0f, 0.0f, "%.2f m");
+            ImGui::InputFloat("旋转半径", &State.RotateRadius, 0.0f, 0.0f, "%.2f m");
 
-            ImGui::InputFloat("X Coordinate", &State.xCoordinate, 0.0f, 0.0f, "%.4f X");
+            ImGui::InputFloat("X 坐标", &State.xCoordinate, 0.0f, 0.0f, "%.4f X");
 
-            ImGui::InputFloat("Y Coordinate", &State.yCoordinate, 0.0f, 0.0f, "%.4f Y");
+            ImGui::InputFloat("Y 坐标", &State.yCoordinate, 0.0f, 0.0f, "%.4f Y");
 
-            if (ToggleButton("Relative Teleport", &State.RelativeTeleport)) {
+            if (ToggleButton("相对传送", &State.RelativeTeleport)) {
                 State.Save();
             }
             if (IsInGame() || IsInLobby())
                 ImGui::SameLine();
-            if ((IsInGame() || IsInLobby()) && AnimatedButton("Get Current Position"))
+            if ((IsInGame() || IsInLobby()) && AnimatedButton("获取当前位置"))
             {
                 Vector2 position = GetTrueAdjustedPosition(*Game::pLocalPlayer);
                 State.xCoordinate = position.x;
@@ -750,7 +750,7 @@ namespace SelfTab {
             if (IsInGame() || IsInLobby())
                 ImGui::SameLine();
 
-            if ((IsInGame() || IsInLobby()) && AnimatedButton("Teleport To"))
+            if ((IsInGame() || IsInLobby()) && AnimatedButton("传送至"))
             {
                 Vector2 position = GetTrueAdjustedPosition(*Game::pLocalPlayer);
                 Vector2 target = { (State.RelativeTeleport ? position.x : 0.f) + State.xCoordinate, (State.RelativeTeleport ? position.y : 0.f) + State.yCoordinate };
@@ -763,7 +763,7 @@ namespace SelfTab {
             }
             if (!State.SafeMode && (IsInGame() || IsInLobby())) {
                 ImGui::SameLine();
-                if (AnimatedButton("Teleport Everyone To"))
+                if (AnimatedButton("传送所有人至"))
                 {
                     Vector2 position = GetTrueAdjustedPosition(*Game::pLocalPlayer);
                     Vector2 target = { (State.RelativeTeleport ? position.x : 0.f) + State.xCoordinate, (State.RelativeTeleport ? position.y : 0.f) + State.yCoordinate };
@@ -796,7 +796,7 @@ namespace SelfTab {
                 {"网红",      State.InfluencerColor},
             }; // needs to be updated every render
 
-            if (CustomListBoxIntColored("Select Role", &State.FakeRole, FAKEROLES, 100.0f * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, " ", FAKEROLE_NAMES_COLOR, IM_ARRAYSIZE(FAKEROLE_NAMES_COLOR))) {
+            if (CustomListBoxIntColored("选择身份", &State.FakeRole, FAKEROLES, 100.0f * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, " ", FAKEROLE_NAMES_COLOR, IM_ARRAYSIZE(FAKEROLE_NAMES_COLOR))) {
                 // for some reason, detective is 12 (0x0c) instead of 11, viper is 18 (0x12) instead of 12, and influencer (SpiritGuide) is 21 (0x15) instead of 20
                 if (State.FakeRole >= 14) State.FakeRoleId = State.FakeRole + 7;
                 else if (State.FakeRole >= 12) State.FakeRoleId = State.FakeRole + 6;
@@ -805,7 +805,7 @@ namespace SelfTab {
                 State.Save();
             }
             ImGui::SameLine();
-            if ((IsHost() || !State.SafeMode) && (IsInGame() || IsInLobby()) && AnimatedButton("Set Role")) {
+            if ((IsHost() || !State.SafeMode) && (IsInGame() || IsInLobby()) && AnimatedButton("设置身份")) {
                 // State.FakeRole = std::clamp(State.FakeRole, 0, 10);
                 if (IsInGame())
                     State.rpcQueue.push(new RpcSetRole(*Game::pLocalPlayer, RoleTypes__Enum(State.FakeRoleId)));
@@ -813,7 +813,7 @@ namespace SelfTab {
                     State.lobbyRpcQueue.push(new RpcSetRole(*Game::pLocalPlayer, RoleTypes__Enum(State.FakeRoleId)));
             }
             if (IsHost() || !State.SafeMode) ImGui::SameLine();
-            if ((IsHost() || !State.SafeMode) && (IsInGame() || IsInLobby()) && AnimatedButton("Set for Everyone")) {
+            if ((IsHost() || !State.SafeMode) && (IsInGame() || IsInLobby()) && AnimatedButton("为所有人设置")) {
                 // State.FakeRole = std::clamp(State.FakeRole, 0, 10);
                 if (IsInGame()) {
                     for (auto player : GetAllPlayerControl())
@@ -895,14 +895,14 @@ namespace SelfTab {
                 roleAllowed = false;
                 break;
             }
-            if ((IsInGame() || IsInLobby()) && (roleAllowed || (IsHost() || !State.SafeMode)) && AnimatedButton("Set Fake Role")) {
+            if ((IsInGame() || IsInLobby()) && (roleAllowed || (IsHost() || !State.SafeMode)) && AnimatedButton("设置伪装身份")) {
                 if (IsInGame())
                     State.rpcQueue.push(new SetRole(RoleTypes__Enum(State.FakeRoleId)));
                 else if (IsInLobby())
                     State.lobbyRpcQueue.push(new SetRole(RoleTypes__Enum(State.FakeRoleId)));
             }
             ImGui::SameLine();
-            if (ToggleButton("Automatically Set Fake Role", &State.AutoFakeRole)) {
+            if (ToggleButton("自动设置伪装身份", &State.AutoFakeRole)) {
                 State.Save();
             }
             /*if (IsInLobby() || IsInGame()) {
@@ -957,7 +957,7 @@ namespace SelfTab {
             if (ToggleButton("无需任务要求", &State.Judge_NoTaskRequirement)) State.Save();
             if (!State.SafeMode) {
                 ImGui::SameLine();
-                if (ToggleButton("Infinite Overrules", &State.Judge_InfiniteOverrules)) State.Save();
+                if (ToggleButton("无限推翻次数", &State.Judge_InfiniteOverrules)) State.Save();
             }
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
@@ -974,9 +974,9 @@ namespace SelfTab {
             ImGui::TextColored(State.ImpostorColor, "内鬼");
             if (ToggleButton("击杀其他内鬼", &State.KillImpostors)) State.Save();
             ImGui::SameLine();
-            if (ToggleButton("Kill Reach", &State.InfiniteKillRange)) State.Save();
+            if (ToggleButton("击杀范围", &State.InfiniteKillRange)) State.Save();
             ImGui::SameLine();
-            if (ToggleButton("Do Tasks as Impostor", &State.DoTasksAsImpostor)) State.Save();
+            if (ToggleButton("以杀手身份完成任务", &State.DoTasksAsImpostor)) State.Save();
 
             if (ToggleButton("Always Drain Kill Cooldown", &State.Impostor_ForceKillCooldownDrain)) State.Save();
             if (IsHost()) {
@@ -988,7 +988,7 @@ namespace SelfTab {
             ImGui::TextColored(State.ShapeshifterColor, "变形者");
             if (ToggleButton("禁用变形动画", &State.AnimationlessShapeshift)) State.Save();
             ImGui::SameLine();
-            if (ToggleButton("Infinite Shapeshift Duration", &State.Shapeshifter_InfiniteShapeshiftDuration)) State.Save();
+            if (ToggleButton("无限变形时间", &State.Shapeshifter_InfiniteShapeshiftDuration)) State.Save();
         }
 
         if (openRandomizers) {
@@ -998,57 +998,57 @@ namespace SelfTab {
                 State.Save();
             }
             ImGui::SameLine();
-            if (ToggleButton("Cycle in Meeting", &State.CycleInMeeting)) {
+            if (ToggleButton("会议期间循环", &State.CycleInMeeting)) {
                 State.Save();
             }
             ImGui::SameLine();
-            if (ToggleButton(State.SafeMode ? "Cycle Between Players' Outfits" : "Cycle Between Players", &State.CycleBetweenPlayers)) {
+            if (ToggleButton(State.SafeMode ? "循环切换玩家外观" : "在玩家之间循环", &State.CycleBetweenPlayers)) {
                 State.Save();
             }
 
             if (IsHost())
-                SteppedSliderFloat("Cycle Timer (Host)", &State.HostCycleTimer, 0.1f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+                SteppedSliderFloat("循环计时器（房主）", &State.HostCycleTimer, 0.1f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
             else
-                SteppedSliderFloat("Cycle Timer", &State.CycleTimer, 0.25f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+                SteppedSliderFloat("循环计时器", &State.CycleTimer, 0.25f, 1.f, 0.02f, "%.2fs", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 
             ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
-            if (ImGui::CollapsingHeader("Cycler Options")) {
+            if (ImGui::CollapsingHeader("循环器选项")) {
                 ImGui::Dummy(ImVec2(4, 2) * State.dpiScale);
                 if (!State.SafeMode) {
-                    if (ToggleButton("Cycle Name", &State.CycleName)) {
+                    if (ToggleButton("循环名称", &State.CycleName)) {
                         State.Save();
                     }
 
                     ImGui::SameLine(120.0f * State.dpiScale);
                 }
-                if (ToggleButton("Cycle Color", &State.RandomColor)) {
+                if (ToggleButton("循环颜色", &State.RandomColor)) {
                     State.Save();
                 }
 
                 ImGui::SameLine(!State.SafeMode ? (240.0f * State.dpiScale) : (120.0f * State.dpiScale));
-                if (ToggleButton("Cycle Hat", &State.RandomHat)) {
+                if (ToggleButton("循环帽子", &State.RandomHat)) {
                     State.Save();
                 }
                 ImGui::SameLine(240.0f * State.dpiScale);
-                if (ToggleButton("Cycle Nameplate", &State.RandomNamePlate)) {
+                if (ToggleButton("循环名牌", &State.RandomNamePlate)) {
                     State.Save();
                 }
-                if (ToggleButton("Cycle Visor", &State.RandomVisor)) {
+                if (ToggleButton("循环面罩", &State.RandomVisor)) {
                     State.Save();
                 }
 
                 ImGui::SameLine(120.0f * State.dpiScale);
-                if (ToggleButton("Cycle Skin", &State.RandomSkin)) {
+                if (ToggleButton("循环皮肤", &State.RandomSkin)) {
                     State.Save();
                 }
 
                 ImGui::SameLine(240.0f * State.dpiScale);
-                if (ToggleButton("Cycle Pet", &State.RandomPet)) {
+                if (ToggleButton("循环宠物", &State.RandomPet)) {
                     State.Save();
                 }
 
                 if (IsHost() || !State.SafeMode) {
-                    if (ToggleButton(IsHost() ? "Cycle for Everyone (Color ONLY)" : "Cycle for Everyone", &State.CycleForEveryone)) {
+                    if (ToggleButton(IsHost() ? "Cycle for Everyone (Color ONLY)" : "为所有人循环", &State.CycleForEveryone)) {
                         State.Save();
                     }
                 }
@@ -1056,8 +1056,8 @@ namespace SelfTab {
 
             ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
-            if (!State.SafeMode && ImGui::CollapsingHeader("Cycler Name Options")) {
-                if (CustomListBoxInt("Cycler Name Generation", &State.cyclerNameGeneration, NAMEGENERATION, 75 * State.dpiScale)) {
+            if (!State.SafeMode && ImGui::CollapsingHeader("循环器名称选项")) {
+                if (CustomListBoxInt("循环器名称生成", &State.cyclerNameGeneration, NAMEGENERATION, 75 * State.dpiScale)) {
                     State.Save();
                 }
                 if (State.cyclerNameGeneration == 2) {
@@ -1066,7 +1066,7 @@ namespace SelfTab {
                     static std::string newName = "";
                     InputString("New Name", &newName, ImGuiInputTextFlags_EnterReturnsTrue);
                     ImGui::SameLine();
-                    if (AnimatedButton("Add Name")) {
+                    if (AnimatedButton("添加名称")) {
                         State.cyclerUserNames.push_back(newName);
                         State.Save();
                         newName = "";
@@ -1091,12 +1091,12 @@ namespace SelfTab {
 
             if (ImGui::CollapsingHeader("Confuser", ImGuiTreeNodeFlags_DefaultOpen)) {
                 ImGui::Dummy(ImVec2(4, 2) * State.dpiScale);
-                if (ToggleButton("Confuser (Randomize Appearance at Will)", &State.confuser)) {
+                if (ToggleButton("混淆器（随意随机外观）", &State.confuser)) {
                     State.Save();
                 }
 
                 ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
-                if ((IsInGame() || IsInLobby()) && AnimatedButton("Confuse Now")) {
+                if ((IsInGame() || IsInLobby()) && AnimatedButton("立即混淆")) {
                     ControlAppearance(true);
                     Toasts::AddToast("Confuser", "Randomized your outfit!", ImVec4(0.f, 1.f, 1.f, 1.f));
                 }
@@ -1104,7 +1104,7 @@ namespace SelfTab {
                     if (IsHost() || !State.SafeMode)
                         ImGui::SameLine();
                 }
-                if ((IsInGame() || IsInLobby()) && !State.SafeMode && AnimatedButton("Randomize Everyone")) {
+                if ((IsInGame() || IsInLobby()) && !State.SafeMode && AnimatedButton("随机化所有人")) {
                     std::queue<RPCInterface*>* queue = nullptr;
                     if (IsInGame())
                         queue = &State.rpcQueue;
@@ -1138,12 +1138,12 @@ namespace SelfTab {
                     }
                 }
 
-                ImGui::Text("Confuse when:");
-                if (ToggleButton("Joining Lobby", &State.confuseOnJoin)) {
+                ImGui::Text("混淆时机：");
+                if (ToggleButton("加入房间", &State.confuseOnJoin)) {
                     State.Save();
                 }
                 ImGui::SameLine();
-                if (ToggleButton("Game Starts", &State.confuseOnStart)) {
+                if (ToggleButton("游戏开始", &State.confuseOnStart)) {
                     State.Save();
                 }
                 ImGui::SameLine();
@@ -1193,9 +1193,9 @@ namespace SelfTab {
             }
             ImGui::Dummy(ImVec2(4, 2)* State.dpiScale);
             bool isPresetDeleted = false;
-            if (ImGui::CollapsingHeader("Cosmetic Presets", ImGuiTreeNodeFlags_DefaultOpen)) {
+            if (ImGui::CollapsingHeader("外观预设", ImGuiTreeNodeFlags_DefaultOpen)) {
                 ImGui::Dummy(ImVec2(4, 2) * State.dpiScale);
-                if (ToggleButton("Auto Apply on Join", &State.AutoApplyCosmeticPreset))
+                if (ToggleButton("加入时自动应用", &State.AutoApplyCosmeticPreset))
                     State.Save();
                 ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
                 if (!State.CosmeticPresets.empty()) {
@@ -1232,7 +1232,7 @@ namespace SelfTab {
                     }
                 }
                 else {
-                    ImGui::TextDisabled("No cosmetic presets saved.");
+                    ImGui::TextDisabled("尚未保存外观预设。");
                 }
 
                 if (!isPresetDeleted) {
@@ -1262,17 +1262,17 @@ namespace SelfTab {
         }
 
         if (openAntiExploit) {
-            if (ToggleButton("No Disconnect Penalties", &State.AntiExploit_DisconnectPenalties)) State.Save();
+            if (ToggleButton("不受断线惩罚", &State.AntiExploit_DisconnectPenalties)) State.Save();
             if (ToggleButton("Resist Targeted Sabotages (Non-Host)", &State.AntiExploit_UnauthorizedSabotages)) State.Save();
             if (ToggleButton("Resist Unauthorized Teleports", &State.AntiExploit_UnauthorizedTeleports)) State.Save();
             if (ToggleButton("Resist Unauthorized Ziplines", &State.AntiExploit_UnauthorizedZiplines)) State.Save();
             if (ToggleButton("Resist Attempt to Ban", &State.AntiExploit_AttemptToBan)) State.Save();
 
             ImGui::NewLine();
-            ImGui::Text("Anti-Exploits for Hosts");
+            ImGui::Text("房主反漏洞保护");
             if (ToggleButton("Resist Votekicks Against Self", &State.AntiExploit_VotekicksAgainstSelfHost)) State.Save();
-            if (ToggleButton("Prevent Attempt to Crash Lobby", &State.AntiExploit_CrashLobbyHost)) State.Save();
-            if (ToggleButton("Prevent Vent TP Exploit Against Anyone", &State.AntiExploit_VentTeleportHost)) State.Save();
+            if (ToggleButton("阻止房间崩溃尝试", &State.AntiExploit_CrashLobbyHost)) State.Save();
+            if (ToggleButton("阻止针对所有人的通风管传送漏洞", &State.AntiExploit_VentTeleportHost)) State.Save();
             if (ToggleButton("Ignore Unauthorized Despawns", &State.AntiExploit_UnauthorizedDespawnsHost)) State.Save();
         }
 

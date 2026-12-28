@@ -291,18 +291,18 @@ namespace SettingsTab {
 					if (InputString("访客好友代码", &State.NewFriendCode)) {
 						State.Save();
 					}
-					ImGui::Text("Guest friend code should be <= 10 characters long and cannot have a hashtag.");
+					ImGui::Text("访客好友代码长度不能超过 10 个字符，且不能包含井号。");
 				}
-				ImGui::TextColored(ImVec4(0.f, 1.f, 0.f, 1.f), "Pro Tip: You can bypass the free chat restriction using a space after your custom friend");
+				ImGui::TextColored(ImVec4(0.f, 1.f, 0.f, 1.f), "提示：在自定义好友代码后加一个空格，可以绕过免费聊天限制。");
 				ImGui::TextColored(ImVec4(0.f, 1.f, 0.f, 1.f), "code!");
 			}*/
 			/*if (AnimatedButton("强制以访客身份登录")) {
 				State.ForceLoginAsGuest = true;
 			}*/
-			if (ToggleButton("Spoof Guest Account (Quick Chat ONLY)", &State.SpoofGuestAccount)) {
+			if (ToggleButton("伪装访客账号（仅快速聊天）", &State.SpoofGuestAccount)) {
 				State.Save();
 			}
-			if (ToggleButton("Use Custom Friend Code (For New/Guest Account ONLY)", &State.UseNewFriendCode)) {
+			if (ToggleButton("使用自定义好友代码（仅新账号/访客账号）", &State.UseNewFriendCode)) {
 				State.Save();
 			}
 			if (State.UseNewFriendCode) {
@@ -318,7 +318,7 @@ namespace SettingsTab {
 				else ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), friendCodeValidText);
 
 				if (State.SpoofGuestAccount)
-					ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "Note: Other players cannot see your guest account's friend code in game.");
+					ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "注意：游戏中的其他玩家看不到访客账号的好友代码。");
 			}
 			if (ToggleButton("伪装等级", &State.SpoofLevel)) {
 				State.Save();
@@ -329,7 +329,7 @@ namespace SettingsTab {
 				ImGui::InputInt("等级", &State.FakeLevel);
 
 				if (State.SafeMode && (State.FakeLevel <= 0 || State.FakeLevel > 100001))
-					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Level will be detected by anticheat, your level will be between 0 and 100001.");
+					ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "等级会被反作弊检测，设置范围为 0 到 100001。");
 			}
 
 			if (ToggleButton("伪装平台", &State.SpoofPlatform)) {
@@ -400,15 +400,15 @@ namespace SettingsTab {
 
 			if (dhaWarnState) {
 				BoldText("警告", ImVec4(1.f, 0.f, 0.f, 1.f));
-				ImGui::Text("By turning on Reduce Anticheat While Hosting (+25 Mode),");
-				ImGui::Text("your lobby can ONLY be discovered by other users with mods,");
-				ImGui::Text("or users with the lobby code.");
+				ImGui::Text("启用“房主模式下降低反作弊强度（+25 模式）”后，");
+				ImGui::Text("你的房间只能被其他使用模组的玩家，");
+				ImGui::Text("或拥有房间代码的玩家发现。");
 				ImGui::Text(" ");
 				ImGui::Text("Your lobby will now have a reduced anticheat for everyone,");
 				ImGui::Text("meaning anyone can perform most actions that are usually detected");
 				ImGui::Text("by the anticheat!");
 				ImGui::Text(" ");
-				ImGui::Text("Are you sure that you want to turn it on?");
+				ImGui::Text("确定要启用吗？");
 
 				if (ColoredButton(ImVec4(0.f, 1.f, 0.f, 1.f), "是")) {
 					dhaWarnState = false;
@@ -601,7 +601,7 @@ namespace SettingsTab {
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
-			ImGui::Text("Show/Hide Next to Ping:");
+			ImGui::Text("在延迟旁显示/隐藏：");
 			if (ToggleButton("显示 FPS", &State.ShowFps)) {
 				State.Save();
 			}
@@ -637,7 +637,7 @@ namespace SettingsTab {
 			}
 
 			if (ImGui::CollapsingHeader("时间格式")) {
-				ImGui::Text(("Time Preview: " +
+				ImGui::Text(("时间预览：" +
 					GetTimeString(State.UseLeadingZeroForHours, State.ShowSeconds)).c_str());
 
 				if (ToggleButton("使用 12 小时制", &State.Use12HourFormat)) State.Save();
@@ -658,9 +658,9 @@ namespace SettingsTab {
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
 			if (ImGui::CollapsingHeader("GUI")) {
-				if (ToggleButton("Light Mode", &State.LightMode)) State.Save();
+				if (ToggleButton("浅色模式", &State.LightMode)) State.Save();
 				ImGui::SameLine();
-				if (ToggleButton("Show UI Borders", &State.ShowUiBorders)) State.Save();
+				if (ToggleButton("显示界面边框", &State.ShowUiBorders)) State.Save();
 
 				ImGui::SetNextItemWidth(50 * State.dpiScale);
 				if (ImGui::InputFloat("菜单缩放", &State.dpiScale)) {
@@ -669,12 +669,12 @@ namespace SettingsTab {
 				}
 				if (ToggleButton("禁用动画", &State.DisableAnimations))
 					State.Save();
-				if (ImGui::InputFloat("Animation Speed", &State.AnimationSpeed)) {
+				if (ImGui::InputFloat("动画速度", &State.AnimationSpeed)) {
 					if (State.AnimationSpeed <= 0) State.AnimationSpeed = 1.f;
 				}
-				SteppedSliderFloat("Rounding Radius Multiplier", &State.RoundingRadiusMultiplier, 0.f, 2.f, 0.01f, "%.2f", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+				SteppedSliderFloat("圆角半径倍率", &State.RoundingRadiusMultiplier, 0.f, 2.f, 0.01f, "%.2f", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 
-				ImGui::Text("Toast Notification Alignment:");
+				ImGui::Text("Toast 通知位置：");
 				ImGui::SameLine();
 				static int toastsOnTopSelector = (int)State.ToastsOnTop;
 				if (CustomListBoxInt(" ", &toastsOnTopSelector, { "Bottom", "Top" }, 50.f * State.dpiScale)) {
@@ -687,14 +687,14 @@ namespace SettingsTab {
 				}
 
 				ImGui::SetNextItemWidth(60.f * State.dpiScale);
-				if (ImGui::InputInt("Max Toasts to Show at Once", &State.MaxToasts)) {
+				if (ImGui::InputInt("同时显示的最大 Toast 数量", &State.MaxToasts)) {
 					State.MaxToasts = std::clamp(State.MaxToasts, 1, 6);
 				}
 
-				SteppedSliderFloat("Time to Show Toasts For", &State.ToastMaxDuration, 0.5f, 10.0f, 0.5f, "%.1f s", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
+				SteppedSliderFloat("Toast 显示时长", &State.ToastMaxDuration, 0.5f, 10.0f, 0.5f, "%.1f s", ImGuiSliderFlags_Logarithmic | ImGuiSliderFlags_NoInput);
 			}
 
-			if (ImGui::CollapsingHeader("Role Colors")) {
+			if (ImGui::CollapsingHeader("身份颜色")) {
 				ImGui::ColorEdit4("船员", (float*)&State.CrewmateColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
 				ImGui::ColorEdit4("科学家", (float*)&State.ScientistColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
@@ -725,7 +725,7 @@ namespace SettingsTab {
 				ImGui::SameLine(300.f * State.dpiScale);
 				ImGui::ColorEdit4("船员幽灵", (float*)&State.CrewmateGhostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 
-				if (AnimatedButton("Reset Role Colors")) {
+				if (AnimatedButton("重置身份颜色")) {
 					State.CrewmateGhostColor = ImVec4(0.482f, 0.741f, 0.580f, 0.5f);
 					State.CrewmateColor = ImVec4(0.071f, 0.984f, 0.996f, 1.f);
 					State.EngineerColor = ImVec4(0.043f, 0.506f, 0.780f, 1.f);
@@ -745,7 +745,7 @@ namespace SettingsTab {
 				}
 			}
 
-			if (ImGui::CollapsingHeader("Other Colors")) {
+			if (ImGui::CollapsingHeader("其他颜色")) {
 				ImGui::ColorEdit4("Lobby Host", (float*)&State.HostColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 				ImGui::SameLine(150.f * State.dpiScale);
 				ImGui::ColorEdit4("Player ID", (float*)&State.PlayerIdColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
@@ -768,7 +768,7 @@ namespace SettingsTab {
 				ImGui::SameLine(150.f * State.dpiScale);
 				ImGui::ColorEdit4("服务器 IP", (float*)&State.IpColor, ImGuiColorEditFlags__OptionsDefault | ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_AlphaBar | ImGuiColorEditFlags_AlphaPreview);
 
-				if (AnimatedButton("Reset Other Colors")) {
+				if (AnimatedButton("重置其他颜色")) {
 					State.HostColor = ImVec4(0.475f, 1.f, 1.f, 1.f);
 					State.PlayerIdColor = ImVec4(1.f, 0.f, 0.f, 1.f);
 					State.LevelColor = ImVec4(0.f, 1.f, 0.f, 1.f);
@@ -790,55 +790,55 @@ namespace SettingsTab {
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Menu));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Menu");
+			ImGui::Text("显示/隐藏菜单");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Console));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Console");
+			ImGui::Text("显示/隐藏控制台");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Radar));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Radar");
+			ImGui::Text("显示/隐藏雷达");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Replay));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Show/Hide Replay");
+			ImGui::Text("显示/隐藏回放");
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_ChatAlwaysActive));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Toggle Always Show Chat Button");
+			ImGui::Text("切换始终显示聊天按钮");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_ReadGhostMessages));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Read Ghost Messages");
+			ImGui::Text("读取幽灵消息");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Sicko));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Panic Mode");
+			ImGui::Text("紧急模式");
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Leave_Game));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Leave Game");
+			ImGui::Text("离开游戏");
 
 			ImGui::Dummy(ImVec2(4, 4)* State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Toggle_Hud));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Enable/Disable HUD");
+			ImGui::Text("启用/禁用 HUD");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
@@ -874,13 +874,13 @@ namespace SettingsTab {
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Randomize_Appearance));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Confuse Now");
+			ImGui::Text("立即混淆");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Repair_Sabotage));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Repair All Sabotages");
+			ImGui::Text("修复所有破坏");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
@@ -892,19 +892,19 @@ namespace SettingsTab {
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Close_Current_Room_Door));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Close Current Room Door");
+			ImGui::Text("关闭当前房间舱门");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Complete_Tasks));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Complete All Tasks");
+			ImGui::Text("完成所有任务");
 
 			ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
 			CheckKeybindEdit(HotKey(State.KeyBinds.Cancel_Start));
 			ImGui::SameLine(100 * State.dpiScale);
-			ImGui::Text("Cancel Start Game");
+			ImGui::Text("取消开始游戏");
 		}
 		ImGui::EndChild();
 		ImGui::EndChild();

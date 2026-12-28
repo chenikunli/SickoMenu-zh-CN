@@ -153,9 +153,9 @@ namespace DoorsTab {
 			if (State.mapType == Settings::MapType::Pb || State.mapType == Settings::MapType::Airship || State.mapType == Settings::MapType::Fungle)
 			{
 				ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
-				if (ToggleButton("Auto Open Doors on Use", &State.AutoOpenDoors)) State.Save();
+				if (ToggleButton("使用时自动打开舱门", &State.AutoOpenDoors)) State.Save();
 
-				/*if (ToggleButton("Spam Open/Close Doors", &State.SpamDoors)) State.Save();*/
+				/*if (ToggleButton("反复开关舱门", &State.SpamDoors)) State.Save();*/
 			}
 			ImGui::EndChild();
 		}

@@ -122,16 +122,16 @@ namespace ConsoleGui
 		ImGui::SameLine(ImGui::GetWindowWidth() - 20 * State.dpiScale);
 		if (ImGui::Button("-")) State.ShowConsole = false; //minimize button
 		ImGui::BeginChild("console#filter", ImVec2(520, 40) * State.dpiScale, true, ImGuiWindowFlags_NoBackground);
-		ImGui::Text("Event Filter: ");
+		ImGui::Text("事件筛选：");
 		ImGui::SameLine();
-		CustomListBoxIntMultiple("Event Types", &ConsoleGui::event_filter, 100.f * State.dpiScale);
+		CustomListBoxIntMultiple("事件类型", &ConsoleGui::event_filter, 100.f * State.dpiScale);
 		if (IsInGame() || IsInLobby()) {
 			ImGui::SameLine(0.f * State.dpiScale, 5.f * State.dpiScale);
-			ImGui::Text("Player Filter: ");
+			ImGui::Text("玩家筛选：");
 			ImGui::SameLine();
 			CustomListBoxPlayerSelectionMultiple("玩家", &ConsoleGui::player_filter, 150.f * State.dpiScale);
 		}
-		if (AnimatedButton("Clear Console")) {
+		if (AnimatedButton("清空控制台")) {
 			synchronized(Replay::replayEventMutex) {
 				State.liveConsoleEvents.clear();
 			}

@@ -489,7 +489,7 @@ namespace HostTab {
                     }
 
                     if (State.SafeMode && !LocalInLobby && State.StartCountdown > 5) {
-                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "Countdowns above 5s aren't shown to others!\n(Only you can see them on the button)");
+                        ImGui::TextColored(ImVec4(1.f, 0.f, 0.f, 1.f), "超过 5 秒的倒计时不会显示给其他人！\n（只有你能在按钮上看到）");
                     }
                 }
 
@@ -548,7 +548,7 @@ namespace HostTab {
                 /*if (ToggleButton("按玩家人数自动开始游戏", &State.AutoStartGamePlayers))
                     State.Save();
                 if (State.AutoStartGamePlayers) {
-                    ImGui::Text("Start at");
+                    ImGui::Text("开始于");
                     ImGui::SameLine();
                     ImGuiInputTextFlags flags = ImGuiInputTextFlags_EnterReturnsTrue;
                     editingAutoStartPlayerCount = ImGui::IsItemActive();
@@ -704,7 +704,7 @@ namespace HostTab {
 
 #define LocalInGame (((*Game::pAmongUsClient)->fields._.NetworkMode == NetworkModes__Enum::LocalGame) && ((*Game::pAmongUsClient)->fields._.GameState == InnerNetClient_GameStates__Enum::Started))
                 if (GetAllPlayerControl().size() == 1 && IsInMultiplayerGame() && !LocalInGame) { \
-                    if (!State.farmLoop && AnimatedButton(std::format("Level Farm ({} Kills)", 5000 * maxPackedRpcs).c_str())) {
+                    if (!State.farmLoop && AnimatedButton(std::format("等级农场（{} 次击杀）", 5000 * maxPackedRpcs).c_str())) {
                         State.rpcQueue.push(new RpcSetRole(*Game::pLocalPlayer, RoleTypes__Enum::ImpostorGhost));
                         State.farmCount = 5000; //controls how many times the player is to be murdered
                         State.farmLoop = true;
@@ -718,7 +718,7 @@ namespace HostTab {
                     }
                     if (State.farmLoop) {
                         ImGui::SameLine();
-                        ImGui::Text("(%d Kills)", (5000 - State.farmCount) * maxPackedRpcs);
+                        ImGui::Text("（%d 次击杀）", (5000 - State.farmCount) * maxPackedRpcs);
                     }
                     else {
                         ImGui::SameLine();
@@ -764,14 +764,14 @@ namespace HostTab {
                                 RequestApplyHostPreset(idx);
                             }
                             ImGui::SameLine();
-                            if (AnimatedButton("Update##preset")) {
+                            if (AnimatedButton("更新##preset")) {
                                 int idx = std::clamp(State.SelectedHostPreset, 0, (int)State.HostPresets.size() - 1);
                                 if (CaptureHostPreset(State.HostPresets[idx])) {
                                     State.Save();
                                 }
                             }
                             ImGui::SameLine();
-                            if (AnimatedButton("Delete##preset")) {
+                            if (AnimatedButton("删除##preset")) {
                                 int idx = std::clamp(State.SelectedHostPreset, 0, (int)State.HostPresets.size() - 1);
                                 State.HostPresets.erase(State.HostPresets.begin() + idx);
                                 if (State.HostPresets.size() != 0)
@@ -790,7 +790,7 @@ namespace HostTab {
                         ImGui::SetNextItemWidth(160 * State.dpiScale);
                         InputString("预设名称", &newPresetName);
                         ImGui::SameLine();
-                        if (AnimatedButton("Save Current##preset")) {
+                        if (AnimatedButton("保存当前##preset")) {
                             Settings::HostPreset p;
                             p.Name = newPresetName.empty() ? "预设" : newPresetName;
                             if (CaptureHostPreset(p)) {
@@ -1079,11 +1079,11 @@ namespace HostTab {
                     else if (IsInLobby())
                         queue = &State.lobbyRpcQueue;
 
-                    if (AnimatedButton("Spawn Lobby")) {
+                    if (AnimatedButton("生成房间")) {
                         queue->push(new SpawnLobby());
                     }
                     ImGui::SameLine(100.f * State.dpiScale);
-                    if (AnimatedButton("Despawn Lobby")) {
+                    if (AnimatedButton("移除房间")) {
                         queue->push(new DespawnLobby());
                     }
 
@@ -1096,7 +1096,7 @@ namespace HostTab {
                         auto disabledCol = State.LightMode ? ImVec4(0.2f, 0.2f, 0.2f, 0.4f * State.MenuThemeColor.w) : ImVec4(1.f, 1.f, 1.f, 0.4f * State.MenuThemeColor.w);
                         ImGui::PushStyleColor(ImGuiCol_Text, disabledCol);
                     }
-                    if (AnimatedButton("Spawn Map")) {
+                    if (AnimatedButton("生成地图")) {
                         queue->push(new SpawnMap((uint8_t)mapId));
                     }
                     if (State.ShouldSendMapSpawn) {
@@ -1104,11 +1104,11 @@ namespace HostTab {
                         ImGui::PopStyleColor();
                     }
                     ImGui::SameLine(100.f * State.dpiScale);
-                    if (AnimatedButton("Despawn Map")) {
+                    if (AnimatedButton("移除地图")) {
                         queue->push(new DespawnMap((uint8_t)mapId));
                     }
                     ImGui::SameLine(200.f * State.dpiScale);
-                    if (AnimatedButton("Despawn All of Map")) {
+                    if (AnimatedButton("移除地图中的全部对象")) {
                         queue->push(new DespawnMap((uint8_t)mapId, true));
                     }
                     ImGui::SameLine();
@@ -1125,15 +1125,15 @@ namespace HostTab {
                     il2cpp::Array lobbyArr = app::Object_1_FindObjectsOfType(lbType, NULL);
                     il2cpp::Array shipArr = app::Object_1_FindObjectsOfType(ssType, NULL);
 
-                    ImGui::Text("Lobby Count: %d", lobbyArr.size());
+                    ImGui::Text("房间数量：%d", lobbyArr.size());
                     ImGui::SameLine(100.f * State.dpiScale);
-                    if (AnimatedButton("Despawn All Lobbies")) {
+                    if (AnimatedButton("移除所有房间")) {
                         queue->push(new DespawnLobby(true));
                     }
 
-                    ImGui::Text("Map Count: %d", shipArr.size());
+                    ImGui::Text("地图数量：%d", shipArr.size());
                     ImGui::SameLine(100.f * State.dpiScale);
-                    if (AnimatedButton("Despawn All Maps")) {
+                    if (AnimatedButton("移除所有地图")) {
                         for (size_t i = 0; i < MAP_NAMES.size(); ++i) {
                             queue->push(new DespawnMap((uint8_t)i, true));
                         }
@@ -1145,7 +1145,7 @@ namespace HostTab {
                     CloseOtherGroups(Groups::Utils);
                 }
                 else {
-                    if (AnimatedButton("Copy All Data") && State.tournamentFriendCodes.size() != 0) {
+                    if (AnimatedButton("复制全部数据") && State.tournamentFriendCodes.size() != 0) {
                         std::string data = "";
                         for (auto i : State.tournamentFriendCodes) {
                             float points = State.tournamentPoints[i], win = State.tournamentWinPoints[i],
@@ -1157,7 +1157,7 @@ namespace HostTab {
                         ClipboardHelper_PutClipboardString(convert_to_string(data.substr(1)), NULL);
                     }
                     ImGui::SameLine();
-                    if (ColoredButton(ImVec4(1.f, 0.f, 0.f, 1.f), "Clear All Data")) {
+                    if (ColoredButton(ImVec4(1.f, 0.f, 0.f, 1.f), "清除全部数据")) {
                         State.tournamentPoints.clear();
                         State.tournamentKillCaps.clear();
                         State.tournamentWinPoints.clear();
@@ -1202,12 +1202,12 @@ namespace HostTab {
                         static bool isRoleDeleted = false;
 
                         if (isRoleDeleted) isRoleDeleted = false;
-                        ImGui::Text("Create Role:");
+                        ImGui::Text("创建身份：");
                         ImGui::SameLine();
                         ImGui::SetNextItemWidth(140.0f * State.dpiScale);
                         InputString("##NewRoleName", &newRoleName, ImGuiInputTextFlags_EnterReturnsTrue);
                         ImGui::SameLine();
-                        if (AnimatedButton("Add Role")) {
+                        if (AnimatedButton("添加身份")) {
                             if (!newRoleName.empty()) {
                                 State.Mod_RoleNames.push_back(newRoleName);
                                 State.Mod_RoleMembers.push_back({});
@@ -1229,7 +1229,7 @@ namespace HostTab {
                             selectedRole = std::clamp(selectedRole, 0, (int)State.Mod_RoleNames.size() - 1);
                             std::vector<const char*> roleVector(State.Mod_RoleNames.size(), nullptr);
                             for (size_t i = 0; i < State.Mod_RoleNames.size(); i++) roleVector[i] = State.Mod_RoleNames[i].c_str();
-                            ImGui::Text("Select Role:");
+                            ImGui::Text("选择身份：");
                             ImGui::SameLine();
                             CustomListBoxInt(" ", &selectedRole, roleVector, 150.0f * State.dpiScale, ImVec4(0, 0, 0, 0), ImGuiComboFlags_None);
                             if (selectedRole != 0) {
@@ -1239,13 +1239,13 @@ namespace HostTab {
                                     if (State.Mod_RoleRank[selectedRole] < 0) State.Mod_RoleRank[selectedRole] = 0;
                                 }
                                 ImGui::SameLine();
-                                if (AnimatedButton("Set Rank")) {
+                                if (AnimatedButton("设置等级")) {
                                     State.Save();
                                 }
                             }
                         }
                         else {
-                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "No roles created yet.");
+                            ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "尚未创建身份。");
                         }
 
                         if (!State.Mod_RoleNames.empty()) {
@@ -1253,7 +1253,7 @@ namespace HostTab {
                             ImGui::SetNextItemWidth(150.0f * State.dpiScale);
                             InputString("##RenameRole", &renameBuf, ImGuiInputTextFlags_EnterReturnsTrue);
                             ImGui::SameLine();
-                            if (AnimatedButton("Rename Role")) {
+                            if (AnimatedButton("重命名身份")) {
                                 if (!renameBuf.empty()) {
                                     State.Mod_RoleNames[selectedRole] = renameBuf;
                                     renameBuf = "";
@@ -1262,7 +1262,7 @@ namespace HostTab {
                             }
                             if (selectedRole != 0) {
                                 ImGui::SameLine();
-                                if (AnimatedButton("Delete Role")) {
+                                if (AnimatedButton("删除身份")) {
                                     State.Mod_RoleNames.erase(State.Mod_RoleNames.begin() + selectedRole);
                                     State.Mod_RoleMembers.erase(State.Mod_RoleMembers.begin() + selectedRole);
                                     State.Mod_RolePermissions.erase(State.Mod_RolePermissions.begin() + selectedRole);
@@ -1274,7 +1274,7 @@ namespace HostTab {
 
                             if (!isRoleDeleted) {
                                 ImGui::Dummy(ImVec2(0, 6) * State.dpiScale);
-                                ImGui::Text("Permissions for %s:", State.Mod_RoleNames[selectedRole].c_str());
+                                ImGui::Text("%s 的权限：", State.Mod_RoleNames[selectedRole].c_str());
                                 ImVec4 themeCol = State.RgbMenuTheme ? State.RgbColor : (State.GradientMenuTheme ? State.MenuGradientColor : State.MenuThemeColor);
                                 ImVec4 themeColDark = ImVec4(themeCol.x * 0.7f, themeCol.y * 0.7f, themeCol.z * 0.7f, themeCol.w);
                                 ImVec4 themeColDarker = ImVec4(themeCol.x * 0.5f, themeCol.y * 0.5f, themeCol.z * 0.5f, themeCol.w);
@@ -1294,14 +1294,14 @@ namespace HostTab {
                                 ImGui::Columns(1);
                                 ImGui::Dummy(ImVec2(0, 6) * State.dpiScale);
                                 if (selectedRole == 0) {
-                                    ImGui::Text("These permissions apply to everyone, regardless of their role!");
+                                    ImGui::Text("这些权限适用于所有人，与身份无关！");
                                 }
                                 else {
-                                    ImGui::Text("Members:");
+                                    ImGui::Text("成员：");
                                     ImGui::SetNextItemWidth(150.0f * State.dpiScale);
                                     InputString("##NewMemberCode", &newMemberCode, ImGuiInputTextFlags_EnterReturnsTrue);
                                     ImGui::SameLine();
-                                    if (AnimatedButton("Add (friendcode)##RoleMember")) {
+                                    if (AnimatedButton("添加（好友代码）##RoleMember")) {
                                         if (!newMemberCode.empty()) {
                                             SetFriendCodeInRole(newMemberCode, selectedRole, true);
                                             newMemberCode = "";
@@ -1315,7 +1315,7 @@ namespace HostTab {
                                     for (size_t i = 0; i < members.size(); i++) memberVector[i] = members[i].c_str();
                                     CustomListBoxInt("  ", &selectedMemberIndex, memberVector, 150.0f * State.dpiScale, ImVec4(0, 0, 0, 0), ImGuiComboFlags_None);
                                     ImGui::SameLine();
-                                    if (AnimatedButton("Remove##RoleMember")) {
+                                    if (AnimatedButton("移除##RoleMember")) {
                                         members.erase(members.begin() + selectedMemberIndex);
                                         State.Save();
                                     }
