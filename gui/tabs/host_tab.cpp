@@ -542,7 +542,7 @@ namespace HostTab {
                 if (State.AutoStartGame) {
                     ImGui::Text("开始倒计时");
                     ImGui::SameLine();
-                    ImGui::InputInt("sec", &State.AutoStartTimer);
+                    ImGui::InputInt("秒", &State.AutoStartTimer);
                 }
 
                 /*if (ToggleButton("按玩家人数自动开始游戏", &State.AutoStartGamePlayers))
@@ -1150,7 +1150,7 @@ namespace HostTab {
                         for (auto i : State.tournamentFriendCodes) {
                             float points = State.tournamentPoints[i], win = State.tournamentWinPoints[i],
                                 callout = State.tournamentCalloutPoints[i], death = State.tournamentEarlyDeathPoints[i];
-                            std::string text = std::format("\n{}: {} Normal, {} +SV", i, DisplayScore(points), DisplayScore(callout)/*,
+                            std::string text = std::format("\n{}: {} 普通模式，{} 额外分", i, DisplayScore(points), DisplayScore(callout)/*,
                                 DisplayScore(win), DisplayScore(death)).c_str()*/); // +W, +D are not required anymore
                             data += text;
                         }
@@ -1168,7 +1168,7 @@ namespace HostTab {
                     for (auto i : State.tournamentFriendCodes) {
                         float points = State.tournamentPoints[i], win = State.tournamentWinPoints[i],
                             callout = State.tournamentCalloutPoints[i], death = State.tournamentEarlyDeathPoints[i];
-                        std::string text = std::format("{}: {} Normal, {} +SV", i, DisplayScore(points), DisplayScore(callout)/*,
+                        std::string text = std::format("{}: {} 普通模式，{} 额外分", i, DisplayScore(points), DisplayScore(callout)/*,
                                 DisplayScore(win), DisplayScore(death)).c_str()*/); // +W, +D are not required anymore
                         if (IsInLobby() && State.ChatCooldown >= 3.f && text.size() <= 120 && AnimatedButton("发送")) {
                             //in ideal conditions a message longer than 120 characters should not be possible

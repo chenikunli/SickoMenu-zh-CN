@@ -97,7 +97,7 @@ void dGameStartManager_Update(GameStartManager* __this, MethodInfo* method) {
                 else if (LobbyTime <= 180)
                     lobbyTimeColor = "<#ff0>";
 
-                lobbyTimeDisplay = State.LobbyTimer < 0 ? "" : std::format("\n<size=50%>{}Lobby Closes in{} {}</color></size>",
+                lobbyTimeDisplay = State.LobbyTimer < 0 ? "" : std::format("\n<size=50%>{}房间关闭倒计时{} {}</color></size>",
                     lobbyTimeColor, State.JoinedAsHost ? ":" : " (approx.):", formattedLobbyTime);
             }
             /*std::string glitchDisplay = "";
