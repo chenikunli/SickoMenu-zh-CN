@@ -161,10 +161,10 @@ namespace HostTab {
                 {"内鬼（投票）", State.ImpostorColor},
                 {"内鬼（击杀）", State.ImpostorColor},
                 {"内鬼（破坏）", State.ImpostorColor},
-                {"D/C (Imp)", State.CrewmateColor},
-                {"D/C (Crew)", State.ImpostorColor},
-                {"Hiders (Timer)", State.CrewmateColor},
-                {"Seekers (Kill)", State.ImpostorColor},
+                {"断线（内鬼）", State.CrewmateColor},
+                {"断线（船员）", State.ImpostorColor},
+                {"躲藏者（计时结束）", State.CrewmateColor},
+                {"搜寻者（击杀）", State.ImpostorColor},
             }; // same here
             ColorMapping NORMALGAMEENDREASONCOLORS[] = {
                 {"船员（投票）", State.CrewmateColor},
@@ -172,14 +172,14 @@ namespace HostTab {
                 {"内鬼（投票）", State.ImpostorColor},
                 {"内鬼（击杀）", State.ImpostorColor},
                 {"内鬼（破坏）", State.ImpostorColor},
-                {"D/C (Imp)", State.CrewmateColor},
-                {"D/C (Crew)", State.ImpostorColor},
+                {"断线（内鬼）", State.CrewmateColor},
+                {"断线（船员）", State.ImpostorColor},
             };
             ColorMapping HNSGAMEENDREASONCOLORS[] = {
-                {"Seekers (Kill)", State.ImpostorColor},
-                {"Hiders (Timer)", State.CrewmateColor},
-                {"D/C (Crew)", State.ImpostorColor},
-                {"D/C (Imp)", State.CrewmateColor},
+                {"搜寻者（击杀）", State.ImpostorColor},
+                {"躲藏者（计时结束）", State.CrewmateColor},
+                {"断线（船员）", State.ImpostorColor},
+                {"断线（内鬼）", State.CrewmateColor},
             };
 
             ImGui::SameLine(100 * State.dpiScale);
@@ -786,7 +786,7 @@ namespace HostTab {
                         ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
                         // Save new preset
-                        static std::string newPresetName = "My Preset";
+                        static std::string newPresetName = "我的预设";
                         ImGui::SetNextItemWidth(160 * State.dpiScale);
                         InputString("预设名称", &newPresetName);
                         ImGui::SameLine();
@@ -807,7 +807,7 @@ namespace HostTab {
                     /*if (State.mapHostChoice > 3)
                         State.mapHostChoice--;*/
                     State.mapHostChoice = std::clamp(State.mapHostChoice, 0, (int)MAP_NAMES.size() - 1);
-                    if (IsInLobby() && CustomListBoxIntColored("Map", &State.mapHostChoice, MAP_NAMES, 75 * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", MAP_NAMES_COLOR, IM_ARRAYSIZE(MAP_NAMES_COLOR))) {
+                    if (IsInLobby() && CustomListBoxIntColored("地图", &State.mapHostChoice, MAP_NAMES, 75 * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", MAP_NAMES_COLOR, IM_ARRAYSIZE(MAP_NAMES_COLOR))) {
                         //if (!IsInGame()) {
                             // disable flip
                         if (State.mapHostChoice == 3) {
@@ -862,7 +862,7 @@ namespace HostTab {
 
 #pragma region General
                         MakeBool("确认驱逐结果", ejects, BoolOptionNames__Enum::ConfirmImpostor);
-                        MakeInt("# Emergency Meetings", emergencyMeetings, Int32OptionNames__Enum::NumEmergencyMeetings);
+                        MakeInt("紧急会议次数", emergencyMeetings, Int32OptionNames__Enum::NumEmergencyMeetings);
                         MakeBool("匿名投票", anonVotes, BoolOptionNames__Enum::AnonymousVotes);
                         MakeInt("紧急会议冷却", emergencyCooldown, Int32OptionNames__Enum::EmergencyCooldown);
                         MakeInt("讨论时间", discussionTime, Int32OptionNames__Enum::DiscussionTime);
@@ -883,13 +883,13 @@ namespace HostTab {
                         if (taskBarMode >= 0 && taskBarMode <= 2) {
                             switch (taskBarMode) {
                             case 0:
-                                taskBarInfo = " (Always)";
+                                taskBarInfo = "（始终显示）";
                                 break;
                             case 1:
-                                taskBarInfo = " (Meetings)";
+                                taskBarInfo = "（会议期间）";
                                 break;
                             case 2:
-                                taskBarInfo = " (Never)";
+                                taskBarInfo = "（从不显示）";
                                 break;
                             }
                         }
@@ -909,13 +909,13 @@ namespace HostTab {
                         if (killDistance >= 0 && killDistance <= 2) {
                             switch (killDistance) {
                             case 0:
-                                killDistInfo = " (Short)";
+                                killDistInfo = "（短）";
                                 break;
                             case 1:
-                                killDistInfo = " (Medium)";
+                                killDistInfo = "（中）";
                                 break;
                             case 2:
-                                killDistInfo = " (Long)";
+                                killDistInfo = "（长）";
                                 break;
                             }
                         }
@@ -928,9 +928,9 @@ namespace HostTab {
                         else killDistance = options.GetInt(Int32OptionNames__Enum::KillDistance);
 
                         // MakeInt(("击杀距离" + killDistInfo).c_str(), killDistance, Int32OptionNames__Enum::KillDistance);
-                        MakeInt("# Common Tasks", commonTasks, Int32OptionNames__Enum::NumCommonTasks);
-                        MakeInt("# Short Tasks", shortTasks, Int32OptionNames__Enum::NumShortTasks);
-                        MakeInt("# Long Tasks", longTasks, Int32OptionNames__Enum::NumLongTasks);
+                        MakeInt("普通任务数量", commonTasks, Int32OptionNames__Enum::NumCommonTasks);
+                        MakeInt("短任务数量", shortTasks, Int32OptionNames__Enum::NumShortTasks);
+                        MakeInt("长任务数量", longTasks, Int32OptionNames__Enum::NumLongTasks);
 #pragma endregion
 #pragma region Scientist
                         ImGui::Text("科学家");
@@ -991,25 +991,25 @@ namespace HostTab {
                         ImGui::Text("侦探");
                         static float detectiveSuspectLimit = 1.f;
 
-                        MakeFloat("Detective Suspect Limit", detectiveSuspectLimit, FloatOptionNames__Enum::DetectiveSuspectLimit);
+                        MakeFloat("侦探怀疑上限", detectiveSuspectLimit, FloatOptionNames__Enum::DetectiveSuspectLimit);
 #pragma endregion
 #pragma region Viper
                         ImGui::Text("毒蛇");
                         static float viperDissolveTime = 1.f;
 
-                        MakeFloat("Viper Dissolve Time", viperDissolveTime, FloatOptionNames__Enum::ViperDissolveTime);
+                        MakeFloat("毒蛇溶解时间", viperDissolveTime, FloatOptionNames__Enum::ViperDissolveTime);
 #pragma endregion
 #pragma region Judge
                         ImGui::Text("法官");
                         static float judgeTaskRequirement = 50.f;
 
-                        MakeFloat("Tasks Required %", judgeTaskRequirement, FloatOptionNames__Enum::JudgeTaskRequirementPercentage);
+                        MakeFloat("所需任务百分比", judgeTaskRequirement, FloatOptionNames__Enum::JudgeTaskRequirementPercentage);
 #pragma endregion
 #pragma region SpiritGuide
                         ImGui::Text("网红");
                         static float influencerMessageCooldown = 50.f;
 
-                        MakeFloat("Message Cooldown", influencerMessageCooldown, FloatOptionNames__Enum::SpiritGuideCooldownSeconds);
+                        MakeFloat("消息冷却时间", influencerMessageCooldown, FloatOptionNames__Enum::SpiritGuideCooldownSeconds);
 #pragma endregion
                     }
 #pragma region Hide and Seek
@@ -1022,8 +1022,8 @@ namespace HostTab {
 
                         static bool flashlight = false, seekMap = false, hidePings = false, showNames = false;
 
-                        MakeFloat("Hider Vision", crewVision, FloatOptionNames__Enum::CrewLightMod);
-                        MakeFloat("Seeker Vision", impVision, FloatOptionNames__Enum::ImpostorLightMod);
+                        MakeFloat("躲藏者视野", crewVision, FloatOptionNames__Enum::CrewLightMod);
+                        MakeFloat("搜寻者视野", impVision, FloatOptionNames__Enum::ImpostorLightMod);
                         if (ImGui::InputFloat("击杀冷却", &killCooldown)) {
                             if (killCooldown <= 0.f) killCooldown = 0.000001f;
                             options.SetFloat(FloatOptionNames__Enum::KillCooldown, killCooldown);
@@ -1035,34 +1035,34 @@ namespace HostTab {
                         if (killDistance >= 0 && killDistance <= 2) {
                             switch (killDistance) {
                             case 0:
-                                killDistInfo = " (Short)";
+                                killDistInfo = "（短）";
                                 break;
                             case 1:
-                                killDistInfo = " (Medium)";
+                                killDistInfo = "（中）";
                                 break;
                             case 2:
-                                killDistInfo = " (Long)";
+                                killDistInfo = "（长）";
                                 break;
                             }
                         }
 
                         MakeInt(("击杀距离" + killDistInfo).c_str(), killDistance, Int32OptionNames__Enum::KillDistance);
-                        MakeInt("# Short Tasks", shortTasks, Int32OptionNames__Enum::NumShortTasks);
-                        MakeInt("# Common Tasks", commonTasks, Int32OptionNames__Enum::NumCommonTasks);
-                        MakeInt("# Long Tasks", longTasks, Int32OptionNames__Enum::NumLongTasks);
+                        MakeInt("短任务数量", shortTasks, Int32OptionNames__Enum::NumShortTasks);
+                        MakeInt("普通任务数量", commonTasks, Int32OptionNames__Enum::NumCommonTasks);
+                        MakeInt("长任务数量", longTasks, Int32OptionNames__Enum::NumLongTasks);
                         MakeFloat("玩家速度", playerSpeed, FloatOptionNames__Enum::PlayerSpeedMod);
-                        MakeFloat("Hiding Time", hidingTime, FloatOptionNames__Enum::EscapeTime);
-                        MakeFloat("Final Hide Time", finalHideTime, FloatOptionNames__Enum::FinalEscapeTime);
-                        MakeInt("Max Vent Uses", maxVents, Int32OptionNames__Enum::CrewmateVentUses);
-                        MakeFloat("Max Time in Vent", ventTime, FloatOptionNames__Enum::CrewmateTimeInVent);
-                        MakeBool("Flashlight Mode", flashlight, BoolOptionNames__Enum::UseFlashlight);
-                        MakeFloat("Hider Flashlight Size", crewLight, FloatOptionNames__Enum::CrewmateFlashlightSize);
-                        MakeFloat("Seeker Flashlight Size", impLight, FloatOptionNames__Enum::ImpostorFlashlightSize);
-                        MakeFloat("Final Hide Seeker Speed", finalImpSpeed, FloatOptionNames__Enum::SeekerFinalSpeed);
-                        MakeBool("Final Hide Seeker Map", seekMap, BoolOptionNames__Enum::SeekerFinalMap);
-                        MakeBool("Final Hide Pings", hidePings, BoolOptionNames__Enum::SeekerPings);
-                        MakeFloat("Ping Interval", pingInterval, FloatOptionNames__Enum::MaxPingTime);
-                        MakeBool("Show Names", showNames, BoolOptionNames__Enum::ShowCrewmateNames);
+                        MakeFloat("躲藏时间", hidingTime, FloatOptionNames__Enum::EscapeTime);
+                        MakeFloat("最终躲藏时间", finalHideTime, FloatOptionNames__Enum::FinalEscapeTime);
+                        MakeInt("最大通风管使用次数", maxVents, Int32OptionNames__Enum::CrewmateVentUses);
+                        MakeFloat("通风管内最长停留时间", ventTime, FloatOptionNames__Enum::CrewmateTimeInVent);
+                        MakeBool("手电筒模式", flashlight, BoolOptionNames__Enum::UseFlashlight);
+                        MakeFloat("躲藏者手电筒范围", crewLight, FloatOptionNames__Enum::CrewmateFlashlightSize);
+                        MakeFloat("搜寻者手电筒范围", impLight, FloatOptionNames__Enum::ImpostorFlashlightSize);
+                        MakeFloat("最终躲藏阶段搜寻者速度", finalImpSpeed, FloatOptionNames__Enum::SeekerFinalSpeed);
+                        MakeBool("最终躲藏阶段显示搜寻者地图", seekMap, BoolOptionNames__Enum::SeekerFinalMap);
+                        MakeBool("最终躲藏阶段显示搜寻者标记", hidePings, BoolOptionNames__Enum::SeekerPings);
+                        MakeFloat("标记间隔", pingInterval, FloatOptionNames__Enum::MaxPingTime);
+                        MakeBool("显示名称", showNames, BoolOptionNames__Enum::ShowCrewmateNames);
                     }
 #pragma endregion
                 }
@@ -1112,7 +1112,7 @@ namespace HostTab {
                         queue->push(new DespawnMap((uint8_t)mapId, true));
                     }
                     ImGui::SameLine();
-                    CustomListBoxIntColored("Map", &mapId, MAP_NAMES, 75 * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", MAP_NAMES_COLOR, IM_ARRAYSIZE(MAP_NAMES_COLOR));
+                    CustomListBoxIntColored("地图", &mapId, MAP_NAMES, 75 * State.dpiScale, ImVec4(0.f, 0.f, 0.f, 0.f), 0, "", MAP_NAMES_COLOR, IM_ARRAYSIZE(MAP_NAMES_COLOR));
 
                     ImGui::Dummy(ImVec2(4, 4) * State.dpiScale);
 
