@@ -952,40 +952,40 @@ namespace HostTab {
                         static bool protectVisible = false;
 
                         MakeFloat("保护冷却", protectCooldown, FloatOptionNames__Enum::GuardianAngelCooldown);
-                        MakeFloat("Protection Duration", protectDuration, FloatOptionNames__Enum::ProtectionDurationSeconds);
-                        MakeBool("Protect Visible to Impostors", protectVisible, BoolOptionNames__Enum::ImpostorsCanSeeProtect);
+                        MakeFloat("保护持续时间", protectDuration, FloatOptionNames__Enum::ProtectionDurationSeconds);
+                        MakeBool("内鬼可见保护效果", protectVisible, BoolOptionNames__Enum::ImpostorsCanSeeProtect);
 #pragma endregion
 #pragma region Shapeshifter
                         ImGui::Text("变形者");
                         static float shapeshiftDuration = 1.f, shapeshiftCooldown = 1.f;
                         static bool shapeshiftEvidence = false;
 
-                        MakeFloat("Shapeshift Duration", shapeshiftDuration, FloatOptionNames__Enum::ShapeshifterDuration);
-                        MakeFloat("Shapeshift Cooldown", shapeshiftCooldown, FloatOptionNames__Enum::ShapeshifterCooldown);
-                        MakeBool("Leave Shapeshifting Evidence", shapeshiftEvidence, BoolOptionNames__Enum::ShapeshifterLeaveSkin);
+                        MakeFloat("变形持续时间", shapeshiftDuration, FloatOptionNames__Enum::ShapeshifterDuration);
+                        MakeFloat("变形冷却时间", shapeshiftCooldown, FloatOptionNames__Enum::ShapeshifterCooldown);
+                        MakeBool("留下变形痕迹", shapeshiftEvidence, BoolOptionNames__Enum::ShapeshifterLeaveSkin);
 #pragma endregion
 #pragma region Noisemaker
                         ImGui::Text("网红");
                         static float alertDuration = 1.f;
                         static bool alertImps = false;
 
-                        MakeFloat("Alert Duration", alertDuration, FloatOptionNames__Enum::NoisemakerAlertDuration);
-                        MakeBool("Noisemakers Alert Impostors", alertImps, BoolOptionNames__Enum::NoisemakerImpostorAlert);
+                        MakeFloat("警报持续时间", alertDuration, FloatOptionNames__Enum::NoisemakerAlertDuration);
+                        MakeBool("网红向内鬼发出警报", alertImps, BoolOptionNames__Enum::NoisemakerImpostorAlert);
 #pragma endregion
 #pragma region Tracker
                         ImGui::Text("侦察员");
                         static float trackerDuration = 1.f, trackerCooldown = 1.f, trackerDelay = 1.f;
 
-                        MakeFloat("Tracker Duration", trackerDuration, FloatOptionNames__Enum::TrackerDuration);
-                        MakeFloat("Tracker Cooldown", trackerCooldown, FloatOptionNames__Enum::TrackerCooldown);
-                        MakeFloat("Tracker Delay", trackerDelay, FloatOptionNames__Enum::TrackerDelay);
+                        MakeFloat("侦察持续时间", trackerDuration, FloatOptionNames__Enum::TrackerDuration);
+                        MakeFloat("侦察冷却时间", trackerCooldown, FloatOptionNames__Enum::TrackerCooldown);
+                        MakeFloat("侦察延迟", trackerDelay, FloatOptionNames__Enum::TrackerDelay);
 #pragma endregion
 #pragma region Phantom
                         ImGui::Text("幻影");
                         static float phantomDuration = 1.f, phantomCooldown = 1.f;
 
-                        MakeFloat("Phantom Duration", phantomDuration, FloatOptionNames__Enum::PhantomDuration);
-                        MakeFloat("Phantom Cooldown", phantomCooldown, FloatOptionNames__Enum::PhantomCooldown);
+                        MakeFloat("幻影持续时间", phantomDuration, FloatOptionNames__Enum::PhantomDuration);
+                        MakeFloat("幻影冷却时间", phantomCooldown, FloatOptionNames__Enum::PhantomCooldown);
 #pragma endregion
 #pragma region Detective
                         ImGui::Text("侦探");
