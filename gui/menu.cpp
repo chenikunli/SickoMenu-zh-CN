@@ -313,14 +313,16 @@ namespace Menu {
 		return Tabs::About;
 	}
 
-	bool IsTabUsable(Tabs tab) {
+		bool IsTabUsable(Tabs tab) {
 		if (tab == Tabs::About || tab == Tabs::Settings || tab == Tabs::Game || tab == Tabs::Self ||
 			tab == Tabs::Radar || tab == Tabs::Replay || tab == Tabs::Esp) return true;
 
 		if ((IsInGame() || IsInLobby()) && tab == Tabs::Players) return true;
 
-		if (((IsInGame() && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) || (IsInLobby() && IsHost())) &&
-			tab == Tabs::Tasks) return true;
+			if (((IsInGame() && Game::pLocalPlayer && *Game::pLocalPlayer &&
+				  GetPlayerData(*Game::pLocalPlayer) && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) ||
+				 (IsInLobby() && IsHost())) &&
+				tab == Tabs::Tasks) return true;
 
 		if ((IsInGame() && ShipStatus__TypeInfo->static_fields->Instance != NULL) &&
 			tab == Tabs::Sabotage) return true;
@@ -512,7 +514,9 @@ namespace Menu {
 			if ((IsInGame() || IsInLobby()) && ImGui::Selectable("玩家", openPlayers)) {
 				CloseAllOtherTabs(Tabs::Players);
 			}
-			if (((IsInGame() && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) || (IsInLobby() && IsHost())) && ImGui::Selectable("任务", openTasks)) {
+				if (((IsInGame() && Game::pLocalPlayer && *Game::pLocalPlayer &&
+					  GetPlayerData(*Game::pLocalPlayer) && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) ||
+					 (IsInLobby() && IsHost())) && ImGui::Selectable("任务", openTasks)) {
 				CloseAllOtherTabs(Tabs::Tasks);
 			}
 			if (IsInGame() && ShipStatus__TypeInfo->static_fields->Instance != NULL && ImGui::Selectable("破坏", openSabotage)) {
@@ -601,7 +605,9 @@ namespace Menu {
 				}
 			}
 			if (openTasks) {
-				if ((IsInGame() && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) || (IsInLobby() && IsHost())) TasksTab::Render();
+					if ((IsInGame() && Game::pLocalPlayer && *Game::pLocalPlayer &&
+						 GetPlayerData(*Game::pLocalPlayer) && GetPlayerData(*Game::pLocalPlayer)->fields.Tasks != NULL) ||
+						(IsInLobby() && IsHost())) TasksTab::Render();
 				else {
 					CloseAllOtherTabs(Tabs::Game);
 					GameTab::Render();
