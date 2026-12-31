@@ -86,6 +86,10 @@ LRESULT __stdcall dWndProc(const HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
     if (!State.ImGuiInitialized)
         return CallWindowProc(oWndProc, hWnd, uMsg, wParam, lParam);
 
+    // Do not process injected input while the game window is being torn down.
+    if (uMsg == WM_DESTROY || uMsg == WM_NCDESTROY)
+        return CallWindowProc(oWndProc, hWnd, uMsg, wParam, lParam);
+
     if (uMsg == WM_DPICHANGED && State.AdjustByDPI) {
         float dpi = HIWORD(wParam);
         State.dpiScale = dpi / 96.0f;
@@ -125,7 +129,8 @@ LRESULT __stdcall dWndProc(const HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_Menu)) State.ShowMenu = !State.ShowMenu;
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_Radar) && IsInGame()) State.ShowRadar = !State.ShowRadar;
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_Console)) State.ShowConsole = !State.ShowConsole;
-        if (KeyBinds::IsKeyPressed(State.KeyBinds.Repair_Sabotage) && IsInGame()) RepairSabotage(*Game::pLocalPlayer);
+        if (KeyBinds::IsKeyPressed(State.KeyBinds.Repair_Sabotage) && IsInGame() &&
+            Game::pLocalPlayer && *Game::pLocalPlayer) RepairSabotage(*Game::pLocalPlayer);
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_Noclip) && (IsInGame() || IsInLobby())) { State.NoClip = !State.NoClip; State.HotkeyNoClip = true; }
         /*if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_Autokill) && (IsInGame() || IsInLobby())) State.AutoKill = !State.AutoKill;*/
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Close_All_Doors) && IsInGame()) State.CloseAllDoors = true;
@@ -144,7 +149,8 @@ LRESULT __stdcall dWndProc(const HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
             State.FreeCam = !State.FreeCam;
             State.playerToFollow = {};
         }
-        if (KeyBinds::IsKeyPressed(State.KeyBinds.Close_Current_Room_Door) && IsInGame()) State.rpcQueue.push(new RpcCloseDoorsOfType(GetSystemTypes(GetTrueAdjustedPosition(*Game::pLocalPlayer)), false));
+        if (KeyBinds::IsKeyPressed(State.KeyBinds.Close_Current_Room_Door) && IsInGame() &&
+            Game::pLocalPlayer && *Game::pLocalPlayer) State.rpcQueue.push(new RpcCloseDoorsOfType(GetSystemTypes(GetTrueAdjustedPosition(*Game::pLocalPlayer)), false));
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_Replay) && IsInGame()) State.ShowReplay = !State.ShowReplay;
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_ChatAlwaysActive) && (IsInGame() || IsInLobby())) State.ChatAlwaysActive = !State.ChatAlwaysActive;
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Toggle_ReadGhostMessages) && (IsInGame() || IsInLobby())) State.ReadGhostMessages = !State.ReadGhostMessages;
@@ -152,7 +158,8 @@ LRESULT __stdcall dWndProc(const HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Reset_Appearance) && (IsInGame() || IsInLobby())) ControlAppearance(false);
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Randomize_Appearance)) ControlAppearance(true);
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Complete_Tasks) && IsInGame()) CompleteAllTasks();
-        if (KeyBinds::IsKeyPressed(State.KeyBinds.Leave_Game) && (IsInGame() || IsInLobby()))
+        if (KeyBinds::IsKeyPressed(State.KeyBinds.Leave_Game) && (IsInGame() || IsInLobby()) &&
+            Game::pAmongUsClient && *Game::pAmongUsClient)
             app::AmongUsClient_ExitGame((*Game::pAmongUsClient), DisconnectReasons__Enum::ExitGame, NULL);
         if (KeyBinds::IsKeyPressed(State.KeyBinds.Cancel_Start) && IsInLobby() && IsHost()) State.CancelingStartGame = true;
     }
@@ -166,8 +173,9 @@ LRESULT __stdcall dWndProc(const HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
     if (ImGui_ImplWin32_WndProcHandler(hWnd, uMsg, wParam, lParam))
         return true;
 
-    if ((IsInGame() || IsInLobby()) && Game::HudManager.GetInstance()->fields.Chat != NULL && shouldKeybindsActivate) {
-        auto chatState = Game::HudManager.GetInstance()->fields.Chat->fields.state;
+    auto hudManager = Game::HudManager.GetInstance();
+    if ((IsInGame() || IsInLobby()) && hudManager && hudManager->fields.Chat != NULL && shouldKeybindsActivate) {
+        auto chatState = hudManager->fields.Chat->fields.state;
         bool chatOpen = chatState == ChatControllerState__Enum::Open || chatState == ChatControllerState__Enum::Opening || chatState == ChatControllerState__Enum::Closing;
         bool isScrollModifierAllowed = !chatOpen && !State.InMeeting && State.EnableZoom_ScrollZoom && !State.HoveringOverAnyWindowButRadar;
         bool isShifted = ImGui::IsKeyDown(VK_SHIFT) || ImGui::IsKeyDown(VK_LSHIFT) || ImGui::IsKeyDown(VK_RSHIFT);
@@ -367,7 +375,8 @@ HRESULT __stdcall dPresent(IDXGISwapChain* __this, UINT SyncInterval, UINT Flags
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
 
-    if (State.PanicMode && State.TempPanicMode && *Game::pAmongUsClient == nullptr) {
+    if (State.PanicMode && State.TempPanicMode &&
+        (!Game::pAmongUsClient || *Game::pAmongUsClient == nullptr)) {
         State.PanicMode = false;
         State.TempPanicMode = false;
     }
